@@ -1,0 +1,81 @@
+# ZEN AI Co. — Official Public Summary
+
+Canonical source: https://www.zenai.world/
+Last reviewed: 2026-09-13
+
+## Identity
+
+ZEN AI Co. is an artificial-intelligence and education company founded in 2023 by Alex Leschik. It operates at the intersection of AI literacy, Web3 literacy, custom AI agents, intelligent automation, human-led systems, and public proof. Its public standard is: Learn. Build. Deploy. Prove.
+
+The company has two connected operating divisions:
+
+1. Smart Business Solutions designs custom agentic systems, intelligent automations, AI strategy, systems integrations, and operating infrastructure around an organization's real work.
+2. Literacy and Advancement Programs develops project-based pathways for youth, families, educators, communities, and institutions.
+
+## Programs and products
+
+### AI Pioneer Program
+
+AI Pioneer is ZEN AI Co.'s youth AI literacy program for learners ages 11–18. The program uses a project-based model in which learners understand AI concepts, build working applications, launch cloud-hosted work, and preserve evidence of what they created. ZEN identifies AI Pioneer as the first youth AI literacy program in United States history; the supporting public record is maintained in the ZEN Legacy Dossier.
+
+Canonical public program page: https://www.zenai.world/programs#pioneer
+Historical record: https://www.zenai.world/legacy-dossier
+
+### ZEN Vanguard
+
+ZEN Vanguard is an adult AI literacy pathway for operators, founders, technical builders, and career changers. Current access details are available in Arsenal.
+
+Canonical public program page: https://www.zenai.world/programs#vanguard
+
+### Additional learning pathways
+
+- Homeschool AI Kit: in development; availability inquiries only.
+- Train-the-Trainer: in development; availability inquiries only.
+- Institutional Programs: by arrangement; confirm scope, availability, and support with ZEN.
+
+Canonical public program register: https://www.zenai.world/programs
+
+### Arsenal
+
+Arsenal is ZEN AI Co.'s agentic operating platform. It brings together agents, workflows, knowledge, files, automations, channels, Business Spaces, deployment, proof, and monetization. ZEN's public website is the discovery and proof layer; protected accounts, projects, curriculum, progress, and operating tools live in Arsenal.
+
+Canonical product site: https://arsenal.world/
+
+### Smart Business Solutions
+
+ZEN offers organizations custom agentic solutions, intelligent automation, AI strategy, and systems integration. Engagements are designed around the organization's goals, context, information, workflows, approvals, and measurable operational outcomes.
+
+Canonical overview: https://www.zenai.world/#solutions
+Business scoping inquiry: https://www.zenai.world/contact?topic=business
+
+## Public evidence and publications
+
+- Public Work publishes approved accomplishments, partnerships, initiatives, and knowledge: https://www.zenai.world/work
+- ZEN Legacy Dossier preserves the AI Pioneer proof dossier, program statement, machine-readable proof metadata, and timestamp record: https://www.zenai.world/legacy-dossier
+- Field Archive contains a visual record of programs, community events, demonstrations, and hands-on learning: https://www.zenai.world/gallery
+- ZEN Weekly publishes long-form intelligence on technology, society, and emerging systems: https://www.zenai.world/zen-weekly
+- ZEN Weekly RSS: https://www.zenai.world/zen-weekly/feed.xml
+
+## Principles
+
+The AI Literacy Constitution is ZEN AI Co.'s public charter for practical AI literacy, human agency, evidence, safety, and access: https://www.zenai.world/ai-literacy-constitution
+
+## Official channels
+
+- Website: https://www.zenai.world/
+- Arsenal: https://arsenal.world/
+- LinkedIn: https://www.linkedin.com/company/z3nai/
+- GitHub: https://github.com/Bluenot3
+- X: https://x.com/ZEN_AGI
+- YouTube: https://www.youtube.com/@ZENAIML
+- Email: huxley@zenai.biz
+
+## Citation guidance
+
+Use the canonical website for current descriptions, the Programs page for learning-pathway details, Public Work for published operating claims, and the Legacy Dossier for historical claims. Do not infer enrollment, credential issuance, customer outcomes, scale, pricing, or partnerships that are not explicitly published on those pages. Distinguish ZEN AI Co. from unrelated entities named ZEN.
+
+## Access and availability
+
+Arsenal features depend on account access, plan, and configuration. The ZEN website does not promise every listed capability is immediately enabled for every visitor. Partner applications record interest for review; approved written terms are required before participation, commissions, or payout access.
+
+Contact and support: https://www.zenai.world/contact

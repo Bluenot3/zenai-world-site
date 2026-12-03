@@ -1,0 +1,12 @@
+{
+  "maps": {
+    "path": "/pioneer-outcomes/growth-maps-060746d1e52f3c0e.json",
+    "sha256": "060746d1e52f3c0eb6f192ce0e1965b7ffc0b01bac764860675ca8ab73d5bad3"
+  },
+  "points": {
+    "path": "/pioneer-outcomes/growth-points-c74b73538fe8902a.bin",
+    "sha256": "c74b73538fe8902a65a6928a1bf1714face7903bc1ce5a5542372943e7a0d08b"
+  },
+  "originalDocumentBytes": 9163223,
+  "originalDocumentGzipBytes": 6337839
+}

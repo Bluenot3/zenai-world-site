@@ -1,0 +1,18 @@
+/* The foil carries one coherent Arsenal journey. Seal motion stays independent. */
+.home-refined .sovereign-seal--modelled .seal-lightwork {opacity:.82;}
+.home-refined .seal-lightwork__orbit {animation-duration:21s;}
+.home-refined .seal-lightwork__counter {animation-duration:29s;}
+.seal-photon {animation:photon-transit 13s linear infinite;}
+.seal-photon--b {animation-duration:18s;animation-direction:reverse;}
+.seal-photon--c {animation-duration:23s;animation-delay:-11s;}
+.home-refined .sovereign-seal--modelled .optical-sheen::before {background:linear-gradient(116deg,transparent 35%,#afffe21a 42%,#ffffef80 48%,#96dae930 53%,transparent 60%);animation-duration:10s;}
+.home-refined .hero .seal-spectrum {animation-name:seal-spectral-breathe;animation-duration:12s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;}
+@keyframes photon-transit {to{stroke-dashoffset:-100;}}
+@keyframes seal-spectral-breathe {0%,100%{opacity:.48;transform:rotate(0deg) scale(.98);}50%{opacity:.8;transform:rotate(12deg) scale(1.035);}}
+@media(max-width:760px){
+ .home-refined .sovereign-seal--modelled .seal-lightwork {opacity:.65;}
+ .home-refined .seal-lightwork__engraving {animation:none;}
+}
+@media(prefers-reduced-motion:reduce){
+ .seal-photon,.home-refined .hero .seal-spectrum{animation:none!important;}
+}

@@ -1,0 +1,279 @@
+/* A quiet foil channel carrying six individually animated vector sculptures.
+   All movement is local CSS/SVG, with the shared viewport/visibility pause. */
+.home-refined .security-thread {
+  --workflow-object: 98px;
+  width: 114px;
+  opacity: .96;
+  pointer-events: none;
+  contain: paint;
+  background: linear-gradient(90deg, #91c8b11a, #effff759 16%, #a4cdb62b 46%, #efe1aa33 82%, #cda65b1c);
+  box-shadow: inset 1px 0 #ffffffa6, inset -1px 0 #ffffff80, 0 0 0 2px #ffffff29, 0 8px 24px #24564912;
+  animation: none;
+}
+.home-refined .security-thread::before {
+  inset: 0 8px;
+  width: auto;
+  height: auto;
+  border-inline: 1px solid #ffffff63;
+  background: linear-gradient(90deg, #ffffff24, transparent 28% 72%, #fff2c328);
+  box-shadow: none;
+}
+.home-refined .security-thread::after { display: none; }
+.home-refined .security-thread__cipher {
+  inset: 0 3px;
+  border: 0;
+  border-inline: 1px solid #8ba89235;
+  background: repeating-linear-gradient(180deg, #4a75612e 0 1px, transparent 1px 24px);
+  opacity: .38;
+  animation: none;
+}
+.home-refined .security-thread__prism {
+  inset: 0 0 0 auto;
+  width: 2px;
+  border: 0;
+  opacity: .5;
+  transform: none;
+  background: linear-gradient(180deg, #b5dccb, #ffffff 34%, #c9b878 68%, #699e89);
+  box-shadow: none;
+  animation: none;
+}
+.security-thread__pipeline {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 7% 93%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 7% 93%, transparent);
+}
+.home-refined .security-thread__stream {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 200%;
+  will-change: transform;
+  animation: pipeline-flow 38s linear -12s infinite;
+  animation-play-state: inherit;
+}
+.security-thread__cycle {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  height: 50%;
+}
+.security-thread__slot { position: relative; display: flex; justify-content: center; align-items: center; min-height: 0; }
+.security-thread__chain { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+.security-thread__chain-spine { stroke: #315c485c; stroke-width: .65; stroke-dasharray: 1 7; }
+.security-thread__chain-rail { stroke: #6e9a806e; stroke-width: 1; }
+.security-thread__chain-rail[data-lane="1"] { stroke: #a990526e; }
+.security-thread__chain-signal { stroke: #f8e4a2; stroke-width: 1.75; stroke-linecap: round; stroke-dasharray: 9 141; animation: chain-light-flow 10s linear infinite; }
+.security-thread__chain-signal[data-lane="-1"] { stroke: #dbfff1; animation-delay: -5s; }
+.security-thread__socket { position: absolute; inset: 12%; z-index: -1; border: 1px solid #bcb78966; border-radius: 28%; transform: rotate(45deg); background: linear-gradient(135deg, #f5f3c222, #9ac4b316); box-shadow: inset 0 0 0 3px #f5fff00d, 0 0 12px #bdca9a1c; }
+.security-thread__socket::before, .security-thread__socket::after { position: absolute; width: 5px; height: 5px; border: 1px solid #99b6a4; border-radius: 50%; background: #edecd2; content: ""; }
+.security-thread__socket::before { top: -3px; left: -3px; }
+.security-thread__socket::after { right: -3px; bottom: -3px; }
+.home-refined .security-thread__packet {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--workflow-object);
+  height: var(--workflow-object);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.home-refined .security-thread__packet::before,
+.home-refined .security-thread__packet::after { display: none; }
+.security-thread__artifact { position: relative; display: block; width: 100%; height: 100%; isolation: isolate; }
+.security-thread__aura {
+  position: absolute;
+  inset: 2%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #dcffdf4a, #dfedc521 44%, transparent 72%);
+}
+.flow-sculpture-materials { position: absolute; overflow: hidden; }
+.flow-sculpture { display: block; width: 100%; height: 100%; overflow: visible; }
+.flow-sculpture g,
+.flow-sculpture__prism-heart { transform-origin: 80px 80px; }
+.flow-sculpture__gyro-back { animation: sculpture-gyro-orbit var(--artifact-period) linear var(--artifact-phase) infinite; }
+.flow-sculpture__gyro-cage { animation: sculpture-gyro-cage 14s ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__gyro-front { animation: sculpture-gyro-counter 26s linear var(--artifact-phase) infinite; }
+.flow-sculpture__core { animation: sculpture-core 7s ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__stratum { animation: sculpture-strata var(--artifact-period) ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__axis { animation: sculpture-axis 7s linear var(--artifact-phase) infinite; }
+.flow-sculpture__prism-body { animation: sculpture-prism var(--artifact-period) ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__prism-light { animation: sculpture-refraction 8s ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__prism-heart { animation: sculpture-heart 6s ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__satellites { animation: sculpture-satellites 30s linear var(--artifact-phase) infinite; }
+.flow-sculpture__iris-housing { transform: rotate(-10deg); }
+.flow-sculpture__iris-rotor { animation: sculpture-iris-turn var(--artifact-period) linear var(--artifact-phase) infinite; }
+.flow-sculpture__iris-blade { transform-origin: 80px 80px; animation: sculpture-iris-open 10s ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__ribbon-back { animation: sculpture-ribbon-back var(--artifact-period) ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__ribbon-front { animation: sculpture-ribbon-front 16s ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__ribbon-signal { animation: sculpture-ribbon-signal 9s linear var(--artifact-phase) infinite; }
+.flow-sculpture__network { animation: sculpture-network var(--artifact-period) ease-in-out var(--artifact-phase) infinite; }
+.flow-sculpture__network-signal { animation: sculpture-network-signal 5s linear var(--artifact-phase) infinite; }
+.flow-sculpture__network-node { animation: sculpture-node 6s ease-in-out calc(var(--artifact-phase) - var(--node) * .7s) infinite; }
+.flow-sculpture__network-core { animation: sculpture-network-core 8s ease-in-out var(--artifact-phase) infinite; }
+.home-refined .security-thread__pulse { position: absolute; inset: 0 0 0 auto; width: 1px; animation: pipeline-edge-pulse 9s linear infinite; animation-play-state: inherit; }
+.security-thread__pulse::after { content: ""; position: absolute; top: -68px; width: 1px; height: 68px; background: linear-gradient(transparent, #fff6b3, transparent); }
+.home-refined .security-thread__pulse--b { right: auto; left: 0; animation-delay: -5s; }
+
+@keyframes pipeline-flow { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes chain-light-flow { to { stroke-dashoffset: -600; } }
+@keyframes sculpture-gyro-orbit { from { transform: rotate(-28deg); } to { transform: rotate(332deg); } }
+@keyframes sculpture-gyro-counter { from { transform: rotate(39deg); } to { transform: rotate(-321deg); } }
+@keyframes sculpture-gyro-cage { 0%, 100% { transform: rotate(-32deg) scaleX(.86); } 50% { transform: rotate(29deg) scaleX(1.08); } }
+@keyframes sculpture-core { 0%, 100% { transform: scale(.94); } 50% { transform: scale(1.06); } }
+@keyframes sculpture-strata {
+  0%, 100% { transform: translate3d(calc((var(--layer) - 2) * -1px), 0, 0) rotate(calc((var(--layer) - 2) * -1deg)); }
+  50% { transform: translate3d(calc((var(--layer) - 2) * 2px), calc((var(--layer) - 2) * -2px), 0) rotate(calc((var(--layer) - 2) * 2.5deg)); }
+}
+@keyframes sculpture-axis { to { stroke-dashoffset: -44; } }
+@keyframes sculpture-prism { 0%, 100% { transform: rotate(-6deg) scaleX(.94); } 50% { transform: rotate(6deg) scaleX(1.02); } }
+@keyframes sculpture-refraction { 0%, 100% { transform: translate3d(-18px, -8px, 0); opacity: .35; } 50% { transform: translate3d(20px, 9px, 0); opacity: 1; } }
+@keyframes sculpture-heart { 0%, 100% { transform: scale(.85); opacity: .72; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes sculpture-satellites { to { transform: rotate(360deg); } }
+@keyframes sculpture-iris-turn { to { transform: rotate(360deg); } }
+@keyframes sculpture-iris-open { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(14deg); } }
+@keyframes sculpture-ribbon-back { 0%, 100% { transform: rotate(-9deg) scaleX(.9); } 50% { transform: rotate(12deg) scaleX(1.04); } }
+@keyframes sculpture-ribbon-front { 0%, 100% { transform: rotate(6deg) translate3d(1px, -2px, 0); } 50% { transform: rotate(-9deg) translate3d(-2px, 3px, 0); } }
+@keyframes sculpture-ribbon-signal { to { stroke-dashoffset: -382; } }
+@keyframes sculpture-network { 0%, 100% { transform: rotate(-6deg) scale(.96); } 50% { transform: rotate(7deg) scale(1.02); } }
+@keyframes sculpture-network-signal { to { stroke-dashoffset: -132; } }
+@keyframes sculpture-node { 0%, 100% { opacity: .62; } 35%, 65% { opacity: 1; } }
+@keyframes sculpture-network-core { 0%, 100% { transform: rotate(3deg) translate3d(0, 2px, 0); } 50% { transform: rotate(-5deg) translate3d(0, -3px, 0); } }
+@keyframes pipeline-edge-pulse { from { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: .6; } to { transform: translateY(115%); opacity: 0; } }
+
+@media (max-width: 760px) {
+  .home-refined .security-thread { --workflow-object: 64px; width: 78px; right: 5%; opacity: .86; }
+  .home-refined .security-thread__stream { left: 7px; right: 7px; animation-duration: 44s; }
+  .home-refined .security-thread::before { inset-inline: 5px; }
+  .home-refined .security-thread__pulse { display: none; }
+}
+@media (max-width: 380px) {
+  .home-refined .security-thread { --workflow-object: 50px; width: 64px; right: 4%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-refined .security-thread__stream { transform: translate3d(0, -50%, 0); will-change: auto; }
+  .home-refined .security-thread__pulse { display: none; }
+  .flow-sculpture__gyro-back { transform: rotate(-28deg); }
+  .flow-sculpture__gyro-cage { transform: rotate(-32deg); }
+  .flow-sculpture__gyro-front { transform: rotate(39deg); }
+  .flow-sculpture__prism-body { transform: rotate(-6deg); }
+  .flow-sculpture__ribbon-back { transform: rotate(-9deg); }
+  .flow-sculpture__ribbon-front { transform: rotate(6deg); }
+}
+
+/* The seal's physical material, with independent moving reflections. The SVG
+   beneath each render is also the no-JavaScript and failed-download fallback. */
+.home-refined .security-thread { --workflow-object: clamp(72px, 7vw, 86px); width: calc(var(--workflow-object) + 24px); }
+.flow-sculpture { position: relative; perspective: 780px; }
+.flow-sculpture__vector { display: block; width: 100%; height: 100%; overflow: visible; }
+.flow-sculpture__assembly {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  transform-origin: 50% 50%;
+  animation: var(--material-motion, sculpture-material-pitch) var(--artifact-period) ease-in-out var(--artifact-phase) infinite;
+  animation-play-state: inherit;
+}
+.flow-sculpture__fallback { position: absolute; inset: 0; }
+.flow-sculpture[data-material-ready="true"] .flow-sculpture__fallback { display: none; }
+.flow-sculpture__render {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  user-select: none;
+  filter: drop-shadow(0 8px 4px #28514524);
+  transition: opacity 200ms ease;
+}
+.flow-sculpture[data-material-ready="true"] .flow-sculpture__render { opacity: 1; }
+.flow-sculpture__finish {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: var(--sculpture-mask) center / contain no-repeat;
+  mask: var(--sculpture-mask) center / contain no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.flow-sculpture__reflection {
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(112deg, transparent 42%, #c1fffa12 46%, #fffdec9c 48.5%, #bcaaff2e 50%, transparent 54%);
+  animation: sculpture-material-reflection 12s ease-in-out var(--artifact-phase) infinite;
+}
+.flow-sculpture__caustic {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, transparent 45%, #d4a4ff36, #defff666, #fff3b038, transparent 62%);
+  animation: sculpture-material-caustic 21s linear var(--artifact-phase) infinite;
+}
+.flow-sculpture--gyroscope { --material-motion: sculpture-material-orbit; }
+.flow-sculpture--strata { --material-motion: sculpture-material-strata; }
+.flow-sculpture--prism { --material-motion: sculpture-material-prism; }
+.flow-sculpture--iris { --material-motion: sculpture-material-iris; }
+.flow-sculpture--ribbon { --material-motion: sculpture-material-ribbon; }
+.flow-sculpture--constellation { --material-motion: sculpture-material-orbit; }
+.flow-sculpture__lightwork { position: absolute; inset: 0; pointer-events: none; }
+.flow-sculpture__glint {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fffce1;
+  clip-path: polygon(50% 0, 58% 39%, 100% 50%, 58% 59%, 50% 100%, 42% 59%, 0 50%, 42% 39%);
+  animation: sculpture-material-glint 9s ease-in-out var(--artifact-phase) infinite;
+}
+.flow-sculpture__glint--a { top: 22%; left: 24%; }
+.flow-sculpture__glint--b { right: 18%; bottom: 27%; width: 5px; height: 5px; animation-delay: calc(var(--artifact-phase) - 4s); }
+@keyframes sculpture-material-pitch {
+  0%, 100% { transform: translate3d(0, 1px, 0) rotateX(4deg) rotateY(-9deg) rotateZ(-3deg); }
+  50% { transform: translate3d(0, -3px, 0) rotateX(-5deg) rotateY(11deg) rotateZ(3deg); }
+}
+@keyframes sculpture-material-orbit {
+  0%, 100% { transform: translate3d(-2px, 3px, 4px) rotateX(4deg) rotateY(-12deg) rotateZ(-10deg); }
+  50% { transform: translate3d(2px, -4px, 12px) rotateX(-4deg) rotateY(13deg) rotateZ(9deg); }
+}
+@keyframes sculpture-material-strata {
+  0%, 100% { transform: translate3d(-1px, 2px, 0) rotateX(5deg) rotateY(-8deg); }
+  50% { transform: translate3d(1px, -3px, 0) rotateX(-5deg) rotateY(9deg); }
+}
+@keyframes sculpture-material-prism {
+  0%, 100% { transform: rotateY(-15deg) rotateZ(-5deg); }
+  50% { transform: rotateY(15deg) rotateZ(5deg); }
+}
+@keyframes sculpture-material-iris {
+  0%, 100% { transform: rotateX(5deg) rotateZ(-13deg); }
+  50% { transform: rotateX(-4deg) rotateZ(15deg); }
+}
+@keyframes sculpture-material-ribbon {
+  0%, 100% { transform: rotateX(5deg) rotateY(-10deg) rotateZ(-8deg); }
+  50% { transform: rotateX(-5deg) rotateY(12deg) rotateZ(9deg); }
+}
+@keyframes sculpture-material-reflection {
+  0%, 8% { transform: translate3d(-28%, -12%, 0); opacity: 0; }
+  30%, 45% { opacity: .45; }
+  74%, 100% { transform: translate3d(28%, 12%, 0); opacity: 0; }
+}
+@keyframes sculpture-material-caustic { to { transform: rotate(360deg); } }
+@keyframes sculpture-material-glint { 0%, 65%, 100% { opacity: 0; transform: scale(.35) rotate(0); } 78% { opacity: .9; transform: scale(1) rotate(45deg); } }
+@media (max-width: 760px) {
+  .home-refined .security-thread { --workflow-object: 56px; width: 80px; }
+  .flow-sculpture__glint { width: 5px; height: 5px; }
+}
+@media (max-width: 380px) {
+  .home-refined .security-thread { --workflow-object: 46px; width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .security-thread__chain-signal { animation: none; stroke-dashoffset: -40; }
+  .flow-sculpture__assembly { transform: none; }
+  .flow-sculpture__reflection, .flow-sculpture__caustic, .flow-sculpture__lightwork { display: none; }
+}

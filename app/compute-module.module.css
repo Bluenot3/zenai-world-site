@@ -1,0 +1,67 @@
+.figure {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  margin: 0 -.4rem 0 0;
+}
+
+.art { display: block; width: 100%; height: auto; overflow: visible; }
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: .14rem 0 0;
+  color: #cbddd1;
+  text-transform: uppercase;
+  font: 500 clamp(.45rem, .64vw, .63rem)/1.4 var(--font-mono), monospace;
+  letter-spacing: .115em;
+  white-space: nowrap;
+}
+
+.legend span {
+  width: .28rem;
+  height: .28rem;
+  border: 1px solid #b7d8c2;
+  transform: rotate(45deg);
+}
+
+.signal {
+  stroke-dasharray: 7 103;
+  stroke-dashoffset: 9;
+  animation: bus-transit 4.9s linear infinite;
+}
+
+.sweep {
+  opacity: .14;
+  animation: die-sweep 7.8s cubic-bezier(.44, 0, .34, 1) infinite;
+}
+
+.status {
+  opacity: .68;
+  animation: die-status 4.9s ease-in-out infinite;
+}
+
+@keyframes bus-transit {
+  0% { stroke-dashoffset: 9; opacity: .1; }
+  14% { opacity: 1; }
+  65% { opacity: .9; }
+  86%, 100% { stroke-dashoffset: -110; opacity: 0; }
+}
+
+@keyframes die-sweep {
+  0%, 20% { transform: translateX(0); opacity: 0; }
+  35% { opacity: .92; }
+  69%, 100% { transform: translateX(84px); opacity: 0; }
+}
+
+@keyframes die-status {
+  0%, 100% { opacity: .47; }
+  29% { opacity: 1; }
+  68% { opacity: .59; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal, .sweep, .status { animation: none; }
+}

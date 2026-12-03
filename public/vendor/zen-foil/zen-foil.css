@@ -1,0 +1,16 @@
+/* Scoped integration. The original renderer owns its shadow styles. */
+zen-foil { display:block; position:relative; aspect-ratio:var(--zen-foil-aspect,1.6); overflow:hidden; background:var(--zen-foil-poster,var(--zf-poster,radial-gradient(120% 95% at 30% 15%,#101628,#05070d 72%))); }
+zen-foil[theme="paper"] { background:var(--zen-foil-poster,var(--zf-poster,#faf8f3)); }
+zen-foil[scene="banner"] { aspect-ratio:var(--zen-foil-aspect,4); }
+zen-foil[scene="certificate"] { aspect-ratio:var(--zen-foil-aspect,1.414); }
+zen-foil[scene="engrave"] { aspect-ratio:var(--zen-foil-aspect,1.3333333333); }
+zen-foil[scene="vault"] { aspect-ratio:var(--zen-foil-aspect,1); }
+zen-foil[scene="stage"],zen-foil[scene="field"] { aspect-ratio:var(--zen-foil-aspect,1.7777777778); }
+.zf-frame { margin:0; min-width:0; }
+.zf-frame > zen-foil { width:100%; border-radius:inherit; }
+.zf-frame > figcaption { margin-block:.75rem 0; }
+zen-foil > [data-zf-fallback] { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; padding:clamp(1rem,4vw,2rem); text-align:center; color:var(--zen-foil-fallback-ink,#e8edf5); }
+zen-foil[theme="paper"] > [data-zf-fallback] { color:var(--zen-foil-fallback-ink,#101822); }
+zen-foil > img[data-zf-fallback] { width:100%; height:100%; padding:0; object-fit:contain; }
+zen-foil[data-live]:not([data-static]) > [data-zf-fallback] { visibility:hidden; }
+zen-foil[data-static] > [data-zf-fallback] { visibility:visible; }
