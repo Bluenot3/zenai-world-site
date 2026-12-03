@@ -1,0 +1,132 @@
+/* ZEN's existing treasury graphics: cut metal edges, optical glass, fine foil.
+   These finishes add no layout height or continuously running JavaScript. */
+.home-refined .sovereign-seal {
+  border-color: #255e625c;
+  background:
+    radial-gradient(ellipse at 30% 16%, #ffffffb3, transparent 52%),
+    repeating-conic-gradient(from 3deg, #1b75691c 0 .32deg, transparent .5deg 3deg),
+    radial-gradient(circle, #f3fbf5ed 0 39%, #dceee9a6 40% 59%, #e9f5ee3b 60%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 3px #244a4924,
+    inset 0 0 0 8px #ffffff40,
+    inset 0 0 0 9px #377f7638,
+    0 2px 3px #123e4514,
+    0 24px 38px -25px #123e454f,
+    0 48px 95px -45px #326a695c;
+}
+.home-refined .sovereign-seal::before {
+  border-style: solid;
+  border-color: #b89e6738;
+  box-shadow: inset 0 0 0 1px #ffffffa6, inset 0 0 0 8px #d9ede538, inset 0 0 0 9px #3e786226;
+}
+.home-refined .sovereign-seal::after {
+  border-color: #497b7652;
+  background:
+    radial-gradient(ellipse at var(--light-x, 32%) var(--light-y, 18%), #fffdf0f2, transparent 63%),
+    repeating-radial-gradient(circle, transparent 0 11px, #397c720a 11.5px 12px),
+    linear-gradient(145deg, #f2faf5e6, #d6e9e3e6 58%, #eaf4e3e6);
+  box-shadow: inset 0 2px 2px #fff, inset 0 -5px 12px #164c4d21, 0 1px 0 #fff;
+}
+.home-refined .seal-core {
+  border-color: #b0cdc28c;
+  box-shadow: 0 2px 3px #05232566, 0 24px 40px -18px #153f4680, 0 0 0 5px #f6fcf3d9, 0 0 0 6px #558f8459, 0 0 0 9px #ffffff38;
+}
+.home-refined .seal-core::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #ffffff24, transparent 37% 62%, #af92cf10);
+  box-shadow: inset 0 1px 0 #ffffff59, inset 0 0 0 2px #ffffff0d;
+}
+.home-refined .seal-type { color: #235953; text-shadow: 0 1px 0 #ffffffd9; }
+.home-refined .seal-spectrum { opacity: .82; }
+.home-refined .seal-lightwork__engraving { stroke-opacity: .6; }
+.home-refined .optical-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at var(--light-x, 32%) var(--light-y, 18%), #ffffff59, transparent 42%);
+  opacity: .2;
+  transition: opacity 400ms ease;
+}
+.home-refined [data-optical-active="true"] .optical-sheen::after { opacity: .75; }
+.home-refined .note-frame {
+  border-color: #50797130;
+  box-shadow: inset 0 0 0 5px #ffffff52, inset 0 0 0 6px #719e8721, 0 0 0 1px #ffffff94;
+}
+.home-refined .corner--brand {
+  background: linear-gradient(140deg, #ffffffed, #e3eee5d9 60%, #f7ecd2b3);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #607e6c38, 0 3px 8px #244f4714;
+}
+.home-refined .security-thread {
+  border-left-color: #5aab9552;
+  border-right-color: #b9986257;
+  box-shadow: inset 1px 0 0 #ffffffc2, inset -1px 0 0 #ffffffa3, inset 5px 0 8px #41978814, inset -5px 0 8px #c89a4221, 0 0 0 2px #ffffff47, 0 0 0 3px #3a837d12, 0 6px 24px #194f4321;
+}
+.home-refined .security-thread__packet {
+  background: linear-gradient(132deg, #ffffffed, #e5fcfaa6 36%, #d6d3fb8c 66%, #fff0c7cc);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #446e7033, inset 0 0 0 2px #ffffff42, 0 2px 0 #8aa9a14d, 0 4px 9px #26443d1a, 0 0 10px var(--packet-glow);
+}
+.home-refined .security-thread__packet::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dotted currentColor;
+  opacity: .16;
+  pointer-events: none;
+}
+.home-refined .route-card {
+  border-color: #557c6c38;
+  box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #577b6521, 0 2px 4px #23453f08, 0 20px 40px -30px #23453f52;
+}
+.home-refined .route-sigil { opacity: .48; }
+@media (max-width: 760px) {
+  .home-refined .sovereign-seal { box-shadow: inset 0 1px 0 #fff, inset 0 0 0 7px #ffffff40, inset 0 0 0 8px #377f7638, 0 20px 32px -20px #123e4566; }
+  .home-refined .seal-lightwork__engraving { stroke-opacity: .46; }
+  .home-refined .optical-sheen::after { opacity: .2; transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-refined .sovereign-seal::after { background-position: center; }
+  .home-refined .optical-sheen::after { transition: none; }
+}
+
+/* Original model-rendered material under live, resolution-independent ringwork. */
+.home-refined .sovereign-seal--modelled {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: 0 24px 55px -35px #1d4e4959;
+}
+.home-refined .seal-material {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+.home-refined .sovereign-seal--modelled::before { display: none; }
+.home-refined .sovereign-seal--modelled::after {
+  border: 0;
+  background: radial-gradient(ellipse at var(--light-x, 32%) var(--light-y, 18%), #fffce966, transparent 72%);
+  box-shadow: none;
+}
+.home-refined .sovereign-seal--modelled .seal-lightwork { opacity: .56; }
+.home-refined .sovereign-seal--modelled .seal-spectrum { opacity: .68; }
+.home-refined .sovereign-seal--modelled .seal-type {
+  padding: .35em .65em;
+  border-radius: 999px;
+  color: #1b4a4a;
+  background: #f4fbf360;
+  text-shadow: 0 1px 0 #ffffffd9;
+}
+@media (max-width: 760px) {
+  .home-refined .sovereign-seal--modelled { box-shadow: 0 15px 32px -25px #1d4e494d; }
+  .home-refined .sovereign-seal--modelled .seal-lightwork { opacity: .42; }
+}

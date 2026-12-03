@@ -1,0 +1,84 @@
+{
+  "generator": "Built-in imagegen",
+  "material_reference": "public/zen-treasury-seal-v2.png",
+  "assets": [
+    {
+      "kind": "gyroscope",
+      "prompt": "Use case: style-transfer. Asset type: one transparent 3D sculpture for the animated holographic strip on the ZEN AI Co. website.\nInput image 1 is the MATERIAL REFERENCE: the existing ZEN treasury seal. Derive a NEW sculpture in the same material family; do not reproduce the circular seal or its typography. Preserve its extraordinarily refined optical-cut crystal, pale mint glass, platinum-silver fluting, polished champagne-gold filigree, prismatic lavender/cyan reflections, and tiny machined beads.\nStyle: sophisticated physically rendered luxury optical instrument, macro product photography, exquisite geometry and fine micro-detail, true volume, convincing refraction and reflections, sharp clean bevels, soft studio key light from upper left. Pale translucent mint and near-clear crystal dominate, restrained warm gold, no dark green plastic. Elegant and architecturally coherent, worthy of the supplied seal.\nComposition: EXACTLY ONE COMPLETE isolated object, square frame, centered, fill about 78% of frame, full silhouette with clear padding on every side. A genuine transparent alpha background, no backdrop or floor. No text, letters, numbers, labels, logos, watermark, title, border, interface, or explanatory symbols. This is a premium website cutout, legible at small sizes.\nSubject: A photonic gyroscope: three inclined interlocking precision rings in finely fluted platinum and beaded champagne gold, with small inlaid cut-crystal segments and a floating faceted pale-mint optical sphere at the center. The rings cross in different 3D planes and have real thickness. Three-quarter camera angle. A single compact connected sculptural instrument, not a coin.",
+      "master": "design/artwork/zen-flow-gyroscope-v2.png",
+      "widths": [
+        128,
+        256,
+        384,
+        512,
+        768
+      ],
+      "displayBase": "/brand-artwork/zen-flow-gyroscope-v2"
+    },
+    {
+      "kind": "strata",
+      "prompt": "Use case: style-transfer. Asset type: one transparent 3D sculpture for the animated holographic strip on the ZEN AI Co. website.\nInput image 1 is the MATERIAL REFERENCE: the existing ZEN treasury seal. Derive a NEW sculpture in the same material family; do not reproduce the circular seal or its typography. Preserve its extraordinarily refined optical-cut crystal, pale mint glass, platinum-silver fluting, polished champagne-gold filigree, prismatic lavender/cyan reflections, and tiny machined beads.\nStyle: sophisticated physically rendered luxury optical instrument, macro product photography, exquisite geometry and fine micro-detail, true volume, convincing refraction and reflections, sharp clean bevels, soft studio key light from upper left. Pale translucent mint and near-clear crystal dominate, restrained warm gold, no dark green plastic. Elegant and architecturally coherent, worthy of the supplied seal.\nComposition: EXACTLY ONE COMPLETE isolated object, square frame, centered, fill about 78% of frame, full silhouette with clear padding on every side. A genuine transparent alpha background, no backdrop or floor. No text, letters, numbers, labels, logos, watermark, title, border, interface, or explanatory symbols. This is a premium website cutout, legible at small sizes.\nSubject: A levitating optical memory stack: five thick transparent pale-mint square glass lamellae with chamfered crystal corners, delicately milled platinum edges and hair-fine gold inlays. Each plate is separated by a small air gap; a faceted mint optical core aligns through their centers. Three-quarter isometric view reveals all five layered surfaces. Refined physical material detail, no writing or screen content.",
+      "master": "design/artwork/zen-flow-strata-v2.png",
+      "widths": [
+        128,
+        256,
+        384,
+        512,
+        768
+      ],
+      "displayBase": "/brand-artwork/zen-flow-strata-v2"
+    },
+    {
+      "kind": "prism",
+      "prompt": "Use case: style-transfer. Asset type: one transparent 3D sculpture for the animated holographic strip on the ZEN AI Co. website.\nInput image 1 is the MATERIAL REFERENCE: the existing ZEN treasury seal. Derive a NEW sculpture in the same material family; do not reproduce the circular seal or its typography. Preserve its extraordinarily refined optical-cut crystal, pale mint glass, platinum-silver fluting, polished champagne-gold filigree, prismatic lavender/cyan reflections, and tiny machined beads.\nStyle: sophisticated physically rendered luxury optical instrument, macro product photography, exquisite geometry and fine micro-detail, true volume, convincing refraction and reflections, sharp clean bevels, soft studio key light from upper left. Pale translucent mint and near-clear crystal dominate, restrained warm gold, no dark green plastic. Elegant and architecturally coherent, worthy of the supplied seal.\nComposition: EXACTLY ONE COMPLETE isolated object, square frame, centered, fill about 78% of frame, full silhouette with clear padding on every side. A genuine transparent alpha background, no backdrop or floor. No text, letters, numbers, labels, logos, watermark, title, border, interface, or explanatory symbols. This is a premium website cutout, legible at small sizes.\nSubject: A luminous faceted crystal core: a large clear cuboctahedral cut-crystal body with a suspended small pale-mint geometric core, restrained iridescent internal refractions, fine champagne-gold edge ribs and delicate platinum corner joints. Many crisp polygonal facets with physically plausible depth and optical dispersion. Three-quarter macro view, bold compact silhouette, not a flat jewel drawing.",
+      "master": "design/artwork/zen-flow-prism-v2.png",
+      "widths": [
+        128,
+        256,
+        384,
+        512,
+        768
+      ],
+      "displayBase": "/brand-artwork/zen-flow-prism-v2"
+    },
+    {
+      "kind": "iris",
+      "prompt": "Use case: style-transfer. Asset type: one transparent 3D sculpture for the animated holographic strip on the ZEN AI Co. website.\nInput image 1 is the MATERIAL REFERENCE: the existing ZEN treasury seal. Derive a NEW sculpture in the same material family; do not reproduce the circular seal or its typography. Preserve its extraordinarily refined optical-cut crystal, pale mint glass, platinum-silver fluting, polished champagne-gold filigree, prismatic lavender/cyan reflections, and tiny machined beads.\nStyle: sophisticated physically rendered luxury optical instrument, macro product photography, exquisite geometry and fine micro-detail, true volume, convincing refraction and reflections, sharp clean bevels, soft studio key light from upper left. Pale translucent mint and near-clear crystal dominate, restrained warm gold, no dark green plastic. Elegant and architecturally coherent, worthy of the supplied seal.\nComposition: EXACTLY ONE COMPLETE isolated object, square frame, centered, fill about 78% of frame, full silhouette with clear padding on every side. A genuine transparent alpha background, no backdrop or floor. No text, letters, numbers, labels, logos, watermark, title, border, interface, or explanatory symbols. This is a premium website cutout, legible at small sizes.\nSubject: An exquisite optical iris mechanism: an eight-blade champagne-gold aperture surrounding a pale-mint crystal lens, encased by several concentric thick precision fluted platinum and prismatic cut-crystal rings. Very fine beaded gold seams, visible blade overlap and convincing machined depth. Tilt the circular instrument into a gentle three-quarter view so its thickness is apparent. No lettering or emblem, no badge design.",
+      "master": "design/artwork/zen-flow-iris-v2.png",
+      "widths": [
+        128,
+        256,
+        384,
+        512,
+        768
+      ],
+      "displayBase": "/brand-artwork/zen-flow-iris-v2"
+    },
+    {
+      "kind": "ribbon",
+      "prompt": "Use case: style-transfer. Asset type: one transparent 3D sculpture for the animated holographic strip on the ZEN AI Co. website.\nInput image 1 is the MATERIAL REFERENCE: the existing ZEN treasury seal. Derive a NEW sculpture in the same material family; do not reproduce the circular seal or its typography. Preserve its extraordinarily refined optical-cut crystal, pale mint glass, platinum-silver fluting, polished champagne-gold filigree, prismatic lavender/cyan reflections, and tiny machined beads.\nStyle: sophisticated physically rendered luxury optical instrument, macro product photography, exquisite geometry and fine micro-detail, true volume, convincing refraction and reflections, sharp clean bevels, soft studio key light from upper left. Pale translucent mint and near-clear crystal dominate, restrained warm gold, no dark green plastic. Elegant and architecturally coherent, worthy of the supplied seal.\nComposition: EXACTLY ONE COMPLETE isolated object, square frame, centered, fill about 78% of frame, full silhouette with clear padding on every side. A genuine transparent alpha background, no backdrop or floor. No text, letters, numbers, labels, logos, watermark, title, border, interface, or explanatory symbols. This is a premium website cutout, legible at small sizes.\nSubject: An elegant interwoven double Mobius sculpture: one continuous thick near-clear pale-mint optical-glass ribbon interlocks with one finely fluted champagne-gold and platinum ribbon. Flowing curved triangular cross-sections, soft bevels, prismatic cut-crystal edge detailing, perfect balanced knot geometry with two open spaces and convincing front/back crossings. Full three-dimensional volume, similar richness to the reference seal but a completely distinct sculptural loop.",
+      "master": "design/artwork/zen-flow-ribbon-v2.png",
+      "widths": [
+        128,
+        256,
+        384,
+        512,
+        768
+      ],
+      "displayBase": "/brand-artwork/zen-flow-ribbon-v2"
+    },
+    {
+      "kind": "constellation",
+      "prompt": "Use case: style-transfer. Asset type: one transparent 3D sculpture for the animated holographic strip on the ZEN AI Co. website.\nInput image 1 is the MATERIAL REFERENCE: the existing ZEN treasury seal. Derive a NEW sculpture in the same material family; do not reproduce the circular seal or its typography. Preserve its extraordinarily refined optical-cut crystal, pale mint glass, platinum-silver fluting, polished champagne-gold filigree, prismatic lavender/cyan reflections, and tiny machined beads.\nStyle: sophisticated physically rendered luxury optical instrument, macro product photography, exquisite geometry and fine micro-detail, true volume, convincing refraction and reflections, sharp clean bevels, soft studio key light from upper left. Pale translucent mint and near-clear crystal dominate, restrained warm gold, no dark green plastic. Elegant and architecturally coherent, worthy of the supplied seal.\nComposition: EXACTLY ONE COMPLETE isolated object, square frame, centered, fill about 78% of frame, full silhouette with clear padding on every side. A genuine transparent alpha background, no backdrop or floor. No text, letters, numbers, labels, logos, watermark, title, border, interface, or explanatory symbols. This is a premium website cutout, legible at small sizes.\nSubject: A compact three-dimensional optical constellation: a central finely faceted pale-mint crystal polyhedron held inside six small satellite optical spheres in different 3D planes. The spheres have cut-crystal shells and fine gold equatorial rings, connected to the core by elegant hair-thin gold and transparent-glass struts. A single balanced suspended geodesic sculpture. Fine engraved metal edges, jewel-like refraction; sophisticated sparse geometry, not a flat diagram or cartoon atom.",
+      "master": "design/artwork/zen-flow-constellation-v2.png",
+      "widths": [
+        128,
+        256,
+        384,
+        512,
+        768
+      ],
+      "displayBase": "/brand-artwork/zen-flow-constellation-v2"
+    }
+  ]
+}

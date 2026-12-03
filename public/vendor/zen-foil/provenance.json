@@ -1,0 +1,16 @@
+{
+  "kit_version": "1.0.0",
+  "engine_version": "1.0.0",
+  "engine_source": "https://claude.ai/artifact/L2yGPxLHAbaRiaH5eNNthU",
+  "engine_capture": "Exact inline authored ES module recovered from the public specimen; no shader or rendering code changed.",
+  "engine_bytes": 218051,
+  "engine_sha256": "29ef060cc60601f3691d1b499c5e6e53d85dff0b2ca53660b8f6d09d7d1eedc2",
+  "portfolio_repository": "https://github.com/Bluenot3/alex-leschik",
+  "portfolio_commit": "d80fbdaf13a61fd5b13e27cd7ac24baebe9447f7",
+  "portfolio_source": "Existing .agents/skills/zen-portfolio-animation-standard/assets/source snapshot at that commit; its own manifest hashes are preserved.",
+  "portable_scenes": 11,
+  "portfolio_source_scenes": 23,
+  "captured_at": "2026-10-12",
+  "renderer_verification": "Structural validation only; live WebGPU/WebGL2 visual certification is required per target and device.",
+  "known_previous_issue": "The artifact advertises /skills/zen-foil/dist/zen-foil.js on repository main, but that path was absent at this commit. This kit vendors its runtime locally instead."
+}

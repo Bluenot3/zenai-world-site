@@ -1,0 +1,58 @@
+/* The chapters below the hero share a warmer paper tone and clearer text hierarchy. */
+.home-refined .routes-section {
+  padding-inline:var(--page-x); background:linear-gradient(145deg,#f6f7ec,#e9f1eb);
+  border-block:1px solid #acc7b977;
+}
+.home-refined .routes-section .section-intro,
+.home-refined .route-grid,.home-refined .route-sequence { max-width:1240px; margin-inline:auto; }
+.home-refined .routes-section .section-intro { text-align:left; }
+.home-refined .routes-section .section-intro p { margin-inline:0; max-width:54ch; }
+.home-refined .route-card,.home-refined .route-card:nth-child(n) {
+  padding:clamp(1.05rem,1.75vw,1.55rem); gap:1rem; border-radius:13px;
+  background:radial-gradient(ellipse at 72% 28%,#2c5b5280,transparent 70%),#0e2b31;
+  border-color:#4d7465;
+}
+.home-refined .route-card:nth-child(2) { background:radial-gradient(ellipse at 72% 28%,#426752a0,transparent 71%),#112e30; }
+.home-refined .route-card:nth-child(3) { background:radial-gradient(ellipse at 73% 27%,#4d607c9c,transparent 71%),#182e3a; }
+.home-refined .route-card:nth-child(4) { background:radial-gradient(ellipse at 70% 28%,#846b477e,transparent 70%),#292f2e; }
+.home-refined .route-card>.capability-art { width:100%; margin:0; max-height:150px; }
+.home-refined .route-signal { color:#d0ded2; font-size:.63rem; }
+.home-refined .route-card h3 { font-size:clamp(1.9rem,2.4vw,2.8rem); }
+.home-refined .route-card p { color:#c4d7d1; font-size:.9rem; line-height:1.6; }
+.home-refined .route-enter { color:#efe0b8; line-height:1.35; }
+.home-refined .route-note-frame { opacity:.42; }
+.home-refined .answer-layer { background:linear-gradient(140deg,#fbfaf4,#eaf3ed); border-top:1px solid #b8cfc066; }
+.home-refined .answer-item[open] { background:#ffffff86; }
+.home-refined .answer-item { padding-inline:clamp(.55rem,1.3vw,1rem); }
+.home-refined .answer-item p { color:#385851; }
+.home-refined .footer-plate { background:#f7f9f0eb; }
+@media(max-width:600px) {
+  .home-refined .route-note-frame { display:none; }
+  .home-refined .route-card > .capability-art { max-height:118px; }
+}
+
+/* The full navigation already links to the publication on larger screens. */
+.home-refined .topbar-weekly { display: none; }
+@media (max-width: 979px) {
+  .home-refined .topbar-weekly {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: .25rem;
+    color: #245a54;
+    font-size: .82rem;
+    font-weight: 570;
+    white-space: nowrap;
+    text-underline-offset: .25em;
+  }
+  .home-refined .topbar-weekly:hover { text-decoration: underline; }
+}
+@media (max-width: 360px) {
+  .home-refined .topbar-weekly-prefix { display: none; }
+}
+@media (max-width: 390px) {
+  .home-refined .topbar { padding-inline: .75rem; }
+  .home-refined .topbar .brand { gap: .5rem; }
+  .home-refined .topbar .brand strong { font-size: 1.08rem; white-space: nowrap; }
+  .home-refined .topbar-actions { gap: .25rem; }
+}

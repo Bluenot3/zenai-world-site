@@ -1,0 +1,100 @@
+/* Large decorative fields stay still; precise local instruments provide motion. */
+.living-gradient,
+.hologram-wash,
+.treasury-fiber-field::before,
+.treasury-fiber-field::after {
+  animation: none;
+}
+.living-gradient { inset: 0; filter: none; }
+.hologram-wash { inset: 0; filter: none; opacity: .75; }
+.paper-grain { opacity: .18; }
+
+/* Refine the existing engraving, type, and controls without changing the composition. */
+.site-shell :where(a, button, summary):focus-visible {
+  outline: 2px solid #0c8c81;
+  outline-offset: 5px;
+}
+.site-shell :where(h1, h2, h3, h4, p) { overflow-wrap: break-word; }
+.site-shell .hero h1 { line-height: .94; }
+.site-shell .hero h1 span { padding-bottom: .08em; }
+.site-shell .hero-copy > p,
+.site-shell .section-intro p,
+.site-shell .route-card p { font-size: 1rem; line-height: 1.75; }
+.site-shell .desktop-nav a { font-size: .875rem; color: #426470; letter-spacing: .015em; }
+.site-shell .desktop-nav a:focus-visible::after { right: 0; left: 0; }
+.site-shell .primary-button,
+.site-shell .secondary-button { font-size: .875rem; }
+.site-shell .eyebrow { font-size: .75rem; letter-spacing: .15em; }
+.site-shell .route-enter { font-size: .875rem; }
+.site-shell .ledger-row small { font-size: .875rem; line-height: 1.55; }
+.site-shell .secondary-button { box-shadow: inset 0 1px 0 #fff, 0 3px 9px #17475408; }
+.site-shell .atlas-instrument { isolation: isolate; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-shell .brand-mark { transition: box-shadow 180ms ease; }
+  .site-shell .brand:hover .brand-mark { box-shadow: 0 8px 24px #16455124, 0 0 0 4px #e2f8f2; }
+}
+
+/* Pause ornaments before hydration and whenever their section leaves the viewport. */
+.site-shell [data-motion-scope],
+.site-shell [data-motion-scope] *,
+.site-shell [data-motion-scope]::before,
+.site-shell [data-motion-scope]::after,
+.site-shell [data-motion-scope] *::before,
+.site-shell [data-motion-scope] *::after { animation-play-state: paused; }
+.site-shell [data-motion-visible="true"],
+.site-shell [data-motion-visible="true"] *,
+.site-shell [data-motion-visible="true"]::before,
+.site-shell [data-motion-visible="true"]::after,
+.site-shell [data-motion-visible="true"] *::before,
+.site-shell [data-motion-visible="true"] *::after { animation-play-state: running; }
+.site-shell [data-motion-visible="false"],
+.site-shell [data-motion-visible="false"] *,
+.site-shell [data-motion-visible="false"]::before,
+.site-shell [data-motion-visible="false"]::after,
+.site-shell [data-motion-visible="false"] *::before,
+.site-shell [data-motion-visible="false"] *::after,
+.site-shell[data-page-hidden="true"] *,
+.site-shell[data-page-hidden="true"] *::before,
+.site-shell[data-page-hidden="true"] *::after { animation-play-state: paused; }
+
+.site-shell [id] { scroll-margin-top: calc(90px + var(--zen-announcement-offset, 0px)); }
+.drawer-panel { overscroll-behavior: contain; max-height: 100dvh; padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+.drawer-links a { min-height: 44px; }
+.map-button:focus-visible,
+.mobile-dock a:focus-visible,
+.mobile-dock button:focus-visible { outline: 2px solid #078a82; outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  body { padding-bottom: 0; }
+  body:has(.mobile-dock) { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .site-shell .topbar { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+  .site-shell .topbar::after { display: none; }
+  .site-shell .topbar .map-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 68px; min-height: 44px; font-size: .85rem; }
+  .site-shell .topbar .primary-button { display: none; }
+  .site-shell .topbar-actions { grid-column: 2; }
+  .site-shell .brand { min-width: 0; }
+  .hero { min-height: 0; padding-top: 5rem; padding-bottom: 3rem; }
+  .hero-actions a { min-height: 48px; font-size: .875rem; }
+  .mobile-dock { background: rgba(248, 252, 249, .97); backdrop-filter: none; }
+  .mobile-dock a, .mobile-dock button { min-height: 48px; font-size: .8rem; }
+  .topbar { background: rgba(248, 252, 251, .97); backdrop-filter: none; }
+  .hologram-wash, .treasury-fiber-field { display: none; }
+  .security-thread, .security-thread::before, .security-thread::after,
+  .security-thread__microtype, .security-thread__cipher,
+  .security-thread__prism, .security-thread__lens,
+  .currency-rail__track { animation: none; }
+  .ledger-row { grid-template-columns: 28px minmax(0, .65fr) minmax(0, 1fr) 22px; }
+  .ledger-row small { font-size: .875rem; line-height: 1.55; }
+  .footer-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+  input, textarea, select { font-size: max(16px, 1em); }
+}
+
+@media (pointer: coarse) {
+  a, button { touch-action: manipulation; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site-shell *, .site-shell *::before, .site-shell *::after { animation: none !important; transition: none !important; }
+}

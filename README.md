@@ -169,7 +169,7 @@ Strategic sequencing and the 12-month operating plan are governed by the [ZEN Po
 
 Production is delivered through OpenAI Sites and the custom ZEN domain.
 
-This repository starts from published Sites version **89** (source commit `23787e34bd3a0f31d85e32a8a1845689333082c1`). It is a source mirror; pushing to GitHub does not publish to Sites.
+This repository mirrors published Sites version **91** (source commit `869cabdff7e6ac619954f08778830575ee41d166`). GitHub hosts the development source. Production releases go through OpenAI Sites.
 
 To build for local verification or a future Sites release:
 

@@ -1,0 +1,38 @@
+{
+  "generation_mode": "built-in image_gen defaults",
+  "outputs": [
+    {
+      "name": "arsenal-capability-engine-v2.png",
+      "path": "public/arsenal-capability-engine-v2.png",
+      "format": "PNG",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "prompt": "Use case: precise-object-edit\nAsset type: premium conceptual operations-engine art panel for the ZEN AI Co. website.\nInput image 1 is the edit target: retain the distinctive stacked cylindrical tower architecture, central optical-energy conduit, precise concentric base, dark graphite surfaces and champagne-gold support ribs. Elevate every material and small detail far beyond the original.\nRender a breathtaking physically credible intelligent operations core, like an exquisitely engineered sovereign computing instrument. Precision-machined cut platinum and champagne-gold metal, optically clear borosilicate glass, finely articulated silicon interconnects, mint/teal/gold optical foils, subtly luminous cyan and small violet optical pathways. Replace ornamental clutter with immaculate purposeful engraved microstructures, intricate guilloche machining, tiny fasteners and perfect edge bevels; the architecture remains visibly layered and intricate.\nComposition: LANDSCAPE 4:3 website panel. Entire tall core contained in frame, centered with elegant breathing room on both sides, slightly low camera perspective, clean controlled studio scene with a pale mint-gray gradient and softly reflective ground. The core remains the clear focal point, with enough shadow contrast for gold/glass surfaces to read. Incredible photographic realism, sophisticated directional studio lighting, crisp high-detail craftsmanship, coherent reflections, subtle caustics, restrained sovereign technology aesthetic.\nConstraints: no labels, no text, no letters, no numbers, no logos, no UI, no human figures, no fake application screenshot, no watermark. Conceptual architecture render only. Preserve the recognizable stacked tower and central conduit, while improving materials, precision and composition. No flames, no excessive neon, no lens flare bloom washing out fine detail.",
+      "source_image": "public/arsenal-capability-engine.jpg",
+      "original_preserved": true
+    },
+    {
+      "name": "zen-treasury-seal-v2.png",
+      "path": "public/zen-treasury-seal-v2.png",
+      "format": "PNG",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "prompt": "Use case: product-mockup\nAsset type: premium circular optical treasury-seal BACKPLATE for the ZEN AI Co. website, designed to sit under an exact logo added separately by the website.\nPrimary request: one photoreal 3D circular instrument, straight-on ORTHOGRAPHIC view, precisely round and geometrically concentric. A masterfully machined platinum and pale mint metal disk with champagne-gold accents, concentric stepped beveled rims, very fine guilloche engraving, and optically iridescent crystal/glass rings. Exquisitely detailed microgrooves and fine radial machining in the outer annulus; delicate physically believable studio reflections and crisp edge highlights. White, pale mint, cyan, champagne gold, and tiny controlled violet accents. Elegant sovereign currency craftsmanship meets advanced optical engineering.\nCenter: an entirely EMPTY, CLEAN, PALE MINT GLASS circle occupying inner approximately 55 percent of the full instrument diameter. Absolutely no design inside this inner center, which must accept a separate exact logo overlay.\nComposition: square canvas, centered, full circular object visible with generous transparent margin on all sides. Entire rim and all details contained inside the round perimeter. Truly transparent background outside the instrument with alpha; no backdrop or ground plane, no enclosing square plate, no scene.\nStyle: exceptional professional macro product photography, coherent metal and glass reflection, controlled soft studio lights, very crisp fine engraving, smooth realistic crystal, no artificial overbloom.\nConstraints: no letters, no text, no logo, no icons, no symbols, no numbers, no humans, no watermark, no decorative object outside the circumference. The clean center must stay blank. Transparent background required.",
+      "source_image": null,
+      "original_preserved": true
+    }
+  ],
+  "integration": "Original ZEN logo remains a separate unchanged overlay. Native model outputs are retained; responsive WebP variants are generated without enlargement."
+}

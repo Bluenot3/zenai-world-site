@@ -1,0 +1,10 @@
+import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+export const computeIntakeChallenges = sqliteTable("compute_intake_challenges", {
+ id:text("id").primaryKey(), visitorHash:text("visitor_hash").notNull(), createdAt:integer("created_at").notNull(), expiresAt:integer("expires_at").notNull(),
+});
+export const computeInquiries = sqliteTable("compute_inquiries", {
+ id:text("id").primaryKey(), reference:text("reference").notNull(), clientKey:text("client_key").notNull(), challengeId:text("challenge_id").notNull(), payloadHash:text("payload_hash").notNull(), createdAt:text("created_at").notNull(), sourcePage:text("source_page").notNull(), category:text("category").notNull(),
+ fullName:text("full_name").notNull(), email:text("email").notNull(), company:text("company").notNull(), payloadJson:text("payload_json").notNull(), consentVersion:text("consent_version").notNull(), status:text("status").notNull(), priority:text("priority").notNull(), priorityReason:text("priority_reason").notNull(), followUpStatus:text("follow_up_status").notNull(), arsenalSyncStatus:text("arsenal_sync_status").notNull(), notificationStatus:text("notification_status").notNull(), isTest:integer("is_test").notNull(),
+}, table => [uniqueIndex("compute_reference_unique").on(table.reference), uniqueIndex("compute_client_unique").on(table.clientKey), uniqueIndex("compute_challenge_unique").on(table.challengeId), index("compute_created_idx").on(table.createdAt),index("compute_payload_idx").on(table.payloadHash)]);
+export const computeRateBuckets = sqliteTable("compute_rate_buckets", { id:text("id").primaryKey(), attempts:integer("attempts").notNull(), expiresAt:integer("expires_at").notNull() });
+export const computeNotificationOutbox = sqliteTable("compute_notification_outbox", { id:text("id").primaryKey(), inquiryId:text("inquiry_id").references(()=>computeInquiries.id), channel:text("channel").notNull(), status:text("status").notNull(), attempts:integer("attempts").notNull(), providerId:text("provider_id"), lastError:text("last_error"), updatedAt:text("updated_at").notNull() });

@@ -1,0 +1,4 @@
+"use client";
+import {useState,type ReactNode} from "react";
+import styles from "./zen-weekly.module.css";
+export function ArchiveDisplay({children}:{children:ReactNode}){const [layout,setLayout]=useState<"gallery"|"ledger">("gallery");return <div className={styles.archiveDisplay} data-layout={layout}><div className={styles.archiveDisplayControls} role="group" aria-label="Archive display"><span>Explore the editions</span><button type="button" onClick={()=>setLayout("gallery")} aria-pressed={layout==="gallery"}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zm10 0h6v6h-6zM2 12h6v6H2zm10 0h6v6h-6z"/></svg>Gallery</button><button type="button" onClick={()=>setLayout("ledger")} aria-pressed={layout==="ledger"}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg>List</button></div>{children}</div>;}

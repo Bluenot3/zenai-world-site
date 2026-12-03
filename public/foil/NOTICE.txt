@@ -1,0 +1,33 @@
+ZEN foil engine 1.0.0
+
+The locally bundled engine is the exact module in the user-supplied
+ZEN-FOIL Specimen Book:
+https://claude.ai/artifact/L2yGPxLHAbaRiaH5eNNthU
+
+Original bundle attribution is retained in zen-foil-1.0.0.js.
+Its DM Mono glyph subset is licensed under SIL OFL 1.1;
+the font license is included in DM-Mono-OFL.txt.
+
+arsenal-editions-v1.js is the site-specific portrait adapter. The original
+poster compositions are retained, with no image zoom or microprint bands
+covering their borders. All assets are served from the ZEN site.
+
+arsenal-motion-v2.js mounts the network, globe, vault, seal and banner scenes
+from the same specimen book, with ZEN-specific inscriptions. The motion
+theater also includes a vector mission chronometer. Posters render directly
+from their original JPEG files, separate from every GPU surface.
+
+zen-foil-1.0.0-precision.js retains the original scene shaders verbatim.
+Its only runtime changes forward an opt-in pixelPerfect mounting option and
+preserve native device pixel ratio up to 3 for those views. Frame scheduling,
+offscreen suspension, WebGPU/WebGL fallback and the original engine remain
+unchanged.
+
+Current showcase: arsenal-motion-v3.js loads the pinned, unmodified runtime
+under vendor/zen-foil/ (provenance and font license accompany it). It uses
+the authored globe, vault, certificate, network, U.S. map and seal scenes.
+The globe edition extends the scene API for a continuous turn, stronger
+coastline highlights and a narrower atmospheric halo. The adapter applies
+native view sizing up to 3x with a four-million-pixel cap per view. Rendering
+and scheduling still use one shared original engine. An additional vault
+sculpture shares that engine and suspends outside the viewport.

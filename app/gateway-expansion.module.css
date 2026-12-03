@@ -1,0 +1,42 @@
+.expansion { color: #173c43; }
+.eyebrow { color: #39766f; font: 600 .7rem/1.5 var(--font-mono),monospace; text-transform: uppercase; letter-spacing: .12em; }
+.company { display: grid; grid-template-columns: minmax(0,1fr) 250px; gap: 3rem; align-items: center; max-width: 1280px; margin: auto; padding: clamp(3rem,5vw,5rem) var(--page-x); }
+.company h2,.impact h2,.team h2 { font: 500 clamp(2.5rem,4vw,4.4rem)/1.03 var(--font-display),serif; letter-spacing: -.04em; margin: .8rem 0 1rem; text-wrap: balance; }
+.company p,.teamIntro p { font-size: 1rem; line-height: 1.75; color: #48666b; max-width: 65ch; margin: 0; }
+.companyActions a,.teamLinks a { display: inline-flex; gap: 1rem; align-items: center; min-height: 44px; color: #176b64; font-size: .875rem; font-weight: 700; text-underline-offset: 5px; }
+.companyActions { margin-top: 1rem; }
+.civicSeal { position: relative; display: grid; place-items: center; width: 230px; aspect-ratio: 1; margin: auto; }
+.civicSealRays { position: absolute; inset: 0; border: 1px solid #2b8a795c; border-radius: 50%; background: repeating-conic-gradient(from 6deg,#2c877033 0deg .35deg,transparent .45deg 6deg); mask-image: radial-gradient(circle,transparent 53%,#000 54%,#000 65%,transparent 66%); }
+.civicSealOrbit { position: absolute; inset: 11px; border: 1px solid #ba955e80; border-radius: 50%; box-shadow: inset 0 0 0 9px #d9e8df,inset 0 0 0 10px #3f827837; }
+.civicSealCore { display: grid; place-items: center; gap: 8px; width: 125px; height: 125px; padding: 20px; border: 1px solid #b9cfc0; border-radius: 28px; background: #09232a; box-shadow: 0 10px 28px #0e3c3d1c; }
+.civicSealCore img { width: 73px; height: 73px; object-fit: contain; }
+.civicSealCore span { color: #cfdbc8; font: 500 .43rem/1.4 var(--font-mono),monospace; letter-spacing: .15em; text-transform: uppercase; }
+.civicSeal > small { position: absolute; bottom: 1px; font: 600 .47rem/1.5 var(--font-mono),monospace; letter-spacing: .11em; color: #55796e; }
+.impact { padding: clamp(3rem,5vw,5rem) var(--page-x); background: #e0ebe5; border-block: 1px solid #b8cec4; }
+.impactHeader { display: flex; align-items: end; justify-content: space-between; gap: 2rem; max-width: 1200px; margin: auto; }
+.impactHeader > a { color: #286b64; font-size: .875rem; min-height: 44px; display: inline-flex; align-items: center; gap: 1rem; white-space: nowrap; }
+.recordGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; max-width: 1200px; margin: 2rem auto 0; border: 1px solid #a9c2b7; border-radius: 12px; overflow: hidden; background: #b8cdc2; align-items: start; }
+.recordGrid > article { min-height: 100%; padding: 1.5rem; background: #f3f7f2; }
+.recordCode { font: 600 .65rem/1.4 var(--font-mono),monospace; letter-spacing: .12em; color: #9a7039; }
+.recordGrid h3 { font: 500 1.8rem/1.1 var(--font-display),serif; margin: 1.1rem 0 .8rem; }
+.recordGrid h3 a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.recordGrid h3 a span { font: 400 1rem/1 var(--font-sans); color: #498678; }
+.recordGrid p { font-size: .875rem; line-height: 1.7; color: #4c6969; min-height: 6em; }
+.recordGrid details { border-top: 1px solid #c2d6ca; margin-top: 1.5rem; }
+.recordGrid summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; color: #2a6960; font-size: .8rem; font-weight: 700; list-style: none; }
+.recordGrid summary::-webkit-details-marker { display: none; }
+.recordGrid details[open] summary > span { transform: rotate(45deg); }
+.recordFacts { margin: .5rem 0; }
+.recordFacts > div { margin-bottom: 1rem; }
+.recordFacts dt { color: #1e4948; font-size: .825rem; line-height: 1.5; font-weight: 700; }
+.recordFacts dd { margin: .3rem 0 0; font-size: .8rem; color: #4c6969; line-height: 1.65; }
+.recordAction { display: inline-flex; align-items: center; min-height: 44px; font-size: .8rem; color: #286b64; }
+.team { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 4rem; max-width: 1280px; margin: auto; padding: clamp(3rem,5vw,5rem) var(--page-x); }
+.teamLinks { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; }
+.teamLedger { border-top: 1px solid #a8c5b9; }
+.teamLedger article { display: flex; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid #b8d1c5; }
+.teamLedger article > span { color: #8d733d; font: 500 .7rem/1.8 var(--font-mono); }
+.teamLedger h3 { margin: 0; font-size: .95rem; font-weight: 700; }
+.teamLedger p { margin: .3rem 0 0; color: #52716d; font-size: .875rem; line-height: 1.65; }
+@media(max-width:1000px) { .recordGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .recordGrid p { min-height: 0; } }
+@media(max-width:650px) { .company { grid-template-columns: 1fr; gap: 1.5rem; } .civicSeal { width: 210px; } .impactHeader { display: block; } .recordGrid { grid-template-columns: 1fr; } .recordGrid > article { padding: 1.25rem; } .recordGrid h3 { font-size: 1.8rem; margin-top: .6rem; } .recordGrid details { margin-top: .8rem; } .recordGrid p { margin-block: .5rem; } .team { grid-template-columns: 1fr; gap: 1.5rem; } }

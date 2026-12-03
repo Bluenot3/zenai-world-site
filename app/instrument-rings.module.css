@@ -1,0 +1,32 @@
+.rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orbit,
+.counterOrbit,
+.engraving {
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+}
+.orbit { animation: orbit 16s linear -3s infinite; }
+.counterOrbit { animation: orbit 25s linear -8s infinite reverse; }
+.engraving { animation: orbit 96s linear infinite; }
+.rings[data-finish="gold"] .orbit { animation-duration: 20s; animation-delay: -7s; }
+.rings[data-finish="gold"] .counterOrbit { animation-duration: 30s; animation-delay: -11s; }
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .counterOrbit, .engraving { animation: none; }
+}
+
+@media (max-width: 760px) {
+  .engraving { animation: none; }
+}
