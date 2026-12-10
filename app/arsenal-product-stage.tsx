@@ -64,6 +64,17 @@ function ArsenalSystemLens() {
           ))}
         </svg>
         <div className={styles.lensCore}>
+          <img
+            className={styles.lensWreath}
+            src="/media/holiday/evergreen-wreath-256.webp"
+            srcSet="/media/holiday/evergreen-wreath-256.webp 256w, /media/holiday/evergreen-wreath-480.webp 480w, /media/holiday/evergreen-wreath-640.webp 640w"
+            sizes="(max-width: 620px) 198px, (max-width: 980px) min(40vw, 310px), min(19vw, 282px)"
+            width={256}
+            height={256}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
           <span className={styles.lensBrand}>
             <Image src="/zen-mark.png" alt="" width={128} height={128} sizes="(max-width: 760px) 64px, 88px" fetchPriority="low" />
           </span>

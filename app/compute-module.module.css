@@ -8,6 +8,10 @@
 
 .art { display: block; width: 100%; height: auto; overflow: visible; }
 
+.garland {
+  filter: drop-shadow(0 5px 6px #020a0dc0);
+}
+
 .legend {
   display: flex;
   align-items: center;

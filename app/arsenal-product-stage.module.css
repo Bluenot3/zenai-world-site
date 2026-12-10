@@ -1506,10 +1506,11 @@
 }
 .lensTrace { opacity: .42; }
 .lensSignal {
-  stroke: #6faba0;
+  stroke: #b48643;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 8 150;
+  filter: drop-shadow(0 0 2px #ffd58c);
   opacity: .7;
   animation: lensSignalFlow 9s linear infinite;
 }
@@ -1523,7 +1524,7 @@
   aspect-ratio: 1;
   align-content: center;
   justify-items: center;
-  gap: .45rem;
+  gap: .28rem;
   border: 1px solid #bdac775c;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 23%, #fffffff2, #e8f7eff2 53%, #d4e8ddf0);
@@ -1549,6 +1550,20 @@
   background: conic-gradient(from 30deg, transparent 0 15%, #d5b4705c 16% 18%, transparent 19% 63%, #94c8c35c 64% 66%, transparent 67%);
   mask-image: radial-gradient(circle, transparent 69%, #000 70%);
 }
+.lensWreath {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 141%;
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+  filter: drop-shadow(0 5px 6px #28462e3c);
+  pointer-events: none;
+}
+.lensCore > :is(.lensBrand, strong, small) { position: relative; z-index: 1; }
 .lensBrand {
   display: block;
   width: 44%;

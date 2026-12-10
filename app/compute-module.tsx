@@ -159,11 +159,19 @@ export default function ComputeModule({ id }: { id: string }) {
           {[29, 33, 37, 41, 45].map(x => <path key={x} d={`M${x}-24v16m0 17v12`}/>)}
           {[38, 42, 46].map(y => <path key={y} d={`M-39 ${y}h16m15 0H8`}/>)}
         </g>
-        <g transform={plane(14)} fill="#d3f8df">
+        <g transform={plane(14)}>
           {[[-53,-43],[52,-37],[52,36],[-52,43]].map(([x,y], i) => (
-            <circle key={i} className={styles.status} cx={x} cy={y} r="1.65" style={{ animationDelay: `${i * -.92}s` }} />
+            <circle key={i} className={styles.status} cx={x} cy={y} r="1.65" fill={i % 2 ? "#ffe0a3" : "#d3f8df"} style={{ animationDelay: `${i * -.92}s` }} />
           ))}
         </g>
+        <image
+          href="/media/holiday/evergreen-garland.webp"
+          className={styles.garland}
+          x="23"
+          y="141"
+          width="304"
+          height="102"
+        />
       </svg>
       <figcaption className={styles.legend}><span />Context into action</figcaption>
     </figure>

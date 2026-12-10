@@ -421,6 +421,17 @@ export default function ZenHub({
             <div className="seal-orbit seal-orbit--outer" aria-hidden="true" />
             <div className="seal-orbit seal-orbit--inner" aria-hidden="true" />
             <SealLightwork />
+            <div className="holiday-wreath" aria-hidden="true">
+              <img
+                src="/media/holiday/evergreen-wreath-480.webp"
+                srcSet="/media/holiday/evergreen-wreath-480.webp 480w, /media/holiday/evergreen-wreath-640.webp 640w, /media/holiday/evergreen-wreath-960.webp 960w"
+                sizes="(max-width: 760px) min(94vw, 410px), min(42vw, 582px)"
+                width={480}
+                height={480}
+                alt=""
+                decoding="async"
+              />
+            </div>
             <div className="seal-type seal-type--top" aria-hidden="true">
               SOVEREIGN INTELLIGENCE
             </div>
