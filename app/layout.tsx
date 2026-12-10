@@ -88,6 +88,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta name="business-profile-verification" content="zZ9wZuaH0uzNTk2mTGG3gzZGnqAFjrU6k4UsMg-lEJU" />
         <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
