@@ -14,6 +14,7 @@
   display: block;
   width: 100%;
   height: auto;
+  image-rendering: pixelated;
   filter: drop-shadow(0 12px 12px #23433242);
 }
 
@@ -21,32 +22,31 @@
 .holiday-wreath::after {
   position: absolute;
   z-index: 1;
-  inset: 0;
+  width: 2.4%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: #fff8d3;
+  clip-path: polygon(
+    40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%,
+    60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%
+  );
   content: "";
-  animation: holiday-lamplight 7.4s ease-in-out infinite alternate;
+  animation: holiday-lamplight 7.4s steps(4, end) infinite;
 }
 
 .holiday-wreath::before {
-  background:
-    radial-gradient(circle at 51.8% 4.7%, #fff1c4c0, #ffcf7235 1.3%, transparent 3.4%),
-    radial-gradient(circle at 90.6% 32.6%, #fff1c4a6, #ffca7030 1.1%, transparent 3%),
-    radial-gradient(circle at 84.3% 76%, #fff1c497, #ffca7030 1.2%, transparent 3%),
-    radial-gradient(circle at 45.1% 91.2%, #fff1c4ba, #ffca7030 1.2%, transparent 3.2%),
-    radial-gradient(circle at 16.2% 76.5%, #fff1c497, #ffca7032 1.2%, transparent 3%);
+  left: 34.1%;
+  top: 21.7%;
 }
 
 .holiday-wreath::after {
-  background:
-    radial-gradient(circle at 19.1% 16.1%, #fff1c4b0, #ffca7032 1.2%, transparent 3.2%),
-    radial-gradient(circle at 75% 13.6%, #fff1c495, #ffca7034 1.15%, transparent 3.2%),
-    radial-gradient(circle at 95.1% 48.9%, #fff1c4a7, #ffca7035 1.2%, transparent 3%),
-    radial-gradient(circle at 67.8% 88.5%, #fff1c4a0, #ffca7035 1.2%, transparent 3.2%),
-    radial-gradient(circle at 6.5% 47.5%, #fff1c4a0, #ffca7035 1.2%, transparent 3.2%);
-  animation-delay: -4.6s;
+  left: 84.9%;
+  top: 69.4%;
+  animation-delay: -3.8s;
 }
 
-.home-refined .sovereign-seal--modelled .seal-type--top { top: 21%; }
-.home-refined .sovereign-seal--modelled .seal-type--bottom { bottom: 21%; }
+.home-refined .sovereign-seal--modelled .seal-type--top { top: 22%; }
+.home-refined .sovereign-seal--modelled .seal-type--bottom { bottom: 22%; }
 
 .security-thread__artifact::before,
 .security-thread__artifact::after {
@@ -83,14 +83,14 @@
 .security-thread__chain-signal[data-lane="-1"] { stroke: #ffe092; }
 
 @keyframes holiday-lamplight {
-  0%, 25% { opacity: .36; }
-  70%, 100% { opacity: .94; }
+  0%, 18%, 65%, 100% { opacity: .16; }
+  34%, 49% { opacity: .93; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .holiday-wreath::before,
   .holiday-wreath::after {
-    opacity: .62;
+    opacity: .42;
     animation: none;
   }
 }

@@ -1556,17 +1556,18 @@
   top: 50%;
   left: 50%;
   display: block;
-  width: 141%;
+  width: 146%;
   max-width: none;
   height: auto;
   translate: -50% -50%;
+  image-rendering: pixelated;
   filter: drop-shadow(0 5px 6px #28462e3c);
   pointer-events: none;
 }
 .lensCore > :is(.lensBrand, strong, small) { position: relative; z-index: 1; }
 .lensBrand {
   display: block;
-  width: 44%;
+  width: 39%;
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid #667c709e;
