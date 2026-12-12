@@ -296,8 +296,8 @@ export default function ArsenalProductStage({
         >
           Build with Arsenal <span aria-hidden="true">→</span>
         </a>
-        <a className={styles.secondary} href="#solutions">
-          See the operating model <span aria-hidden="true">↓</span>
+        <a className={styles.secondary} href="/business-solutions">
+          Explore business solutions
         </a>
         <p>
           {media

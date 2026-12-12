@@ -160,7 +160,7 @@ test("server-renders the finished ZEN gateway", async () => {
   assert.match(html, /Institutional Programs/);
   assert.match(html, /AI Literacy Constitution/);
   assert.doesNotMatch(html, /class="proof-line"/);
-  assert.match(html, /Create a Business Space/);
+  assert.match(html, /Explore Business Spaces/);
   assert.match(html, /Build with Arsenal/);
   assert.match(
     html,
@@ -207,10 +207,8 @@ test("server-renders the finished ZEN gateway", async () => {
     html,
     /next=%2Fagents%2Fnew%3Futm_source%3Dzenai\.world%26utm_medium%3Downed%26utm_campaign%3Dbuild_with_arsenal/,
   );
-  assert.match(
-    html,
-    /next=%2Fbusiness-spaces%2Fnew%3Futm_source%3Dzenai\.world%26utm_medium%3Downed%26utm_campaign%3Dbusiness_space_intake/,
-  );
+  assert.match(html, /href="\/business-solutions#business-spaces"/);
+  assert.doesNotMatch(html, /next=%2Fbusiness-spaces%2Fnew/);
   assert.doesNotMatch(html, /ai-pioneer-courses-20260725\.zenagi\.chatgpt\.site/);
   assert.doesNotMatch(html, /us-ai-literacy\.lovable\.app/);
   assert.doesNotMatch(html, /Explore the historic program/);

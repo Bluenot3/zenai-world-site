@@ -77,7 +77,7 @@ export const ZEN_ENTITY_GRAPH = {
               name: "Smart Business Solutions",
               description:
                 "Custom agentic systems, intelligent automation, AI strategy, and systems integration for organizations.",
-              url: `${ZEN_CANONICAL_ORIGIN}/#solutions`,
+              url: `${ZEN_CANONICAL_ORIGIN}/business-solutions`,
             },
           },
           {

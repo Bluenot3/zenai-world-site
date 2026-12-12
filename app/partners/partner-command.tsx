@@ -64,6 +64,20 @@ const SERVICE_GROUPS = {
 } as const;
 
 type ServiceGroup = keyof typeof SERVICE_GROUPS;
+const serviceLinks: Record<string, string> = {
+  "Smart Business Solutions": "/business-solutions",
+  "Agents + Custom Apps": "/business-solutions#ai-agents",
+  "Custom Value Blueprint": "/business-solutions#blueprint",
+  "Arsenal": "/business-solutions#arsenal",
+  "Business Spaces": "/business-solutions#business-spaces",
+  "Sovereign Local Mode": "/business-solutions#sovereign",
+  "AI Pioneer": "/programs#pioneer",
+  "Vanguard + AI Literacy": "/business-solutions#literacy",
+  "Custom Training": "/business-solutions#training",
+  "Managed Iteration": "/business-solutions#managed-support",
+  "White-label Systems": "/business-solutions#white-label",
+  "Compute + Integrations": "/business-solutions#compute",
+};
 
 const REWARD_STEPS = [
   { number: "1", title: "Find the fit", text: "Identify the right opportunity and introduce the need.", icon: MagnifyingGlass },
@@ -259,7 +273,7 @@ export default function PartnerCommand() {
           <div className="service-grid">
             {SERVICE_GROUPS[serviceGroup].map((service) => (
               <article className="service-card" key={service.title}>
-                <div className="service-icon"><ServiceIcon title={service.title} /></div><div><h3>{service.title}</h3><p>{service.body}</p><small>{service.charge}</small></div>
+                <div className="service-icon"><ServiceIcon title={service.title} /></div><div><h3><a href={serviceLinks[service.title]}>{service.title}</a></h3><p>{service.body}</p><small>{service.charge}</small></div>
               </article>
             ))}
           </div>
@@ -307,7 +321,7 @@ export default function PartnerCommand() {
         <p className="eyebrow">Two public application paths</p>
         <h2>Choose your lane.<br/><em>Keep Arsenal protected.</em></h2>
         <p>Use the general affiliate form to apply for subscription referral rewards. Use the commercial partnership form for qualified business introductions and solution opportunities. Both continue in Arsenal and require sign-in to submit. Applications record interest for review; they do not confirm partner approval, commissions, or payout access. Agreement signing becomes available only after ZEN publishes approved terms.</p>
-        <div className="cta-actions"><a className="primary-cta" href="https://arsenal.world/partners/enroll?program=commercial_partner">Commercial partnership application <ArrowUpRight size={18} weight="bold" /></a><a className="secondary-cta" href="https://arsenal.world/partners/enroll?program=affiliate_rewards">General affiliate application <ArrowUpRight size={18} weight="bold" /></a><Link href="/contact?topic=partners">Questions or trouble applying?</Link><a href="https://arsenal.world">Explore Arsenal</a><Link href="/">Visit ZEN AI</Link></div>
+        <div className="cta-actions"><a className="primary-cta" href="https://arsenal.world/partners/enroll?program=commercial_partner">Commercial partnership application <ArrowUpRight size={18} weight="bold" /></a><a className="secondary-cta" href="https://arsenal.world/partners/enroll?program=affiliate_rewards">General affiliate application <ArrowUpRight size={18} weight="bold" /></a><Link href="/contact?topic=partners">Questions or trouble applying?</Link><a href="https://arsenal.world">Explore Arsenal</a><a href="/business-solutions">Business Solutions</a><Link href="/">Visit ZEN AI</Link></div>
       </section>
 
       <footer>

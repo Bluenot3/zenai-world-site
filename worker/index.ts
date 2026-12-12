@@ -326,7 +326,12 @@ const worker = {
       "/ai-literacy-foundation-zen-ai-co-official-source":
         "/work?category=initiatives",
       "/arsenal": "https://arsenal.world",
-      "/solutions": "/#solutions",
+      "/solutions": "/business-solutions",
+      "/business": "/business-solutions",
+      "/businesses": "/business-solutions",
+      "/for-business": "/business-solutions",
+      "/smart-business-solutions": "/business-solutions",
+      "/business-services": "/business-solutions",
       "/groups": "https://arsenal.world/community",
       "/pricing": buildZenDestinationUrl("PRICING", {
         medium: "migration",
@@ -375,7 +380,10 @@ const worker = {
 
     if (compatibilityDestination) {
       return withSecurityHeaders(
-        Response.redirect(new URL(compatibilityDestination, url.origin), 308),
+        Response.redirect(new URL(
+          compatibilityDestination === "/business-solutions" ? compatibilityDestination + url.search : compatibilityDestination,
+          url.origin,
+        ), 308),
         url,
       );
     }

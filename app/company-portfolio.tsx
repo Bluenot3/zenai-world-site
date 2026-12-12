@@ -4,7 +4,7 @@ import CapabilityArt, { ZenMark } from "./capability-art";
 
 const LINKS = {
   arsenal: "https://arsenal.world",
-  businessSpace: ARSENAL_GATEWAY_LINKS.business,
+  business: ARSENAL_GATEWAY_LINKS.business,
   pioneer: "https://arsenal.world/programs/pioneer",
   vanguard: "https://arsenal.world/programs/vanguard",
   homeschool: "/programs#homeschool",
@@ -93,10 +93,10 @@ export default function CompanyPortfolio() {
       </header>
       <article className={styles.businessInstrument} data-motion-scope>
         <div className={styles.businessCopy}>
-          <span className={styles.darkEyebrow}>01 / Organizational capability</span><h3>Smart Business Solutions</h3>
+          <span className={styles.darkEyebrow}>01 / Organizational capability</span><h3><a href={LINKS.business}>Smart Business Solutions</a></h3>
           <p>Bring us a workflow that takes too many handoffs, a tool your team needs, or a process ready for a better approach. We help define and build the system around it.</p>
-          <div className={styles.capabilityList}>{BUSINESS_CAPABILITIES.map(capability=><div key={capability.code}><span>{capability.code}</span><div><h4>{capability.title}</h4><p>{capability.copy}</p></div></div>)}</div>
-          <a className={styles.businessCta} href="/contact?topic=business">Talk through a business project <span aria-hidden="true">↗</span></a>
+          <div className={styles.capabilityList}>{BUSINESS_CAPABILITIES.map(capability=><div key={capability.code}><span>{capability.code}</span><div><h4><a href={LINKS.business}>{capability.title}</a></h4><p>{capability.copy}</p></div></div>)}</div>
+          <a className={styles.businessCta} href={LINKS.business}>Explore business solutions</a>
         </div>
         <aside className={styles.arsenalInstrument}>
           <div className={styles.arsenalSerial}><span>THE OPERATING FOUNDATION</span><span>A / 01</span></div>
@@ -105,10 +105,10 @@ export default function CompanyPortfolio() {
           <p>Agents, workflows, knowledge, and Business Spaces in one operating environment.</p>
           <div className={styles.arsenalCapabilities}><span>Knowledge</span><span>Agents</span><span>Workflows</span><span>Business Spaces</span></div>
           <a href={LINKS.arsenal} {...externalLinkProps(LINKS.arsenal)}>Enter Arsenal <span aria-hidden="true">↗</span></a>
-          <a className={styles.spaceLink} href={LINKS.businessSpace} {...externalLinkProps(LINKS.businessSpace)}>Create a Business Space →</a>
+          <a className={styles.spaceLink} href="/business-solutions#business-spaces">Explore Business Spaces</a>
         </aside>
       </article>
-      <a className={styles.constitutionBand} href="/compute-intelligence"><span>Smart Business Solutions</span><strong>Compute Intelligence</strong><span>Explore the program <i aria-hidden="true">↗</i></span></a>
+      <a className={styles.constitutionBand} href="/compute-intelligence"><span>Infrastructure advisory</span><strong>Compute Intelligence</strong><span>Explore the program <i aria-hidden="true">↗</i></span></a>
       <div id="programs" className={styles.programRegistry}>
         <header className={styles.programHeader}><div><span className={styles.eyebrow}>02 / Human capability</span><h3>Literacy &amp; Advancement Programs</h3></div><a href="/programs">Compare all programs ↗</a></header>
         <div className={styles.programGrid}>{PROGRAMS.map((program,index)=><a className={styles.programCard} data-tone={program.tone} href={program.href} key={program.code} {...externalLinkProps(program.href)} data-motion-scope>

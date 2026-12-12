@@ -7,6 +7,14 @@ export default function HomeEffects() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".home-refined");
     if (!root) return;
+    // Honor previously published links to the old business section.
+    function routeBusinessHash() {
+      if (["#solutions", "#business", "#businesses", "#business-solutions", "#what-zen-delivers"].includes(location.hash.toLowerCase())) {
+        location.replace("/business-solutions" + location.search);
+      }
+    }
+    routeBusinessHash();
+    window.addEventListener("hashchange", routeBusinessHash);
     const links = [...root.querySelectorAll<HTMLAnchorElement>('.desktop-nav a[href^="#"]')];
     const sections = links.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }));
     let frame = 0;
@@ -38,6 +46,7 @@ export default function HomeEffects() {
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
     observer?.observe(root);
     return () => {
+      window.removeEventListener("hashchange", routeBusinessHash);
       cancelAnimationFrame(frame);
       observer?.disconnect();
       document.removeEventListener("visibilitychange", visibility);

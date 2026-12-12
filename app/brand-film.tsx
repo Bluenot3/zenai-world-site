@@ -7,7 +7,7 @@ const sources = [
 ] as const satisfies readonly LoopSource[];
 
 const paths = [
-  ["01", "Improve a workflow", "Automate the handoffs that cost your team time.", "#what-zen-delivers"],
+  ["01", "Improve a workflow", "Automate the handoffs that cost your team time.", "/business-solutions"],
   ["02", "Build with Arsenal", "Put your knowledge and tools to work with AI agents.", "#arsenal"],
   ["03", "Learn by building", "Create and deploy working AI projects.", "/programs"],
 ] as const;
@@ -29,7 +29,7 @@ function EditionLines() {
   </svg>;
 }
 
-export default function BrandFilm({ showBusiness, showArsenal, buildHref }: { showBusiness: boolean; showArsenal: boolean; buildHref: string }) {
+export default function BrandFilm({ showArsenal, buildHref }: { showArsenal: boolean; buildHref: string }) {
   return (
     <section id="zen-film" className={styles.feature} aria-labelledby="zen-film-title">
       <div className={styles.inner}>
@@ -39,7 +39,7 @@ export default function BrandFilm({ showBusiness, showArsenal, buildHref }: { sh
           <p>Put AI to work in your business, build with it in Arsenal, or learn by shipping something real.</p>
           <nav className={styles.paths} aria-label="Ways to work with ZEN">
             {paths.map(([number, title, detail, href]) => (
-              <Link key={number} href={number === "01" && !showBusiness ? "/contact?topic=business" : number === "02" && !showArsenal ? buildHref : href} prefetch={false}>
+              <Link key={number} href={number === "02" && !showArsenal ? buildHref : href} prefetch={false}>
                 <span className={styles.number} aria-hidden="true">{number}</span>
                 <span><strong>{title}</strong><small>{detail}</small></span>
                 <span className={styles.arrow} aria-hidden="true">↗</span>

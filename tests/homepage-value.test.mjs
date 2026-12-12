@@ -34,7 +34,7 @@ test('business workflow selectors update the readable example and maintain one p
  assert.ok(f.find(n=>n.type==='div'&&n.props['data-workflow']==='service'));
  button('People & teams').props.onClick();f.render();assert.ok(f.find(n=>n.type==='h4'&&n.props.children==='A better handoff for people and information.'));
  assert.equal(f.api.WORKFLOW_EXAMPLES[2].steps[2],'Review the checklist');
- assert.ok(f.find(n=>n.props?.href==='/contact?topic=business'));
+ assert.ok(f.find(n=>n.props?.href==='/business-solutions'));
  assert.equal(f.cleanup(),1);
 });
 
@@ -53,8 +53,8 @@ test('homepage serves clear offers, visible delivery examples and existing evide
  const html=await response.text();
  assert.equal(response.status,200);assert.equal(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(),'AI built for real work.');
  assert.ok(html.indexOf('id="what-zen-delivers"')<html.indexOf('id="presidential-recognition"'));
- for(const text of ['Discuss your business workflow','Forward Movers','Pop-Up Pastries','three annual AI Pioneer cycles','South African replication','test-validated','Illustrative workflow'])assert.match(html,new RegExp(text,'i'));
- assert.match(html,/href="\/contact\?topic=business"/);assert.match(html,/href="\/programs"/);assert.match(html,/href="\/partners"/);assert.match(html,/href="\/pioneer-outcomes\/data#why"/);
+ for(const text of ['Explore business solutions','Forward Movers','Pop-Up Pastries','three annual AI Pioneer cycles','South African replication','test-validated','Illustrative workflow'])assert.match(html,new RegExp(text,'i'));
+ assert.match(html,/href="\/business-solutions"/);assert.match(html,/href="\/programs"/);assert.match(html,/href="\/partners"/);assert.match(html,/href="\/pioneer-outcomes\/data#why"/);
  const bento=html.slice(html.indexOf('id="what-zen-delivers"'),html.indexOf('id="presidential-recognition"'));
  assert.doesNotMatch(bento,/\$\d|guaranteed|completion rate|33,000|42 states|sold|LIVE TELEMETRY/i);
  assert.match(html,/In development/);

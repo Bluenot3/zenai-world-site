@@ -1,13 +1,13 @@
 /** Upgrade previous stock copy while preserving independently edited homepage messaging. */
 export const HOMEPAGE_MESSAGE = {
-  eyebrow: "Custom AI systems · Connected workflows · Practical learning",
+  eyebrow: "AI systems & education",
   headline: "AI built for real work.",
-  subheadline: "We build custom AI tools and connected workflows that help businesses reduce repetitive work—and teach people to use AI by building and deploying real projects.",
+  subheadline: "We build custom AI tools that reduce repetitive work for businesses. Our students learn by building and launching their own AI applications.",
 } as const;
 const PREVIOUS = {
-  eyebrow: ["A new treasury of human capability · Series 2026"],
+  eyebrow: ["Custom AI systems · Connected workflows · Practical learning", "A new treasury of human capability · Series 2026"],
   headline: ["Intelligence becomes capability."],
-  subheadline: ["ZEN AI Co. builds agentic systems for organizations and landmark literacy programs for people—turning intelligence into useful, human-led capability."],
+  subheadline: ["We build custom AI tools and connected workflows that help businesses reduce repetitive work—and teach people to use AI by building and deploying real projects.", "ZEN AI Co. builds agentic systems for organizations and landmark literacy programs for people—turning intelligence into useful, human-led capability."],
 } as const;
 export function homepageMessage<T extends {eyebrow:string;headline:string;subheadline:string}>(configured:T):T {
   const next={...configured};
