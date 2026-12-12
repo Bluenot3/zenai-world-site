@@ -128,7 +128,8 @@ test("server-renders the finished ZEN gateway", async () => {
   assert.match(html, /The credential of capability/);
   assert.match(html, /href="\/pioneer-outcomes"/);
   assert.match(html, /href="\/pioneer-outcomes\/data#why"/);
-  assert.match(html, /class="secondary-button hero-history-button" href="\/pioneer-outcomes">Explore the Pioneer map/);
+  // Link can serialize href before class. Require the same anchor, destination and visible label.
+  assert.match(html, /<a\b(?=[^>]*\sclass="secondary-button hero-history-button")(?=[^>]*\shref="\/pioneer-outcomes")[^>]*>Explore the Pioneer map<\/a>/);
   assert.match(html, /U.S. Access Atlas/);
   assert.match(html, /src="\/media\/national-first-\d+\.webp"/);
   assert.match(html, /Booz Allen Hamilton invited/);
