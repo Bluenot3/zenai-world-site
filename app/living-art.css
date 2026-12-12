@@ -1,0 +1,113 @@
+/* ZEN living plates — motion for app/capability-art.tsx.
+   Only transform, opacity and stroke-dash properties animate. Every element's
+   resting style is its fully lit state, so reduced motion shows a complete
+   still; sections pause these animations whenever they leave the viewport. */
+
+.la { display: block; width: 100%; height: auto; overflow: hidden; }
+.la .la-label { font: 400 7.6px/1 var(--font-mono), "Space Mono", monospace; letter-spacing: .16em; fill: #cfe3d6; fill-opacity: .72; }
+.la .la-label--gold { fill: #ecd29a; fill-opacity: .85; }
+.la :is(.la-spin, .la-ping, .la-ring, .la-burst, .la-ripple, .la-pop, .la-bud, .la-cascade, .la-breathe, .la-jitter, .la-advance, .la-float, .la-twinkle, .la-drop, .la-scan, .la-lens, .la-rise, .la-type, .la-page, .la-column, .la-cohort, .la-window) { transform-box: fill-box; transform-origin: center; }
+
+/* Signals travelling along paths (pathLength = 100). */
+.la .la-flow { stroke-dasharray: var(--l, 7) 100; stroke-dashoffset: var(--l, 7); animation: la-flow var(--dur, 4s) linear var(--delay, 0s) infinite; }
+@keyframes la-flow { from { stroke-dashoffset: var(--l, 7); } to { stroke-dashoffset: -100; } }
+
+.la .la-spin { animation: la-spin var(--dur, 20s) linear infinite; }
+.la .la-spin--rev { animation-direction: reverse; }
+@keyframes la-spin { to { transform: rotate(360deg); } }
+
+.la .la-breathe { animation: la-breathe var(--dur, 5s) ease-in-out var(--delay, 0s) infinite; }
+@keyframes la-breathe { 50% { opacity: .55; transform: scale(.94); } }
+.la .la-twinkle { animation: la-twinkle var(--dur, 3.5s) ease-in-out var(--delay, 0s) infinite; }
+@keyframes la-twinkle { 0%, 100% { opacity: .2; transform: scale(.7); } 45% { opacity: 1; transform: scale(1.15); } }
+.la .la-blink { animation: la-blink 2.2s ease-in-out var(--delay, 0s) infinite; }
+@keyframes la-blink { 50% { opacity: .25; } }
+.la .la-ping { animation: la-ping var(--dur, 4s) ease-out var(--delay, 0s) infinite; }
+@keyframes la-ping { 0% { transform: scale(.55); opacity: .9; } 60%, 100% { transform: scale(1.5); opacity: 0; } }
+.la .la-ring { animation: la-ring 3.6s ease-out infinite; }
+@keyframes la-ring { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(2); opacity: 0; } }
+.la .la-ripple { animation: la-ripple 4.8s ease-out var(--delay, 0s) infinite; }
+@keyframes la-ripple { 0% { transform: scale(.25); opacity: .7; } 100% { transform: scale(3); opacity: 0; } }
+.la .la-float { animation: la-float 6s ease-in-out infinite; }
+@keyframes la-float { 50% { transform: translateY(-5px); } }
+.la .la-jitter { animation: la-jitter 3.2s ease-in-out var(--delay, 0s) infinite; }
+@keyframes la-jitter { 25% { transform: translate(2px, -2px); } 50% { transform: translate(-1px, 2px); } 75% { transform: translate(-2px, -1px); } }
+.la .la-rise { animation: la-rise var(--dur, 4.4s) ease-out var(--delay, 0s) infinite; }
+@keyframes la-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
+
+/* Nine-second sequences: four stages light in order, hold, then reset. */
+.la .la-s0 { animation: la-s0 9s ease-in-out infinite; }
+.la .la-s1 { animation: la-s1 9s ease-in-out infinite; }
+.la .la-s2 { animation: la-s2 9s ease-in-out infinite; }
+.la .la-s3 { animation: la-s3 9s ease-in-out infinite; }
+@keyframes la-s0 { 0%, 3% { opacity: .2; } 9%, 86% { opacity: 1; } 95%, 100% { opacity: .2; } }
+@keyframes la-s1 { 0%, 21% { opacity: .2; } 27%, 86% { opacity: 1; } 95%, 100% { opacity: .2; } }
+@keyframes la-s2 { 0%, 39% { opacity: .2; } 45%, 86% { opacity: 1; } 95%, 100% { opacity: .2; } }
+@keyframes la-s3 { 0%, 57% { opacity: .2; } 63%, 86% { opacity: 1; } 95%, 100% { opacity: .2; } }
+.la .la-progress { stroke-dasharray: 100 100; animation: la-progress 9s ease-in-out infinite; }
+@keyframes la-progress { 0%, 3% { stroke-dashoffset: 100; opacity: 1; } 63%, 86% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.la .la-burst { opacity: 0; animation: la-burst 9s ease-out infinite; }
+@keyframes la-burst { 0%, 62% { transform: scale(1); opacity: 0; } 64% { opacity: .9; } 78%, 100% { transform: scale(2.1); opacity: 0; } }
+
+/* Operations console: the result types in, then the check is drawn. */
+.la .la-type { transform-origin: left center; animation: la-type 7s ease-out var(--delay, 0s) infinite; }
+@keyframes la-type { 0%, 8% { transform: scaleX(0); opacity: 0; } 22%, 88% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
+.la .la-check { stroke-dasharray: 100 100; animation: la-check 7s ease-out infinite; }
+@keyframes la-check { 0%, 40% { stroke-dashoffset: 100; } 52%, 90% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.la .la-pop { animation: la-pop 7s ease-out infinite; }
+@keyframes la-pop { 0%, 38% { transform: scale(.6); opacity: .25; } 46% { transform: scale(1.12); opacity: 1; } 52%, 90% { transform: scale(1); opacity: 1; } 97%, 100% { opacity: .25; } }
+
+/* Vanguard: chevrons advance in formation. */
+.la .la-advance { animation: la-advance 3.6s cubic-bezier(.5,0,.3,1) infinite; }
+.la .la-advance--1 { animation-delay: .25s; }
+.la .la-advance--2 { animation-delay: .5s; }
+@keyframes la-advance { 0%, 100% { transform: translateX(0); opacity: .55; } 40% { transform: translateX(7px); opacity: 1; } }
+
+/* Home: warm windows, a growing tree of knowledge. */
+.la .la-window { fill-opacity: .55; animation: la-window 7s ease-in-out var(--delay, 0s) infinite; }
+@keyframes la-window { 0%, 100% { fill-opacity: .55; } 30% { fill-opacity: .9; } 60% { fill-opacity: .4; } }
+.la .la-grow { stroke-dasharray: 100 100; animation: la-grow 8s ease-out var(--delay, 0s) infinite; }
+@keyframes la-grow { 0%, 6% { stroke-dashoffset: 100; } 22%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.la .la-bud { animation: la-bud 8s ease-out var(--delay, 0s) infinite; }
+@keyframes la-bud { 0%, 18% { transform: scale(0); opacity: 0; } 26% { transform: scale(1.4); opacity: 1; } 32%, 88% { transform: scale(1); opacity: 1; } 96%, 100% { opacity: 0; } }
+
+/* Trainer and learn: knowledge cascades outward. */
+.la .la-cascade { animation: la-cascade 4.8s ease-out var(--delay, 0s) infinite; }
+@keyframes la-cascade { 0% { transform: scale(.4); opacity: 0; } 12% { transform: scale(1.3); opacity: 1; } 60%, 100% { transform: scale(1); opacity: .15; } }
+
+/* Institution: columns catch the light; the cohort lights in a wave. */
+.la .la-column { fill-opacity: 0; animation: la-column 6s ease-in-out var(--delay, 0s) infinite; }
+@keyframes la-column { 0%, 100% { fill-opacity: 0; } 25% { fill-opacity: .16; } }
+.la .la-cohort { animation: la-cohort 4.2s ease-in-out var(--delay, 0s) infinite; }
+@keyframes la-cohort { 0%, 100% { opacity: .3; transform: scale(.75); } 22% { opacity: 1; transform: scale(1.25); fill: #ecd29a; } 44% { opacity: .55; transform: scale(1); } }
+
+/* Build: blocks are placed in order, a scan plane rises. */
+.la .la-drop { animation: la-drop 8s cubic-bezier(.3,1.4,.5,1) infinite; }
+.la .la-drop--1 { animation-name: la-drop-1; }
+.la .la-drop--2 { animation-name: la-drop-2; }
+@keyframes la-drop { 0%, 4% { transform: translateY(-24px); opacity: 0; } 12%, 88% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+@keyframes la-drop-1 { 0%, 16% { transform: translateY(-24px); opacity: 0; } 24%, 88% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+@keyframes la-drop-2 { 0%, 28% { transform: translateY(-24px); opacity: 0; } 36%, 88% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+.la .la-scan { opacity: 0; animation: la-scan 8s ease-in-out infinite; }
+@keyframes la-scan { 0%, 38% { transform: translateY(0); opacity: 0; } 42% { opacity: 1; } 70% { transform: translateY(-112px); opacity: 1; } 74%, 100% { transform: translateY(-112px); opacity: 0; } }
+
+/* Transform: light sweeps the lens, a page turns. */
+.la .la-lens { animation: la-lens 3s ease-in-out infinite; }
+@keyframes la-lens { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(104px); } }
+.la .la-page { transform-origin: left center; animation: la-page 7s ease-in-out infinite; }
+@keyframes la-page { 0%, 55%, 100% { transform: scaleX(1); opacity: .9; } 70% { transform: scaleX(-1); opacity: .5; } 71%, 99% { opacity: 0; transform: scaleX(1); } }
+
+/* A paused plate freezes on its current frame, and a plate that has not yet
+   entered the viewport sits on frame 0. Start every build-up cycle at its
+   composed moment so a still plate always reads as finished artwork. */
+.la :is(.la-s0, .la-s1, .la-s2, .la-s3, .la-progress, .la-burst) { animation-delay: -7.2s; }
+.la :is(.la-check, .la-pop) { animation-delay: -4.6s; }
+.la .la-type { animation-delay: calc(var(--delay, 0s) - 4.6s); }
+.la :is(.la-grow, .la-bud) { animation-delay: calc(var(--delay, 0s) - 4.8s); }
+.la :is(.la-drop, .la-scan) { animation-delay: -4.8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .la *, .la *::before, .la *::after { animation: none !important; }
+  .la .la-flow { stroke-dasharray: none; stroke-opacity: .55; }
+  .la .la-burst, .la .la-scan { opacity: 0; }
+}

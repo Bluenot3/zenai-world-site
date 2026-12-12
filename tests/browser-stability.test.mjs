@@ -251,43 +251,46 @@ test("animation surfaces release resources when scrolling away, expanding, or hi
   f.cleanup(); assert.ok(f.mounts.every(view => view.destroyed));
 });
 
-test("vector certificate and fleet scenes never allocate a GPU view, including late downloads", async () => {
+test("the certificate is HTML artwork and never mounts a canvas view, including late downloads", async () => {
   const f = await motionSurfaceFixture();
   f.near(true); f.visible(true);
-  f.render({ scene: { id: "network", name: "Fleet", detail: "Study", aspect: "1.6" } });
-  await f.loaded(); assert.equal(f.mounts.length, 0, "stale GPU download must not mount after switching to vector artwork");
-  f.render({ scene: { id: "certificate", name: "Certificate", detail: "Study", aspect: "1.414" } });
-  assert.equal(f.pending.length, 0); assert.equal(f.mounts.length, 0);
-  f.cleanup();
+  assert.equal(f.pending.length, 1, "the canvas scene requests the shared renderer");
+  f.render({ scene: { id: "certificate", name: "Certificate", detail: "Study", aspect: "1.5" } });
+  await f.loaded(); assert.equal(f.mounts.length, 0, "a stale download must not mount after switching to the certificate");
+  assert.equal(f.pending.length, 0);
+  f.render({ scene: { id: "network", name: "Fleet", detail: "Study", aspect: "1.6" } }); await f.loaded();
+  assert.equal(f.mounts.length, 1, "Fleet renders through the universal canvas engine");
+  assert.equal(f.mounts[0].scene, "network");
+  f.cleanup(); assert.ok(f.mounts.every(view => view.destroyed));
 });
 
-test("touch browsers can scroll through the collection repeatedly without allocating a GPU renderer", async () => {
+test("touch browsers render the collection and release each view whenever it scrolls away", async () => {
   const f = await motionSurfaceFixture(false);
   for (let i = 0; i < 15; i++) {
     f.near(true); f.visible(true); await f.loaded();
     assert.equal(f.pending.length, 0);
-    assert.equal(f.mounts.length, 0, "scrolling a phone must not create a GPU device or backing textures");
+    assert.equal(f.mounts.filter(view => !view.destroyed).length, 1, "phones and tablets must see the live artwork");
     f.visible(false); f.near(false);
+    assert.equal(f.mounts.filter(view => !view.destroyed).length, 0, "scrolling away must release the canvas");
   }
+  assert.equal(f.mounts.length, 15, "each visit mounts exactly one view");
   f.cleanup();
 });
 
 test("high-density mobile graphics stay within the bounded backing-store budget", async () => {
-  const source = await readFile(new URL("../public/foil/arsenal-motion-v4.js", import.meta.url), "utf8");
-  const sizing = source.slice(source.indexOf("const configured"), source.indexOf("export function mountScene"))
-    .replace("export function preserveNativeDensity", "function preserveNativeDensity");
+  const source = await readFile(new URL("../public/foil/arsenal-living-v5.js", import.meta.url), "utf8");
+  const sizing = source.slice(source.indexOf("export function fitBackingStore"), source.indexOf("const views"))
+    .replace("export function fitBackingStore", "function fitBackingStore");
+  const context = vm.createContext({});
+  vm.runInContext(`${sizing};this.fit = fitBackingStore;`, context);
   for (const compact of [true, false]) {
-    const context = vm.createContext({ window: { devicePixelRatio: 3, matchMedia: () => ({ matches: compact }) } });
-    vm.runInContext(`${sizing};this.adapt = preserveNativeDensity;`, context);
-    let ordinary = 0;
-    const engine = { sizeView() { ordinary++; } }; context.adapt(engine); context.adapt(engine);
-    engine.sizeView({ host: { dataset: {} } }); assert.equal(ordinary, 1);
     for (const [cssW, cssH] of [[393, 380], [430, 410], [1600, 1800]]) {
-      const view = { host: { dataset: { zenNativeDensity: "true" } }, cssW, cssH, canvas: {}, pxW: 0, pxH: 0 };
-      engine.sizeView(view);
-      assert.ok(view.pxW * view.pxH <= (compact ? 900_000 : 2_600_000) + 3_000);
-      assert.ok(view.pxW <= Math.round(cssW * (compact ? 1.75 : 2.5)));
-      assert.equal(view.canvas.width, view.pxW); assert.equal(view.canvas.height, view.pxH);
+      const fit = context.fit(cssW, cssH, 3, compact);
+      assert.ok(fit.width * fit.height <= (compact ? 900_000 : 2_400_000) + 3_000);
+      assert.ok(fit.width <= Math.round(cssW * (compact ? 2 : 2.25)));
+      assert.equal(fit.width, Math.round(cssW * fit.ratio)); assert.equal(fit.height, Math.round(cssH * fit.ratio));
     }
   }
+  assert.equal(context.fit(393, 380, 3, true).ratio, 2, "phone-sized cards stay sharp at 2x");
+  assert.equal(context.fit(0, 0, 0, true).width, 1, "a collapsed host never allocates an empty canvas");
 });

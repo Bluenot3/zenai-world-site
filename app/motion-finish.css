@@ -55,7 +55,6 @@
   animation-duration: 8s;
   animation-delay: -3s;
 }
-.site-shell .atlas-instrument .optical-sheen::before { animation-delay: -3s; opacity: .5; }
 @keyframes optical-light-pass {
   0% { transform: translate3d(-68%, 0, 0); opacity: 0; }
   18% { opacity: .7; }
@@ -67,7 +66,6 @@
 .site-shell .security-thread,
 .site-shell .security-thread__cipher,
 .site-shell .security-thread__prism { animation: none; }
-.site-shell .security-thread__lens { display: none; }
 .site-shell .security-thread::after { animation-duration: 12s; }
 .site-shell .hero h1 span { animation: none; background-position: 35% 50%; }
 
@@ -84,8 +82,6 @@
   .site-shell .route-card { transition: transform 450ms var(--motion-ease), box-shadow 450ms ease; }
   .site-shell .route-card:hover { transform: translate3d(0, -5px, 0); filter: none; }
   .site-shell .route-card::after { transition: opacity 350ms ease, transform 1100ms var(--motion-ease); }
-  .site-shell .atlas-node { transition: transform 400ms var(--motion-ease), border-color 250ms ease; }
-  .site-shell .atlas-node:hover { transform: translate3d(0, -3px, 0); }
 }
 
 @media (max-width: 760px) {

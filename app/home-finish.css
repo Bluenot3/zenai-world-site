@@ -1,0 +1,482 @@
+/*
+ * Final homepage finish. Loaded last so it owns the cascade for the footer.
+ * The earlier editorial pass painted the footer plate cream behind light type,
+ * which made every line unreadable; this restores a dark sovereign plate with
+ * measured contrast (body ≥ 10:1, labels ≥ 6:1 on #061a22).
+ */
+
+.home-refined .footer {
+  position: relative;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(.75rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.5rem);
+  color: #e9f2ee;
+  background:
+    radial-gradient(60% 120% at 50% 0%, rgba(42, 102, 96, .16), transparent 70%),
+    #020b0f;
+}
+
+.home-refined .footer-plate {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand  nav    nav"
+    "brand  micro  seal"
+    "origin origin origin"
+    "serial serial serial";
+  align-items: start;
+  gap: clamp(2rem, 3.6vw, 3.25rem) clamp(1.5rem, 4vw, 4rem);
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: clamp(2rem, 4.5vw, 4.25rem);
+  overflow: hidden;
+  border: 1px solid rgba(227, 189, 120, .26);
+  border-radius: clamp(1.25rem, 2.2vw, 1.9rem);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(227, 189, 120, .11), transparent 55%),
+    radial-gradient(60% 80% at 0% 100%, rgba(84, 196, 176, .10), transparent 60%),
+    linear-gradient(rgba(178, 210, 195, .032) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(178, 210, 195, .032) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(160deg, #0b2832 0%, #061a22 46%, #03111a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, .09),
+    inset 0 0 0 1px rgba(2, 11, 15, .6),
+    0 48px 120px -48px rgba(0, 0, 0, .75);
+  isolation: isolate;
+}
+
+/* Engraved guilloché rings bleeding off the lower-left corner. */
+.home-refined .footer-plate::before {
+  right: auto;
+  bottom: -46%;
+  left: -16%;
+  width: min(62%, 720px);
+  border-color: rgba(227, 189, 120, .09);
+  box-shadow:
+    inset 0 0 0 26px rgba(255, 255, 255, .002),
+    inset 0 0 0 27px rgba(134, 225, 208, .05),
+    inset 0 0 0 64px rgba(255, 255, 255, .002),
+    inset 0 0 0 65px rgba(227, 189, 120, .05),
+    inset 0 0 0 110px rgba(255, 255, 255, .002),
+    inset 0 0 0 111px rgba(134, 225, 208, .035);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* A gold rule along the top edge with a slow travelling glint. */
+.home-refined .footer-plate::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background:
+    linear-gradient(90deg, transparent 0 38%, #fff4d6 50%, transparent 62%) -100% 0 / 60% 100% no-repeat,
+    linear-gradient(90deg, transparent, rgba(227, 189, 120, .55) 22%, rgba(242, 217, 160, .8) 50%, rgba(227, 189, 120, .55) 78%, transparent);
+  animation: footer-glint 9s cubic-bezier(.45, 0, .2, 1) infinite;
+  content: "";
+  pointer-events: none;
+}
+
+@keyframes footer-glint {
+  0%, 18% { background-position: -100% 0, 0 0; }
+  70%, 100% { background-position: 250% 0, 0 0; }
+}
+
+/* ── Brand column ───────────────────────────────────────────── */
+.home-refined .footer-brand { grid-area: brand; max-width: 34rem; }
+
+.home-refined .footer .brand strong {
+  color: #f4f8f5;
+  font-size: 1.5rem;
+}
+
+.home-refined .footer .brand small {
+  display: block;
+  margin-top: .38rem;
+  color: #a9c4bc;
+  font-size: .62rem;
+  letter-spacing: .18em;
+}
+
+.home-refined .footer .brand-mark {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(227, 189, 120, .45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45), 0 0 0 4px rgba(227, 189, 120, .12);
+}
+
+.home-refined .footer-brand .footer-statement {
+  max-width: 25ch;
+  margin: clamp(1.5rem, 2.6vw, 2.25rem) 0 0;
+  color: #f1f6f3;
+  font-family: var(--font-display), serif;
+  font-size: clamp(2rem, 2.8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+.home-refined .footer-statement em {
+  display: block;
+  margin-top: .08em;
+  padding-bottom: .06em;
+  font-style: italic;
+  font-synthesis: style weight;
+  color: #e7c98a;
+  background: linear-gradient(100deg, #fff1cc 0%, #e3bd78 34%, #fff4d6 52%, #c2934d 78%, #f2d9a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-refined .footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.home-refined .footer-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: 0 1.35rem;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1), box-shadow 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+.home-refined .footer-cta__primary {
+  color: #1d1606;
+  background: linear-gradient(110deg, #fff1cc, #e3bd78 45%, #f6dfa8 70%, #c99a52);
+  box-shadow: 0 10px 30px -10px rgba(227, 189, 120, .65), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+.home-refined .footer-cta__ghost {
+  color: #f3e6c4;
+  border: 1px solid rgba(227, 189, 120, .45);
+  background: rgba(227, 189, 120, .06);
+}
+
+.home-refined .footer-cta a:hover { transform: translateY(-2px); }
+.home-refined .footer-cta__primary:hover { box-shadow: 0 16px 36px -12px rgba(227, 189, 120, .8), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.home-refined .footer-cta__ghost:hover { border-color: rgba(242, 217, 160, .85); background: rgba(227, 189, 120, .12); }
+
+.home-refined .footer-brand .footer-record {
+  max-width: 44ch;
+  margin: clamp(1.5rem, 2.4vw, 2rem) 0 0;
+  padding-left: .95rem;
+  border-left: 2px solid rgba(227, 189, 120, .55);
+  color: #c3d6d0;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.home-refined .footer-record span {
+  display: block;
+  margin-bottom: .3rem;
+  color: #e3bd78;
+  font-family: var(--font-mono), monospace;
+  font-size: .64rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* ── Navigation ────────────────────────────────────────────── */
+.home-refined .footer-actions {
+  grid-area: nav;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1.25rem, 3vw, 3rem);
+  padding: 0;
+  border: 0;
+}
+
+.home-refined .footer-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.home-refined .footer-column > span {
+  align-self: stretch;
+  margin-bottom: .55rem;
+  padding: 0 0 .85rem;
+  border-bottom: 1px solid rgba(227, 189, 120, .24);
+  color: #e3c58a;
+  font-family: var(--font-mono), monospace;
+  font-size: .66rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.home-refined .footer-actions a,
+.home-refined .footer-actions a:nth-of-type(odd) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .45rem;
+  min-height: 40px;
+  padding: .2rem 0;
+  border: 0;
+  color: #dbe8e3;
+  font-size: .98rem;
+  line-height: 1.3;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - .45rem) / 0 1px no-repeat;
+  transition: color 180ms ease, background-size 260ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.home-refined .footer-actions a:hover {
+  color: #ffffff;
+  background-size: 100% 1px;
+}
+
+.home-refined .footer-actions a i {
+  color: #e3bd78;
+  font-size: .82em;
+  font-style: normal;
+  transition: transform 220ms ease;
+}
+
+.home-refined .footer-actions a:hover i { transform: translate(2px, -2px); }
+
+.home-refined .footer a:focus-visible {
+  outline: 2px solid #f2d9a0;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ── Lower band: origin, microtype, seal ──────────────────── */
+.home-refined .footer-origin {
+  grid-area: origin;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(227, 189, 120, .22);
+}
+
+.home-refined .footer-origin span {
+  color: #9fbbb2;
+  font-size: .64rem;
+  letter-spacing: .2em;
+}
+
+.home-refined .footer-origin strong {
+  margin-top: 0;
+  color: #eef4f0;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.25;
+}
+
+.home-refined .footer-microtype {
+  grid-area: micro;
+  align-self: end;
+  max-width: 30rem;
+  justify-self: end;
+  color: rgba(134, 225, 208, .55);
+  font-size: .58rem;
+  letter-spacing: .2em;
+  line-height: 2;
+  text-align: right;
+}
+
+.home-refined .footer-seal {
+  grid-area: seal;
+  align-self: end;
+  justify-self: end;
+  position: relative;
+  z-index: 2;
+  width: clamp(140px, 14vw, 212px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, .55));
+}
+
+.home-refined .footer-seal svg { display: block; width: 100%; height: 100%; }
+
+.home-refined .footer .footer-serial {
+  grid-area: serial;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(227, 189, 120, .16);
+  color: #c7b385;
+  font-family: var(--font-mono), monospace;
+  font-size: .64rem;
+  letter-spacing: .24em;
+  text-align: center;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .home-refined .footer-plate {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand  brand"
+      "nav    nav"
+      "micro  seal"
+      "origin origin"
+      "serial serial";
+  }
+  .home-refined .footer-microtype { align-self: center; justify-self: start; text-align: left; }
+}
+
+@media (max-width: 640px) {
+  .home-refined .footer { padding: 1.5rem .5rem 1rem; }
+  .home-refined .footer-plate {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.6rem 1.3rem 1.4rem;
+    border-radius: 1.25rem;
+  }
+  .home-refined .footer-brand .footer-statement { font-size: clamp(1.9rem, 9vw, 2.4rem); }
+  .home-refined .footer-cta a { flex: 1 1 auto; justify-content: center; }
+  .home-refined .footer-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+  .home-refined .footer-actions a,
+  .home-refined .footer-actions a:nth-of-type(odd) { min-height: 44px; font-size: 1rem; }
+  .home-refined .footer-plate { grid-template-areas: "brand" "nav" "seal" "micro" "origin" "serial"; }
+  .home-refined .footer-seal { justify-self: center; width: 156px; }
+  .home-refined .footer-origin { display: block; padding-top: 1rem; }
+  .home-refined .footer-origin strong { margin-top: .5rem; }
+  .home-refined .footer .footer-serial { font-size: .58rem; letter-spacing: .16em; line-height: 1.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-refined .footer-plate::after { animation: none; }
+  .home-refined .footer-cta a,
+  .home-refined .footer-actions a,
+  .home-refined .footer-actions a i { transition: none; }
+}
+
+/* ── Work with ZEN: living plates run edge to edge like a display band ── */
+.home-refined .route-card > .capability-art {
+  --bleed: clamp(1.05rem, 1.75vw, 1.55rem);
+  width: calc(100% + 2 * var(--bleed));
+  max-height: none;
+  height: auto;
+  aspect-ratio: 440 / 200;
+  margin: .15rem calc(-1 * var(--bleed));
+  border-block: 1px solid rgba(227, 189, 120, .22);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(127, 231, 214, .09), transparent 70%),
+    rgba(2, 10, 16, .38);
+  box-shadow: inset 0 10px 24px -14px rgba(0, 0, 0, .7), inset 0 -10px 24px -14px rgba(0, 0, 0, .7);
+}
+.home-refined .route-card:hover > .capability-art { filter: saturate(1.15) brightness(1.08); }
+@media (max-width: 600px) {
+  .home-refined .route-card > .capability-art { max-height: none; }
+}
+/* Equal-height heads keep the four plates on one line when a label wraps. */
+@media (min-width: 1100px) {
+  .home-refined .route-card-head { min-height: 3.2rem; align-items: flex-start; }
+}
+
+/* ── Work with ZEN heading: the chapter is paper, so the type must be ink ── */
+.home-refined .routes-section .section-intro .eyebrow { color: #237565; }
+.home-refined .routes-section .section-intro h2 { color: #0d2a2e; }
+.home-refined .routes-section .section-intro p { color: #3c5d56; }
+
+/* ── Learn · Build · Deploy · Prove ledger ───────────────────────────── */
+.home-refined .route-sequence {
+  border: 1px solid rgba(227, 189, 120, .3);
+  border-radius: 14px;
+  background: rgba(227, 189, 120, .2);
+  box-shadow: 0 34px 70px -40px rgba(6, 26, 34, .6);
+}
+
+.home-refined .route-sequence > div {
+  min-height: 150px;
+  padding: 1.35rem 1.5rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(127, 231, 214, .11), transparent 62%),
+    linear-gradient(160deg, #0f2d34, #081d25);
+}
+
+.home-refined .route-sequence > div:nth-child(4) {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(227, 189, 120, .15), transparent 62%),
+    linear-gradient(160deg, #1f2c2c, #0b1c22);
+}
+
+/* Each step's top edge lights in order: learn → build → deploy → prove. */
+.home-refined .route-sequence > div::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f2d9a0 50%, transparent);
+  opacity: .18;
+  animation: ledger-step 8s ease-in-out infinite;
+  content: "";
+}
+.home-refined .route-sequence > div:nth-child(2)::before { animation-delay: 2s; }
+.home-refined .route-sequence > div:nth-child(3)::before { animation-delay: 4s; }
+.home-refined .route-sequence > div:nth-child(4)::before { animation-delay: 6s; }
+@keyframes ledger-step { 0%, 100% { opacity: .18; } 8%, 22% { opacity: 1; } 34% { opacity: .18; } }
+
+.home-refined .route-sequence > div::after {
+  border-color: rgba(242, 217, 160, .85);
+  background: #0b2128;
+  box-shadow: 0 0 14px rgba(227, 189, 120, .45);
+}
+
+.home-refined .route-sequence span {
+  color: #e3c58a;
+  font-size: .68rem;
+  letter-spacing: .2em;
+}
+
+.home-refined .route-sequence strong {
+  margin-top: 1.1rem;
+  color: #f2f6f3;
+  font-size: clamp(1.7rem, 2.2vw, 2.15rem);
+}
+
+.home-refined .route-sequence small {
+  margin-top: .45rem;
+  color: #b9cfc8;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-refined .route-sequence > div::before { animation: none; opacity: .4; }
+}
+
+/* ── Final chapter: "What will you make real?" ──────────────────────── */
+/* A light-theme rule had turned these into milky pills with white type. */
+.home-refined .issuance-section .secondary-button {
+  color: #f3e8c9;
+  border: 1px solid rgba(227, 189, 120, .5);
+  background: rgba(227, 189, 120, .07);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, .08);
+}
+.home-refined .issuance-section .secondary-button:hover {
+  color: #ffffff;
+  border-color: rgba(242, 217, 160, .9);
+  background: rgba(227, 189, 120, .15);
+}
+.home-refined .issuance-section .primary-button {
+  color: #1d1606;
+  border-color: transparent;
+  background: linear-gradient(110deg, #fff1cc, #e3bd78 45%, #f6dfa8 70%, #c99a52);
+  box-shadow: 0 12px 32px -12px rgba(227, 189, 120, .7), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.home-refined .issuance-section .primary-button:hover {
+  box-shadow: 0 18px 40px -14px rgba(227, 189, 120, .85), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.home-refined .issuance-copy p { color: #bcd1ca; }
+.home-refined .issuance-section .issuance-seal__core {
+  overflow: visible;
+  border: 0;
+  border-radius: 22%;
+  background: transparent;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .55), 0 0 0 10px rgba(227, 189, 120, .06), 0 0 60px rgba(127, 231, 214, .12);
+}
+.home-refined .issuance-section .issuance-seal__core svg { display: block; width: 100%; height: 100%; }
+.home-refined .issuance-seal__type { color: rgba(236, 210, 154, .78); }
+
+/* Topbar tagline legibility on the frosted header. */
+.home-refined .topbar .brand small { color: rgba(7, 41, 53, .62); }

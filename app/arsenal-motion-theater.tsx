@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./arsenal-motion-theater.module.css";
 import { observeVisibility, subscribeMediaChange } from "../lib/browser-lifecycle";
 import { createBrowserModuleLoader } from "../lib/browser-module-loader";
-import ArsenalVectorScene from "./arsenal-vector-scenes";
+import ArsenalCredentialEdition from "./arsenal-vector-scenes";
 
 const SCENES = [
   { id: "globe", name: "Engraved world", label: "World", detail: "Connected intelligence. A world in motion.", aspect: "1.6" },
   { id: "vault", name: "Crystal knowledge vault", label: "Vault", detail: "Your knowledge, suspended in light and glass.", aspect: "1" },
-  { id: "certificate", name: "The pioneer edition", label: "Certificate", detail: "A decorative foil study inspired by ZEN’s founding mission.", aspect: "1.414" },
+  { id: "certificate", name: "The official credential", label: "Certificate", detail: "The ZEN AI Literacy Program certificate every graduate receives — animated.", aspect: "1.5" },
   { id: "network", name: "Agent constellation", label: "Fleet", detail: "A single direction. A coordinated fleet.", aspect: "1.6" },
   { id: "usmap", name: "Intelligence in motion", label: "Reach", detail: "Engraved cartography and coherent waves of connection.", aspect: "1.6" },
   { id: "seal", name: "Sovereign seal", label: "Seal", detail: "Intricate engraving. Holographic light. The ZEN signature.", aspect: "1.6" },
@@ -17,8 +17,10 @@ const SCENES = [
 type Scene = typeof SCENES[number];
 type Controller = { setActive: (active: boolean) => void; destroy: () => void };
 type MotionModule = { mountScene: (host: HTMLElement, surface: HTMLElement, options: { scene: string; onLive: () => void; onFail: () => void }) => Controller };
-const loadMotion = createBrowserModuleLoader<MotionModule>("/foil/arsenal-motion-v4.js",
-  () => (window as Window & { ZenArsenalMotion?: MotionModule }).ZenArsenalMotion);
+// Universal Canvas 2D engine: the same living artwork on every browser and
+// device — phones, tablets, Safari, Firefox and machines without WebGPU/WebGL.
+const loadMotion = createBrowserModuleLoader<MotionModule>("/foil/arsenal-living-v5.js",
+  () => (window as Window & { ZenArsenalLiving?: MotionModule }).ZenArsenalLiving);
 
 function ControlIcon({ name }: { name: "expand" | "close" | "pause" | "play" | "previous" | "next" }) {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={name === "expand" ? "M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" : name === "close" ? "m5 5 14 14M5 19 19 5" : name === "pause" ? "M9 5v14M15 5v14" : name === "play" ? "m8 5 11 7-11 7V5Z" : name === "previous" ? "m14 5-7 7 7 7" : "m10 5 7 7-7 7"} /></svg>;
@@ -39,7 +41,7 @@ function useMotionPreference() {
   const [pageVisible, setPageVisible] = useState(true);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
-    const preference = matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)");
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const syncPreference = () => setReduced(preference.matches);
     const syncPage = () => setPageVisible(!document.hidden);
     syncPreference(); syncPage();
@@ -59,23 +61,15 @@ function MotionSurface({ scene, running, reduced, suspended = false, enabled = t
   const [visible, setVisible] = useState(false);
   const [live, setLive] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [gpuAllowed, setGpuAllowed] = useState(false);
-  const vector = scene.id === "network" || scene.id === "certificate";
+  // The official credential is layered HTML over the certificate artwork; every
+  // other scene is drawn by the universal canvas engine.
+  const vector = scene.id === "certificate";
   active.current = visible && enabled && !suspended && (running || reduced);
-
-  useEffect(() => {
-    // Start with the complete artwork. A touch viewport never downloads or
-    // allocates the GPU renderer merely because a visitor scrolls past it.
-    const preference = matchMedia("(min-width: 821px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    const sync = () => setGpuAllowed(preference.matches);
-    sync();
-    return subscribeMediaChange(preference, sync);
-  }, []);
 
   useEffect(() => {
     const node = host.current;
     if (!node) return;
-    // Leaving the nearby viewport releases the view and its backing textures.
+    // Leaving the nearby viewport releases the view and its backing store.
     const proximity = observeVisibility(node, setNear, { rootMargin: "120px" });
     const viewport = observeVisibility(node, setVisible, { threshold: .05 });
     return () => { proximity(); viewport(); };
@@ -83,7 +77,8 @@ function MotionSurface({ scene, running, reduced, suspended = false, enabled = t
 
   useEffect(() => {
     setLive(false); setFailed(false);
-    if (!near || vector || suspended || !enabled || !gpuAllowed || reduced) return;
+    // Reduced motion still mounts: the engine paints one composed still frame.
+    if (!near || vector || suspended || !enabled) return;
     let disposed = false;
     loadMotion().then(module => {
       if (disposed || !host.current || !surface.current) return;
@@ -95,18 +90,18 @@ function MotionSurface({ scene, running, reduced, suspended = false, enabled = t
       controller.current.setActive(active.current);
     }).catch(() => { if (!disposed) setFailed(true); });
     return () => { disposed = true; controller.current?.destroy(); controller.current = null; };
-  }, [near, scene.id, reduced, vector, suspended, enabled, gpuAllowed]);
+  }, [near, scene.id, reduced, vector, suspended, enabled]);
 
   useEffect(() => { controller.current?.setActive(active.current); }, [running, reduced, visible, live, suspended, enabled]);
 
   return <div ref={host} className={styles.surface} data-motion-stage data-scene={scene.id} data-live={vector || live} data-running={running && visible && enabled && !suspended} role="img" aria-label={`${scene.name}. ${scene.detail}`}>
     <div className={styles.sceneFrame} style={{ "--scene-aspect": scene.aspect } as CSSProperties}>
-      {vector ? <ArsenalVectorScene scene={scene.id as "network" | "certificate"} running={running && visible && enabled && !suspended && !reduced} /> : <>
+      {vector ? <ArsenalCredentialEdition running={running && visible && enabled && !suspended && !reduced} /> : <>
       <div className={styles.fallback}>
-        {/* Approved brand artwork remains available before live rendering and without a GPU. */}
+        {/* Approved brand artwork holds the frame until the first painted frame. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand-artwork/zen-treasury-seal-v2-480.webp" width={480} height={480} alt="" loading="lazy" decoding="async" />
-        <span>{scene.name}</span>{failed && <small>Still artwork · animation unavailable</small>}
+        <span>{scene.name}</span>{failed ? <small>Still artwork · animation unavailable</small> : <small className={styles.loading}>Rendering</small>}
       </div>
       <div ref={surface} className={styles.gpu} aria-hidden="true" />
       </>}
@@ -179,7 +174,7 @@ export default function ArsenalMotionTheater() {
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
     <header className={styles.header}><span><i aria-hidden="true" /> THE LIVING COLLECTION</span><button type="button" onClick={() => setExpanded(true)} aria-label="Expand Arsenal animation"><ControlIcon name="expand" /></button></header>
     <MotionSurface scene={scene} running={motion && visible && !expanded} reduced={reduced} suspended={expanded} enabled={pageVisible} />
-    <div className={styles.caption}><div><small>0{selected + 1} / 06</small><h4>{scene.name}</h4></div><span>{scene.id === "certificate" ? "Decorative certificate study" : "Conceptual visualization"}</span></div>
+    <div className={styles.caption}><div><small>0{selected + 1} / 06</small><h4>{scene.name}</h4></div><span>{scene.id === "certificate" ? "Official credential · animated edition" : "Conceptual visualization"}</span></div>
     {selector}
     <footer className={styles.footer}>
       <button type="button" onClick={() => select(selected - 1)} aria-label="Previous Arsenal animation"><ControlIcon name="previous" /></button>
@@ -190,7 +185,7 @@ export default function ArsenalMotionTheater() {
     <dialog ref={dialog} className={styles.viewer} aria-labelledby="arsenal-motion-title" onCancel={event => { event.preventDefault(); setExpanded(false); }} onClose={() => setExpanded(false)} onClick={event => { if (event.target === event.currentTarget) setExpanded(false); }}>
       <header className={styles.viewerHeader}><div><small>THE ARSENAL COLLECTION</small><h4 id="arsenal-motion-title">{scene.name}</h4></div><button type="button" onClick={() => setExpanded(false)} aria-label="Close Arsenal animation"><ControlIcon name="close" /></button></header>
       {expanded && <MotionSurface scene={scene} running={motion} reduced={reduced} enabled={pageVisible} />}
-      <p className={styles.detail}>{scene.detail}<span>{scene.id === "certificate" ? "Decorative certificate study" : "Conceptual visualization"}</span></p>
+      <p className={styles.detail}>{scene.detail}<span>{scene.id === "certificate" ? "Official credential · animated edition" : "Conceptual visualization"}</span></p>
       {selector}
       <footer className={styles.viewerFooter}><button type="button" onClick={() => select(selected - 1)}><ControlIcon name="previous" /> Previous</button><button type="button" disabled={reduced} onClick={() => setPaused(value => !value)}><ControlIcon name={paused || reduced ? "play" : "pause"} />{reduced ? "Still view" : paused ? "Play" : "Pause"}</button><button type="button" onClick={() => select(selected + 1)}>Next <ControlIcon name="next" /></button></footer>
     </dialog>

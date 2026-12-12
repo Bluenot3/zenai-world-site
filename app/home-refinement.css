@@ -59,16 +59,8 @@
 .home-refined .hero-serial { font-size: .625rem; opacity: .72; }
 .home-refined .currency-rail { height: 44px; background: #edf5f0; }
 .home-refined .currency-rail__track { animation: none; }
-.home-refined .proof-archive,
-.home-refined .routes-section,
-.home-refined .ledger-section { padding-block: var(--editorial-space); min-height: 0; }
+.home-refined .routes-section { padding-block: var(--editorial-space); min-height: 0; }
 .home-refined .ecosystem-atlas { gap: 2rem; padding: 2rem; min-height: 0; }
-.home-refined .atlas-copy h3 { font-size: clamp(2.5rem, 4vw, 4.4rem); line-height: 1.05; }
-.home-refined .atlas-copy p { font-size: 1rem; line-height: 1.75; }
-.home-refined .atlas-instrument { width: min(26vw, 340px); min-height: 0; justify-self: center; }
-.home-refined .atlas-node { min-height: 130px; border-radius: 12px; }
-.home-refined .atlas-node small { font-size: .875rem; line-height: 1.5; }
-.home-refined .atlas-map-button { font-size: .875rem; min-height: 44px; }
 .home-refined .section-intro { margin-bottom: 2.5rem; }
 .home-refined .section-intro h2 { font-size: clamp(2.75rem, 4.7vw, 5rem); line-height: 1.03; }
 .home-refined .route-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
@@ -86,10 +78,6 @@
 .home-refined .route-sequence { margin-top: 2rem; }
 .home-refined .route-sequence small { font-size: .875rem; }
 .home-refined .standard-certificate { padding: 2rem; }
-.home-refined .standard-certificate .ledger-frame { padding-block: 2.25rem; gap: 2rem; }
-.home-refined .ledger-copy h2 { font-size: clamp(2.75rem, 4vw, 4.5rem); line-height: 1.04; }
-.home-refined .ledger-copy p { font-size: 1rem; line-height: 1.75; }
-.home-refined .certificate-seal { width: min(18vw, 240px); }
 .home-refined .issuance-section { min-height: 0; padding-block: var(--editorial-space); }
 .home-refined .issuance-copy h2 { font-size: clamp(3.5rem, 6.2vw, 6rem); line-height: .98; }
 .home-refined .issuance-copy p { font-size: 1rem; line-height: 1.75; }
@@ -158,10 +146,6 @@
   .home-refined .sovereign-seal { width: min(70vw, 330px); margin-block: 1rem; }
   .home-refined .hero-serial { font-size: .5rem; }
   .home-refined .ecosystem-atlas { grid-template-columns: 1fr; padding: 1.5rem; }
-  .home-refined .atlas-instrument { width: min(58vw,260px); }
-  .home-refined .atlas-nodes { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
-  .home-refined .atlas-node { min-height: 145px; padding: 1rem; }
-  .home-refined .atlas-node strong { font-size: 1.1rem; }
   .home-refined .route-grid { grid-template-columns: 1fr; }
   .home-refined .route-card { min-height: 0; padding: 1.5rem; }
   .home-refined .route-card-copy { margin-top: 1.75rem; max-width: 100%; }
@@ -169,10 +153,6 @@
   .home-refined .route-card p { max-width: 100%; }
   .home-refined .route-sequence { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .home-refined .standard-certificate { padding: 1.5rem; border-radius: 14px; }
-  .home-refined .standard-certificate .ledger-frame { grid-template-columns: 1fr; gap: 2rem; }
-  .home-refined .ledger-row { grid-template-columns: 24px 1fr 24px; gap: .65rem; }
-  .home-refined .ledger-row small { grid-column: 2; grid-row: 2; }
-  .home-refined .ledger-row i { grid-column: 3; grid-row: 1; }
   .home-refined .issuance-section { gap: 2rem; }
   .home-refined .issuance-seal { width: min(58vw,260px); }
   .home-refined .answer-layer { gap: 2rem; }

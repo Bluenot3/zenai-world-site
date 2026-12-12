@@ -48,7 +48,7 @@ export default function NationalFirstMonument() {
 
         <aside className={styles.learningRecord} data-motion-scope aria-label="The AI Pioneer learning pathway">
           <div className={styles.learningRegister}><span>AI PIONEER / THE METHOD</span><span>01—04</span></div>
-          <CapabilityArt kind="learn" id="pioneer-method" />
+          <CapabilityArt kind="method" id="pioneer-method" />
           <dl>{[["01","Learn","Understand the concepts"],["02","Build","Create a working application"],["03","Deploy","Launch cloud-hosted work"],["04","Prove","Preserve what you created"]].map(([n,title,detail])=><div key={n}><span>{n}</span><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
           <Link href="/pioneer-outcomes">Explore the Pioneer story <span aria-hidden="true">→</span></Link>
         </aside>

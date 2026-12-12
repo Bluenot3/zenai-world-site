@@ -30,11 +30,16 @@
 .programHeader { display: flex; align-items: end; gap: 2rem; justify-content: space-between; margin-bottom: 1.5rem; }
 .programHeader h3 { font: 500 clamp(2.1rem,3.8vw,3.4rem)/1.05 var(--font-display),serif; letter-spacing: -.035em; max-width: 23ch; margin: .8rem 0 0; }
 .programHeader > a { display: inline-flex; align-items: center; min-height: 44px; color: #33776a; font-size: .85rem; white-space: nowrap; }
-.programGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+/* Five programs: three across, then two centred beneath (no orphaned hole). */
+.programGrid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1rem; }
+.programGrid > * { grid-column: span 2; }
+@media(min-width:1001px) { .programCard:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; } }
 .programCard { display: flex; flex-direction: column; border: 1px solid #acbfb1; border-radius: 9px; overflow: hidden; background: #f9fbf5; transition: border-color .2s,box-shadow .2s; }
 .programCard:hover { border-color: #4a8d7a; box-shadow: 0 7px 24px #164f4220; }
-.programVisual { padding: .4rem .7rem; color: #d6dbad; background: linear-gradient(135deg,#1c3e44,#0b212b); border-bottom: 1px solid #aaa97c50; }
+.programVisual { position: relative; color: #d6dbad; background: linear-gradient(135deg,#1c3e44,#0b212b); border-bottom: 1px solid #d9c08f40; }
+.programVisual::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg,transparent,#e7c98799,transparent); }
 .programVisual svg { width: 100%; height: auto; display: block; }
+.programCard:hover .programVisual { filter: saturate(1.15) brightness(1.06); }
 .programCard[data-tone="vanguard"] .programVisual { background: linear-gradient(135deg,#303c51,#132b36); }
 .programCard[data-tone="home"] .programVisual { background: linear-gradient(135deg,#344438,#122e2b); }
 .programCard[data-tone="trainer"] .programVisual { background: linear-gradient(135deg,#4b3c36,#202a30); }
@@ -49,7 +54,10 @@
 .constitutionBand > span:first-child { font: 500 .6rem/1.5 var(--font-mono); letter-spacing: .1em; color: #80713e; }
 .constitutionBand strong { font: 500 1.9rem/1.1 var(--font-display); margin-right: auto; }
 .constitutionBand > span:last-child { font-size: .8rem; color: #387664; }
-@media(max-width:1000px) { .programGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .businessInstrument { gap: 1.5rem; } }
-@media(max-width:700px) { .introduction,.businessInstrument { grid-template-columns: 1fr; gap: 1.5rem; } .programHeader { display: block; } .programGrid { grid-template-columns: 1fr; } .programCard { flex-direction: row; } .programVisual { display: grid; place-items: center; width: 105px; flex: 0 0 105px; padding: 0; overflow: hidden; border-bottom: 0; border-right: 1px solid #b2bb9f55; } .programVisual svg { width: 210px; max-width: none; transform: rotate(-90deg); } .programCopy { padding: 1rem; min-width: 0; } .programCategory { margin-top: .7rem; font-size: .65rem; } .programCopy h4 { font-size: 1.85rem; } .programCopy p { font-size: .85rem; margin-bottom: .7rem; } .programCardHead { flex-wrap: wrap; gap: .3rem; } .constitutionBand { flex-wrap: wrap; gap: .7rem; } .constitutionBand strong { width: 100%; font-size: 2rem; } }
-@media(max-width:380px) { .programVisual { width: 75px; flex-basis: 75px; } .programCopy h4 { font-size: 1.65rem; } }
-@media(prefers-reduced-motion:reduce) { .programCard { transition: none; } }
+@media(max-width:1000px) { .programGrid { grid-template-columns: repeat(4,minmax(0,1fr)); } .businessInstrument { gap: 1.5rem; } }
+@media(min-width:701px) and (max-width:1000px) { .programCard:last-child:nth-child(odd) { grid-column: 2 / span 2; } }
+@media(max-width:700px) { .introduction,.businessInstrument { grid-template-columns: 1fr; gap: 1.5rem; } .programHeader { display: block; } .programGrid { grid-template-columns: 1fr; } .programGrid > * { grid-column: auto; } .programVisual { flex: none; overflow: hidden; height: clamp(128px,40vw,180px); } .programVisual svg { height: 100%; } .programCopy { padding: 1rem; min-width: 0; } .programCategory { margin-top: .7rem; font-size: .65rem; } .programCopy h4 { font-size: 1.85rem; } .programCopy p { font-size: .85rem; margin-bottom: .7rem; } .programCardHead { flex-wrap: wrap; gap: .3rem; } .constitutionBand { flex-wrap: wrap; gap: .7rem; } .constitutionBand strong { width: 100%; font-size: 2rem; } }
+@media(max-width:380px) { .programCopy h4 { font-size: 1.65rem; } }
+@media(prefers-reduced-motion:reduce) { .programCard { transition: none; } .programCard:hover .programVisual { filter: none; } }
+.arsenalInstrument > svg { margin: 1.1rem 0 .4rem; border-radius: 8px; border: 1px solid #c7b37d2e; background: radial-gradient(ellipse at 50% 40%,#0f2f36,#061821 75%); }
+.platformMark { flex: none; width: 52px; height: 52px; filter: drop-shadow(0 6px 14px #0008); }

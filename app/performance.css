@@ -26,9 +26,7 @@
 .site-shell .secondary-button { font-size: .875rem; }
 .site-shell .eyebrow { font-size: .75rem; letter-spacing: .15em; }
 .site-shell .route-enter { font-size: .875rem; }
-.site-shell .ledger-row small { font-size: .875rem; line-height: 1.55; }
 .site-shell .secondary-button { box-shadow: inset 0 1px 0 #fff, 0 3px 9px #17475408; }
-.site-shell .atlas-instrument { isolation: isolate; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .site-shell .brand-mark { transition: box-shadow 180ms ease; }
@@ -80,12 +78,7 @@
   .mobile-dock a, .mobile-dock button { min-height: 48px; font-size: .8rem; }
   .topbar { background: rgba(248, 252, 251, .97); backdrop-filter: none; }
   .hologram-wash, .treasury-fiber-field { display: none; }
-  .security-thread, .security-thread::before, .security-thread::after,
-  .security-thread__microtype, .security-thread__cipher,
-  .security-thread__prism, .security-thread__lens,
-  .currency-rail__track { animation: none; }
-  .ledger-row { grid-template-columns: 28px minmax(0, .65fr) minmax(0, 1fr) 22px; }
-  .ledger-row small { font-size: .875rem; line-height: 1.55; }
+  .security-thread, .security-thread::before, .security-thread::after, .security-thread__microtype, .security-thread__cipher, .security-thread__prism, .currency-rail__track { animation: none; }
   .footer-actions a { display: inline-flex; align-items: center; min-height: 44px; }
   input, textarea, select { font-size: max(16px, 1em); }
 }

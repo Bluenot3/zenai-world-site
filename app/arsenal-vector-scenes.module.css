@@ -1,45 +1,92 @@
-.networkScene,.certificateScene { position: absolute; inset: 0; overflow: hidden; color: #e6dcc1; background: #07101b; }
-.networkScene { display: flex; flex-direction: column; padding: clamp(14px,3vw,32px); background: radial-gradient(ellipse at 50% 48%,#254b4b55,transparent 60%),repeating-linear-gradient(135deg,transparent 0 17px,#a6c6bc04 18px 19px),#07101b; }
-.networkRegister { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #b9c6a72e; padding-bottom: 12px; font: 500 clamp(7px,.8vw,11px)/1.4 var(--font-mono),monospace; letter-spacing: .14em; color: #8ba9a8; }
-.networkRegister span:first-child { color: #eddbab; font-size: clamp(13px,1.8vw,22px); letter-spacing: .27em; }
-.constellation { position: relative; flex: 1; min-height: 0; }
-.traces { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.traceSignal { animation: constellationSignal 18s linear infinite; }
-.networkCore { position: absolute; top: 50%; left: 50%; width: 30%; max-width: 235px; aspect-ratio: 1; transform: translate(-50%,-50%); display: grid; place-items: center; }
-.rosette { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.networkCore > div { display: grid; place-items: center; width: 47%; height: 47%; padding: 12%; border: 1px solid #d4c69c99; border-radius: 22%; background: linear-gradient(145deg,#344d4e,#0b202d); box-shadow: 0 6px 20px #0005,inset 0 1px #e7dcaf55; }
-.networkCore img { display: block; width: 100%; height: auto; }
-.networkCore > span { position: absolute; top: 104%; color: #c5b98a; font: 500 clamp(6px,.7vw,9px)/1.4 var(--font-mono),monospace; letter-spacing: .16em; white-space: nowrap; }
-.node { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 20%; min-width: 73px; max-width: 145px; transform: translate(-50%,-50%); padding: 10px 5px; border: 1px solid #bfd2bb38; border-radius: 7px; background: linear-gradient(145deg,#19323f,#0b1928); box-shadow: inset 0 1px #d8debc0d; }
-.node[data-position="0"],.node[data-position="2"],.node[data-position="4"] { left: 16%; }
-.node[data-position="1"],.node[data-position="3"],.node[data-position="5"] { left: 84%; }
-.node[data-position="0"],.node[data-position="1"] { top: 16%; }
-.node[data-position="2"],.node[data-position="3"] { top: 50%; }
-.node[data-position="4"],.node[data-position="5"] { top: 84%; }
-.nodeIcon { display: block; width: clamp(19px,2.6vw,31px); height: clamp(19px,2.6vw,31px); color: #dac597; margin-bottom: 5px; }
-.nodeIcon svg { width: 100%; height: 100%; }
-.node strong { color: #e5dfc6; font: 600 clamp(11px,1vw,13px)/1.4 var(--font-sans),sans-serif; }
-.node small { color: #a5c3bc; font: 400 clamp(9px,.8vw,10px)/1.5 var(--font-sans),sans-serif; margin-top: 2px; }
-.networkFoot { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid #b9c6a72e; padding-top: 12px; color: #9caa9a; font: 500 clamp(6px,.65vw,9px)/1.5 var(--font-mono),monospace; letter-spacing: .09em; }
-.networkFoot i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: #c7c38d; margin-right: 6px; }
-.certificateScene { padding: clamp(12px,3vw,30px); background: radial-gradient(ellipse at 50% 50%,#305153,#08111d 80%); display: grid; place-items: center; }
-.paper { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; max-width: 960px; padding: clamp(17px,3vw,40px); color: #254b49; border: 1px solid #bca778; outline: 1px solid #c3b38677; outline-offset: 5px; background: repeating-linear-gradient(0deg,transparent 0 4px,#466f5a06 5px 6px),radial-gradient(ellipse at 10% 15%,#d2e5d7,transparent 60%),#f3f2e8; box-shadow: inset 0 0 0 6px #eeeddf,inset 0 0 0 7px #a6b5a0,inset 0 0 0 10px #f0efe4,inset 0 0 0 11px #c8b68a,0 10px 30px #0006; }
-.documentRegister,.documentSerial { position: absolute; right: 20px; left: 20px; display: flex; justify-content: space-between; gap: 1rem; font: 500 clamp(5px,.7vw,8px)/1.5 var(--font-mono),monospace; letter-spacing: .1em; color: #617661; }
-.documentRegister { top: 17px; }.documentSerial { bottom: 16px; font-size: clamp(5px,.6vw,7px); }
-.certificateBrand { display: flex; align-items: center; gap: 9px; margin-top: 1rem; }
-.certificateBrand img { width: clamp(25px,3vw,40px); height: auto; border-radius: 6px; }
-.certificateBrand span { font: 500 clamp(14px,2vw,24px)/1.2 var(--font-display),serif; }
-.pioneer { font: 500 clamp(6px,.8vw,10px)/1.6 var(--font-mono),monospace; letter-spacing: .16em; color: #8c7546; margin-top: clamp(12px,2vw,24px); }
-.paper h5 { font: 500 clamp(24px,4.4vw,54px)/.99 var(--font-display),serif; letter-spacing: -.035em; text-align: center; margin: 10px 0; }
-.paper h5 em { font-weight: 500; color: #66826b; }
-.rule { display: flex; align-items: center; gap: 9px; width: 55%; color: #9f895b; margin: 6px 0; }
-.rule span { flex: 1; height: 1px; background: #bcaa7c; }.rule i { font-style: normal; font-size: 9px; }
-.paper > p { font: 400 clamp(7px,.95vw,12px)/1.75 var(--font-sans),sans-serif; color: #5c7363; text-align: center; margin: 5px 0; }
-.certificateFoot { display: flex; align-items: center; justify-content: space-between; width: 80%; margin-top: clamp(4px,1vw,10px); }
-.certificateFoot > span { text-align: center; color: #8c754b; font: 500 clamp(5px,.65vw,8px)/1.8 var(--font-mono),monospace; letter-spacing: .07em; }.certificateFoot b { color: #476b5c; font: 500 clamp(6px,.8vw,10px)/1.5 var(--font-sans),sans-serif; letter-spacing: 0; }
-.medallion { position: relative; width: 18%; aspect-ratio: 1; min-width: 50px; display: grid; place-items: center; }.medallion img { width: 38%; height: auto; border-radius: 5px; }
-.paperLight { position: absolute; inset: 10px; pointer-events: none; border: 1px solid #d2c8a7; background: linear-gradient(110deg,transparent 35%,#fdfbda33 49%,transparent 61%); background-size: 300% 100%; animation: paperLight 18s ease-in-out infinite; }
-[data-running="false"] .traceSignal,[data-running="false"] .paperLight { animation-play-state: paused; }
-@keyframes constellationSignal { to { stroke-dashoffset: -860; } }@keyframes paperLight { 0%,20% { background-position: 150% 0; }80%,100% { background-position: -50% 0; } }
-@media(max-width:540px) { .networkRegister span:last-child { font-size: 6px; max-width: 17ch; text-align: right; }.networkFoot { font-size: 5px; gap: 5px; }.node { padding: 8px 3px; }.node small { font-size: 9px; }.node strong { font-size: 11px; }.certificateBrand { margin-top: 1rem; }.paper h5 { font-size: clamp(24px,6.5vw,34px); }.documentRegister,.documentSerial { left: 15px; right: 15px; font-size: 5px; letter-spacing: .04em; }.documentSerial span:last-child { max-width: 25ch; text-align: right; }.certificateFoot { width: 90%; }.paper > p { font-size: 7px; }.pioneer { font-size: 6px; } }
-@media(prefers-reduced-motion:reduce) { .traceSignal,.paperLight { animation: none; } }
+/* The official credential · animated edition.
+   Ten-second choreography, in step with the collection's loop:
+   0.8s the graduate's name is written · 3.4s a verification scan passes ·
+   4.4s the QR seal answers · 5.2s the medallion flares. Foil, jewels and the
+   floating card run continuously. Every layer sits over the issued artwork. */
+
+.scene { position: absolute; inset: 0; overflow: hidden; isolation: isolate; container-type: size; background: radial-gradient(ellipse 72% 64% at 50% 47%, #1c3b52 0%, #0b1a28 50%, #040a12 100%); }
+.scene::before { content: ""; position: absolute; inset: -10%; background: repeating-radial-gradient(circle at 50% 47%, #7fe7d60d 0 1px, transparent 1px 10px), repeating-conic-gradient(from 0deg at 50% 47%, #ecd29a08 0deg 1deg, transparent 1deg 6deg); }
+.scene::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 48%, transparent 58%, #02060cb3 100%); }
+
+/* Engraved plate, matching the canvas editions. */
+.plate { --inset: max(9px, 2.8cqmin); position: absolute; inset: 0; z-index: 4; pointer-events: none; font: 400 clamp(7px, 1.05cqw, 9.5px)/1 var(--font-mono), "Space Mono", monospace; letter-spacing: .28em; }
+.plate::before { content: ""; position: absolute; inset: var(--inset); border: 1px solid #e7c78329; box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px #e7c78312; }
+.plate::after { --k: min(18px, 3cqw); --c: #ecd29a9e; content: ""; position: absolute; inset: var(--inset); background:
+  linear-gradient(var(--c), var(--c)) top left / var(--k) 1.2px no-repeat, linear-gradient(var(--c), var(--c)) top left / 1.2px var(--k) no-repeat,
+  linear-gradient(var(--c), var(--c)) top right / var(--k) 1.2px no-repeat, linear-gradient(var(--c), var(--c)) top right / 1.2px var(--k) no-repeat,
+  linear-gradient(var(--c), var(--c)) bottom left / var(--k) 1.2px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 1.2px var(--k) no-repeat,
+  linear-gradient(var(--c), var(--c)) bottom right / var(--k) 1.2px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 1.2px var(--k) no-repeat; }
+.plate span { position: absolute; white-space: nowrap; }
+.plateTitle { top: calc(var(--inset) + 12px); left: calc(var(--inset) + 12px); color: #bed6d480; }
+.plateNumber { top: calc(var(--inset) + 12px); right: calc(var(--inset) + 12px); color: #ecd29ab8; letter-spacing: .24em; }
+.plateFoot { bottom: calc(var(--inset) + 12px); left: calc(var(--inset) + 12px); display: flex; align-items: center; gap: 8px; color: #aabeaecc; letter-spacing: .16em; }
+.plateFoot i { width: 4px; height: 4px; border-radius: 50%; background: #c7c38d; box-shadow: 0 0 8px #c7c38d99; }
+.plateVerify { bottom: calc(var(--inset) + 12px); right: calc(var(--inset) + 12px); color: #ecd29ab3; letter-spacing: .2em; }
+@container (max-width: 560px) { .plateTitle, .plateVerify { display: none; } .plate { letter-spacing: .16em; } }
+
+/* The card, floating in light. */
+.floor { position: absolute; z-index: 1; left: 50%; top: 50%; width: 86cqw; height: 22cqh; translate: -50% 33cqh; background: radial-gradient(ellipse at 50% 50%, #7fe7d633 0%, #6b8cff14 38%, transparent 70%); }
+.float { position: absolute; z-index: 2; left: 50%; top: 50%; width: 70%; width: min(84cqw, 117cqh); aspect-ratio: 3 / 2; translate: -50% -52%; perspective: 1800px; }
+.credential { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; border-radius: 3px; background: #e8e2d2; box-shadow: 0 0 0 1px #d9c08f8c, 0 0 0 4px #0b1a2799, 0 0 0 5px #d9c08f33, 0 30px 60px -24px #000000e6, 0 0 80px -18px #7fe7d640; transform: rotateX(6deg) rotateY(-8deg); animation: drift 13s ease-in-out infinite alternate; will-change: transform; }
+.credential img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+@keyframes drift { 0% { transform: rotateX(6deg) rotateY(-8deg) rotateZ(-.35deg); } 100% { transform: rotateX(2.5deg) rotateY(7deg) rotateZ(.35deg) translateY(-1.2%); } }
+
+/* Light travelling across paper and foil. */
+.sheen { position: absolute; inset: -40%; background: radial-gradient(ellipse 34% 30% at 50% 50%, #ffffff47, transparent 70%); mix-blend-mode: soft-light; translate: -18% -14%; animation: sheen 13s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes sheen { to { translate: 18% 12%; } }
+.foil { position: absolute; inset: 0 -60%; background: linear-gradient(104deg, transparent 38%, #7fe7d638 44%, #fff7dc8c 50%, #b9a8ff40 56%, transparent 62%); mix-blend-mode: overlay; transform: translateX(-46%); animation: foil 7s cubic-bezier(.45,.05,.35,1) infinite; pointer-events: none; }
+.foil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(104deg, transparent 47%, #ffffff40 50%, transparent 53%); mix-blend-mode: screen; }
+@keyframes foil { 0% { transform: translateX(-46%); } 58%, 100% { transform: translateX(46%); } }
+
+/* Corner rosettes breathe; the border jewels catch the light. */
+.rosette { position: absolute; width: 10.5cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #b4ecffb3 0%, #5fb7ff47 22%, #5fb7ff14 42%, transparent 64%); mix-blend-mode: screen; opacity: .4; animation: breathe 6s ease-in-out infinite; pointer-events: none; }
+@keyframes breathe { 50% { opacity: 1; scale: 1.08; } }
+.jewel { --jewel-scale: 1; position: absolute; width: 3cqw; aspect-ratio: 1; translate: -50% -50%; scale: var(--jewel-scale); mix-blend-mode: screen; opacity: .2; animation: twinkle 4.4s ease-in-out infinite; pointer-events: none; }
+.jewel::before, .jewel::after { content: ""; position: absolute; inset: 0; }
+.jewel::before { border-radius: 50%; background: radial-gradient(circle, #fff 0 7%, #bfeaffd9 13%, #59b4ff4d 30%, transparent 62%); }
+.jewel::after { background: linear-gradient(90deg, transparent, #e6f8ff 50%, transparent) center / 100% 1.5px no-repeat, linear-gradient(0deg, transparent, #e6f8ff 50%, transparent) center / 1.5px 100% no-repeat; }
+@keyframes twinkle { 0%, 100% { opacity: .18; transform: scale(.55) rotate(0deg); } 16% { opacity: 1; transform: scale(1.2) rotate(45deg); } 34% { opacity: .4; transform: scale(.75) rotate(90deg); } }
+
+/* The micro-certified medallion: turning rays and a passing glint. */
+.medallionRays { position: absolute; left: 50%; top: 85.4%; width: 31cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: repeating-conic-gradient(#ffe8aa00 0deg 5deg, #ffe8aa99 6deg, #ffe8aa00 7deg 10deg); -webkit-mask: radial-gradient(circle, transparent 0 33%, #000 37%, #00000080 50%, transparent 68%); mask: radial-gradient(circle, transparent 0 33%, #000 37%, #00000080 50%, transparent 68%); mix-blend-mode: screen; opacity: .22; animation: spin 48s linear infinite, flare 10s ease-in-out infinite; pointer-events: none; }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes flare { 0%, 50%, 70%, 100% { opacity: .22; } 58% { opacity: .95; } }
+.medallionGlint { position: absolute; left: 50%; top: 85.4%; width: 14.4cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; overflow: hidden; pointer-events: none; }
+.medallionGlint::before { content: ""; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 40%, #ffffffcc 50%, transparent 60%); mix-blend-mode: screen; transform: translateX(-80%); animation: glint 10s ease-in-out infinite; }
+@keyframes glint { 0%, 52% { transform: translateX(-80%); } 64%, 100% { transform: translateX(80%); } }
+
+/* The graduate's name is written onto the line. */
+.nameLine { position: absolute; left: 50%; top: 39.4%; width: max-content; translate: -50% 0; pointer-events: none; }
+.name { display: block; padding: 0 .25em .12em; font: italic 600 4.1cqw/1.05 var(--font-display), "Cormorant Garamond", Georgia, serif; letter-spacing: .01em; font-synthesis: style weight; white-space: nowrap; color: #1b2c42; background: linear-gradient(100deg, #15263b 0%, #29496a 34%, #8c6424 58%, #b8893a 66%, #1a2d45 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; clip-path: inset(-30% 100% -30% 0); animation: write 10s cubic-bezier(.55,.1,.35,1) infinite; }
+@keyframes write { 0%, 8% { clip-path: inset(-30% 100% -30% 0); opacity: 1; } 30%, 90% { clip-path: inset(-30% 0 -30% 0); opacity: 1; } 98%, 100% { clip-path: inset(-30% 0 -30% 0); opacity: 0; } }
+.nib { position: absolute; left: 0; bottom: 18%; width: 2.2cqw; aspect-ratio: 1; translate: -50% 50%; border-radius: 50%; background: radial-gradient(circle, #fff 0 10%, #ffe7a8cc 22%, #f2c56a4d 45%, transparent 68%); opacity: 0; animation: nib 10s cubic-bezier(.55,.1,.35,1) infinite; }
+@keyframes nib { 0%, 7% { left: 0; opacity: 0; } 9% { opacity: 1; } 28% { opacity: 1; } 30%, 100% { left: 100%; opacity: 0; } }
+.nameRule { position: absolute; left: 26%; width: 49%; top: 46.05%; height: .32%; border-radius: 2px; background: linear-gradient(90deg, transparent, #d9b25f 18%, #fff2c8 50%, #d9b25f 82%, transparent); transform-origin: left center; scale: 0 1; opacity: 0; animation: rule 10s ease-out infinite; pointer-events: none; }
+@keyframes rule { 0%, 27% { scale: 0 1; opacity: 0; } 29% { opacity: 1; } 38% { scale: 1 1; opacity: 1; } 50%, 88% { scale: 1 1; opacity: .5; } 96%, 100% { scale: 1 1; opacity: 0; } }
+
+/* Verification: a scan passes, the QR seal answers. */
+.scan { position: absolute; left: 0; right: 0; top: 0; height: 22%; background: linear-gradient(180deg, #2fd3c000 0%, #2fd3c014 62%, #2fd3c04d 96%, #1aa597 100%); box-shadow: 0 2px 14px #2fd3c099; translate: 0 -110%; opacity: 0; animation: scan 10s cubic-bezier(.4,0,.6,1) infinite; pointer-events: none; }
+@keyframes scan { 0%, 33% { translate: 0 -110%; opacity: 0; } 35% { opacity: 1; } 49% { translate: 0 460%; opacity: 1; } 50%, 100% { translate: 0 460%; opacity: 0; } }
+.qr { --q: #2fd3c0; position: absolute; left: 6.15%; top: 63.7%; width: 9.45%; height: 12.3%; opacity: 0; animation: qr 10s ease-out infinite; pointer-events: none; }
+.qr::before { content: ""; position: absolute; inset: -9%; background:
+  linear-gradient(var(--q), var(--q)) top left / 26% .32cqw no-repeat, linear-gradient(var(--q), var(--q)) top left / .32cqw 26% no-repeat,
+  linear-gradient(var(--q), var(--q)) top right / 26% .32cqw no-repeat, linear-gradient(var(--q), var(--q)) top right / .32cqw 26% no-repeat,
+  linear-gradient(var(--q), var(--q)) bottom left / 26% .32cqw no-repeat, linear-gradient(var(--q), var(--q)) bottom left / .32cqw 26% no-repeat,
+  linear-gradient(var(--q), var(--q)) bottom right / 26% .32cqw no-repeat, linear-gradient(var(--q), var(--q)) bottom right / .32cqw 26% no-repeat;
+  filter: drop-shadow(0 0 .6cqw #2fd3c0b3); }
+.qr::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0 46%, #2fd3c099 50%, transparent 54%) 0 0 / 100% 200% no-repeat; mix-blend-mode: multiply; animation: qrline 10s linear infinite; }
+@keyframes qr { 0%, 40% { opacity: 0; scale: 1.18; } 44% { opacity: 1; scale: 1; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes qrline { 0%, 44% { background-position: 0 100%; } 60%, 100% { background-position: 0 -100%; } }
+.verify { position: absolute; left: 5.3%; top: 57.4%; display: inline-flex; align-items: center; gap: .55cqw; padding: .42cqw .95cqw .42cqw .7cqw; font: 400 1.02cqw/1 var(--font-mono), "Space Mono", monospace; letter-spacing: .14em; white-space: nowrap; color: #eafffb; background: #0b3a44eb; border: 1px solid #63e0cf99; border-radius: 99px; box-shadow: 0 .5cqw 1.4cqw -.4cqw #000a, 0 0 1.4cqw #2fd3c055; opacity: 0; translate: 0 .8cqw; animation: chip 10s cubic-bezier(.2,.8,.2,1) infinite; pointer-events: none; }
+.verify svg { width: 1.25cqw; height: 1.25cqw; fill: none; stroke: #7fe7d6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes chip { 0%, 44% { opacity: 0; translate: 0 .8cqw; } 48%, 88% { opacity: 1; translate: 0 0; } 95%, 100% { opacity: 0; translate: 0 0; } }
+
+/* Motion follows the theater: paused when off screen, still for reduced motion. */
+.scene[data-running="false"] *, .scene[data-running="false"] *::before, .scene[data-running="false"] *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene *::before, .scene *::after { animation: none !important; }
+  .name { clip-path: none; }
+  .nameRule { scale: 1 1; opacity: .5; }
+  .qr, .verify { opacity: 1; translate: none; scale: none; }
+  .jewel { opacity: .55; }
+}

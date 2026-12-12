@@ -26,7 +26,7 @@ import HeritageArchive from "./heritage-archive";
 import PresidentialRecognition from "./presidential-recognition";
 import NationalFirstMonument from "./national-first-monument";
 import SovereignContribution from "./sovereign-contribution";
-import CapabilityArt from "./capability-art";
+import CapabilityArt, { ZenMark, ZenSeal } from "./capability-art";
 import {
   managedZenHref,
   managedZenNavigationFor,
@@ -741,14 +741,8 @@ export default function ZenHub({
           <div className="issuance-seal__orbit" aria-hidden="true" />
           <div className="issuance-seal__orbit" aria-hidden="true" />
           <div className="issuance-seal__orbit" aria-hidden="true" />
-          <div className="issuance-seal__core">
-            <Image
-              src="/zen-mark.png"
-              alt="ZEN AI Co."
-              width={180}
-              height={180}
-              unoptimized
-            />
+          <div className="issuance-seal__core" role="img" aria-label="ZEN AI Co.">
+            <ZenMark id="issuance-mark" />
           </div>
           <span className="issuance-seal__type">BUILD · VERIFY · ADVANCE</span>
         </div>
@@ -785,37 +779,63 @@ export default function ZenHub({
       </section>
 
       <ExploreZEN/>
-      <footer className="footer">
+      <footer className="footer" data-motion-scope>
         <div className="footer-plate">
           <div className="footer-brand">
             <Brand />
-            <p>Build the systems. Prepare the people. Advance human capability.</p>
-          </div>
-          <div className="footer-actions">
-            <span>Continue the signal</span>
-            <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn <i aria-hidden="true">↗</i>
-            </a>
-            <a href={LINKS.youtube} target="_blank" rel="noopener noreferrer">
-              YouTube <i aria-hidden="true">↗</i>
-            </a>
-            <a href={LINKS.x} target="_blank" rel="noopener noreferrer">
-              X <i aria-hidden="true">↗</i>
-            </a>
-            <a href={LINKS.contact}>Contact <i aria-hidden="true">↗</i></a>
-            <a href={LINKS.legacyDossier}>Legacy dossier</a>
-            <Link prefetch={false} href="/pioneer-outcomes">AI Pioneer outcomes</Link>
-            <a href={LINKS.gallery}>Gallery</a>
-            <a href={LINKS.weekly}>ZEN Weekly</a>
-            <a href="#contribute">Contribute</a>
-            {managedFooterItems.map((item) => (
-              <a href={managedZenHref(item.slug)} key={item.id}>
-                {item.navLabel}
+            <p className="footer-statement">
+              Build the systems. Prepare the people. <em>Advance human capability.</em>
+            </p>
+            <div className="footer-cta">
+              <a className="footer-cta__primary" href={LINKS.start}>
+                Start with ZEN <span aria-hidden="true">→</span>
               </a>
-            ))}
-            <Link prefetch={false} href="/privacy-policy">Privacy</Link>
-            <Link prefetch={false} href="/terms-and-conditions">Terms</Link>
-            <Link prefetch={false} href="/accessibility-statement">Accessibility</Link>
+              <a className="footer-cta__ghost" href={LINKS.arsenal} target="_blank" rel="noopener noreferrer">
+                Enter Arsenal <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p className="footer-record">
+              <span>National first</span>
+              The first youth AI literacy program in United States history, delivered with the
+              Boys &amp; Girls Clubs of Greater Washington.
+            </p>
+          </div>
+          <nav className="footer-actions" aria-label="Footer">
+            <div className="footer-column">
+              <span>Connect</span>
+              <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn <i aria-hidden="true">↗</i>
+              </a>
+              <a href={LINKS.youtube} target="_blank" rel="noopener noreferrer">
+                YouTube <i aria-hidden="true">↗</i>
+              </a>
+              <a href={LINKS.x} target="_blank" rel="noopener noreferrer">
+                X <i aria-hidden="true">↗</i>
+              </a>
+              <a href={LINKS.contact}>Contact <i aria-hidden="true">→</i></a>
+            </div>
+            <div className="footer-column">
+              <span>Explore</span>
+              <Link prefetch={false} href="/pioneer-outcomes">AI Pioneer outcomes</Link>
+              <a href={LINKS.legacyDossier}>Legacy dossier</a>
+              <a href={LINKS.gallery}>Gallery</a>
+              <a href={LINKS.weekly}>ZEN Weekly</a>
+              <a href="#contribute">Contribute</a>
+              {managedFooterItems.map((item) => (
+                <a href={managedZenHref(item.slug)} key={item.id}>
+                  {item.navLabel}
+                </a>
+              ))}
+            </div>
+            <div className="footer-column">
+              <span>Standards</span>
+              <Link prefetch={false} href="/privacy-policy">Privacy</Link>
+              <Link prefetch={false} href="/terms-and-conditions">Terms</Link>
+              <Link prefetch={false} href="/accessibility-statement">Accessibility</Link>
+            </div>
+          </nav>
+          <div className="footer-seal" aria-hidden="true">
+            <ZenSeal id="footer-seal" />
           </div>
           <div className="footer-origin">
             <span>Origin</span>

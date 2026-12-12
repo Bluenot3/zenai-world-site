@@ -1,7 +1,6 @@
-import Image from "./site-image";
 import { ARSENAL_GATEWAY_LINKS } from "../lib/program-access-links";
 import styles from "./company-portfolio.module.css";
-import CapabilityArt from "./capability-art";
+import CapabilityArt, { ZenMark } from "./capability-art";
 
 const LINKS = {
   arsenal: "https://arsenal.world",
@@ -34,6 +33,7 @@ const BUSINESS_CAPABILITIES = [
 const PROGRAMS = [
   {
     code: "01 / YOUTH",
+    art: "pioneer",
     title: "AI Pioneer Program",
     category: "Youth AI literacy",
     copy: "For ages 11–18: understand AI, build working applications, and carry the proof forward.",
@@ -42,6 +42,7 @@ const PROGRAMS = [
   },
   {
     code: "02 / EMERGING SYSTEMS",
+    art: "vanguard",
     title: "Vanguard Program",
     category: "Adult AI literacy",
     copy: "Practical AI skills for adults, founders, and career changers who want to use the tools in their own work.",
@@ -50,6 +51,7 @@ const PROGRAMS = [
   },
   {
     code: "03 / HOME LEARNING",
+    art: "home",
     title: "ZEN Homeschool Kit",
     category: "Family capability",
     copy: "A future learning pathway for homeschool families and learning communities.",
@@ -58,6 +60,7 @@ const PROGRAMS = [
   },
   {
     code: "04 / MULTIPLIER PATH",
+    art: "trainer",
     title: "Train-the-Trainer",
     category: "Educator advancement",
     copy: "A future facilitator pathway for educators and community leaders.",
@@ -66,6 +69,7 @@ const PROGRAMS = [
   },
   {
     code: "05 / INSTITUTIONAL",
+    art: "institution",
     title: "Institutional Programs",
     category: "Cohort capability",
     copy: "Shape a cohort program around your audience, objectives, and delivery needs.",
@@ -96,8 +100,8 @@ export default function CompanyPortfolio() {
         </div>
         <aside className={styles.arsenalInstrument}>
           <div className={styles.arsenalSerial}><span>THE OPERATING FOUNDATION</span><span>A / 01</span></div>
-          <CapabilityArt kind="transform" id="business-architecture" />
-          <div className={styles.platformBrand}><Image src="/zen-brand-logo-white.png" alt="" width={48} height={48} sizes="48px" /><div><span>ZEN AI CO. PRESENTS</span><h4>Arsenal</h4></div></div>
+          <CapabilityArt kind="operations" id="business-architecture" />
+          <div className={styles.platformBrand}><ZenMark id="arsenal-platform-mark" className={styles.platformMark} /><div><span>ZEN AI CO. PRESENTS</span><h4>Arsenal</h4></div></div>
           <p>Agents, workflows, knowledge, and Business Spaces in one operating environment.</p>
           <div className={styles.arsenalCapabilities}><span>Knowledge</span><span>Agents</span><span>Workflows</span><span>Business Spaces</span></div>
           <a href={LINKS.arsenal} {...externalLinkProps(LINKS.arsenal)}>Enter Arsenal <span aria-hidden="true">↗</span></a>
@@ -108,7 +112,7 @@ export default function CompanyPortfolio() {
       <div id="programs" className={styles.programRegistry}>
         <header className={styles.programHeader}><div><span className={styles.eyebrow}>02 / Human capability</span><h3>Literacy &amp; Advancement Programs</h3></div><a href="/programs">Compare all programs ↗</a></header>
         <div className={styles.programGrid}>{PROGRAMS.map((program,index)=><a className={styles.programCard} data-tone={program.tone} href={program.href} key={program.code} {...externalLinkProps(program.href)} data-motion-scope>
-          <div className={styles.programVisual}><CapabilityArt kind={index===0?"learn":index===1?"build":index===2?"learn":index===3?"partner":"transform"} id={`program-${index}`} /></div>
+          <div className={styles.programVisual}><CapabilityArt kind={program.art} id={`program-${index}`} fill /></div>
           <div className={styles.programCopy}><div className={styles.programCardHead}><span>{program.code}</span><small>{index===2||index===3?"In development":index===4?"By arrangement":"Explore program"}</small></div><span className={styles.programCategory}>{program.category}</span><h4>{program.title}</h4><p>{program.copy}</p><strong className={styles.programAction}>{index===2||index===3?"Ask about the pathway":"Explore the pathway"} <span aria-hidden="true">→</span></strong></div>
         </a>)}</div>
       </div>
