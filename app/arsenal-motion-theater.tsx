@@ -17,10 +17,17 @@ const SCENES = [
 type Scene = typeof SCENES[number];
 type Controller = { setActive: (active: boolean) => void; destroy: () => void };
 type MotionModule = { mountScene: (host: HTMLElement, surface: HTMLElement, options: { scene: string; onLive: () => void; onFail: () => void }) => Controller };
-// Universal Canvas 2D engine: the same living artwork on every browser and
-// device — phones, tablets, Safari, Firefox and machines without WebGPU/WebGL.
-const loadMotion = createBrowserModuleLoader<MotionModule>("/foil/arsenal-living-v5.js",
+// The original ZEN Foil editions (WebGPU, falling back to WebGL2) render these
+// scenes on every device that offers a GPU context, phones and tablets included.
+const FOIL_SCENES: ReadonlySet<string> = new Set(["globe", "vault", "usmap", "seal"]);
+const loadFoil = createBrowserModuleLoader<MotionModule>("/foil/arsenal-motion-v4.js",
+  () => (window as Window & { ZenArsenalMotion?: MotionModule }).ZenArsenalMotion);
+// Canvas 2D engine: draws Fleet everywhere, and stands in for the foil editions
+// only where no GPU context can be created, so no visitor sees a frozen card.
+const loadLiving = createBrowserModuleLoader<MotionModule>("/foil/arsenal-living-v5.js",
   () => (window as Window & { ZenArsenalLiving?: MotionModule }).ZenArsenalLiving);
+// A browser that cannot run the foil renderer once will not run it for the next scene.
+let foilUnavailable = false;
 
 function ControlIcon({ name }: { name: "expand" | "close" | "pause" | "play" | "previous" | "next" }) {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={name === "expand" ? "M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" : name === "close" ? "m5 5 14 14M5 19 19 5" : name === "pause" ? "M9 5v14M15 5v14" : name === "play" ? "m8 5 11 7-11 7V5Z" : name === "previous" ? "m14 5-7 7 7 7" : "m10 5 7 7-7 7"} /></svg>;
@@ -61,9 +68,10 @@ function MotionSurface({ scene, running, reduced, suspended = false, enabled = t
   const [visible, setVisible] = useState(false);
   const [live, setLive] = useState(false);
   const [failed, setFailed] = useState(false);
-  // The official credential is layered HTML over the certificate artwork; every
-  // other scene is drawn by the universal canvas engine.
+  const [foilFailed, setFoilFailed] = useState(foilUnavailable);
+  // The official credential is layered HTML over the certificate artwork.
   const vector = scene.id === "certificate";
+  const engine = vector ? "credential" : FOIL_SCENES.has(scene.id) && !foilFailed ? "foil" : "living";
   active.current = visible && enabled && !suspended && (running || reduced);
 
   useEffect(() => {
@@ -77,24 +85,29 @@ function MotionSurface({ scene, running, reduced, suspended = false, enabled = t
 
   useEffect(() => {
     setLive(false); setFailed(false);
-    // Reduced motion still mounts: the engine paints one composed still frame.
-    if (!near || vector || suspended || !enabled) return;
+    // Reduced motion still mounts: both engines paint one composed still frame.
+    if (!near || engine === "credential" || suspended || !enabled) return;
     let disposed = false;
-    loadMotion().then(module => {
+    const fail = () => {
+      if (disposed) return;
+      setLive(false);
+      if (engine === "foil") { foilUnavailable = true; setFoilFailed(true); } else setFailed(true);
+    };
+    (engine === "foil" ? loadFoil() : loadLiving()).then(module => {
       if (disposed || !host.current || !surface.current) return;
       controller.current = module.mountScene(host.current, surface.current, {
         scene: scene.id,
         onLive: () => { if (!disposed) setLive(true); },
-        onFail: () => { if (!disposed) { setLive(false); setFailed(true); } },
+        onFail: fail,
       });
       controller.current.setActive(active.current);
-    }).catch(() => { if (!disposed) setFailed(true); });
+    }).catch(fail);
     return () => { disposed = true; controller.current?.destroy(); controller.current = null; };
-  }, [near, scene.id, reduced, vector, suspended, enabled]);
+  }, [near, scene.id, reduced, engine, suspended, enabled]);
 
   useEffect(() => { controller.current?.setActive(active.current); }, [running, reduced, visible, live, suspended, enabled]);
 
-  return <div ref={host} className={styles.surface} data-motion-stage data-scene={scene.id} data-live={vector || live} data-running={running && visible && enabled && !suspended} role="img" aria-label={`${scene.name}. ${scene.detail}`}>
+  return <div ref={host} className={styles.surface} data-motion-stage data-scene={scene.id} data-engine={engine} data-live={vector || live} data-running={running && visible && enabled && !suspended} role="img" aria-label={`${scene.name}. ${scene.detail}`}>
     <div className={styles.sceneFrame} style={{ "--scene-aspect": scene.aspect } as CSSProperties}>
       {vector ? <ArsenalCredentialEdition running={running && visible && enabled && !suspended && !reduced} /> : <>
       <div className={styles.fallback}>
