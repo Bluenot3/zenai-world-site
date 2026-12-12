@@ -6,6 +6,23 @@ import ts from 'typescript';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 async function evaluate(path,globals={}){const code=ts.transpileModule(await read(path),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;const context=vm.createContext({exports:{},...globals});vm.runInContext(code,context);return context.exports;}
 
+test('solutions snow alternates between flurries, settling, and clear periods', async () => {
+  const {snowPhase, SNOW_CYCLE} = await evaluate('lib/solutions-snow.ts', { require: () => ({}) });
+  const start = 123456789;
+  for (const [minute, falling, settled, next] of [
+    [0, true, true, 48], [48, false, true, 63], [63, true, true, 120],
+    [120, false, true, 210], [210, false, false, 360],
+  ]) {
+    for (const cycle of [0, 1, 4]) {
+      const phase = snowPhase(start + cycle * SNOW_CYCLE + minute * 60000, start);
+      assert.equal(phase.falling, falling);
+      assert.equal(phase.settled, settled);
+      assert.equal(phase.untilChange, (next - minute) * 60000);
+    }
+  }
+  assert.equal(snowPhase(start - 1, start).elapsed, 0);
+});
+
 test('stock homepage messaging upgrades while custom editor copy and routing survive',async()=>{
  const api=await evaluate('lib/homepage-messaging.ts');
  const old={eyebrow:'A new treasury of human capability · Series 2026',headline:'Intelligence becomes capability.',subheadline:'ZEN AI Co. builds agentic systems for organizations and landmark literacy programs for people—turning intelligence into useful, human-led capability.',primaryDestination:'PARTNER',featuredMediaId:'approved-image'};
@@ -55,6 +72,10 @@ test('homepage serves clear offers, visible delivery examples and existing evide
  assert.ok(html.indexOf('id="what-zen-delivers"')<html.indexOf('id="presidential-recognition"'));
  for(const text of ['Explore business solutions','Forward Movers','Pop-Up Pastries','three annual AI Pioneer cycles','South African replication','test-validated','Illustrative workflow'])assert.match(html,new RegExp(text,'i'));
  assert.match(html,/href="\/business-solutions"/);assert.match(html,/href="\/programs"/);assert.match(html,/href="\/partners"/);assert.match(html,/href="\/pioneer-outcomes\/data#why"/);
+ const theater = html.split('aria-label="Arsenal live animation collection"')[1]?.split('</section>')[0];
+ assert.ok(theater);
+ assert.doesNotMatch(theater, /View sample PDF|zen-ai-co-credential\.pdf|<p\b/);
+ assert.match(theater, /role="img" aria-label="Engraved world/);
  const bento=html.slice(html.indexOf('id="what-zen-delivers"'),html.indexOf('id="presidential-recognition"'));
  assert.doesNotMatch(bento,/\$\d|guaranteed|completion rate|33,000|42 states|sold|LIVE TELEMETRY/i);
  assert.match(html,/In development/);

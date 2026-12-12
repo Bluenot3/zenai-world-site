@@ -7,12 +7,12 @@ import { createBrowserModuleLoader } from "../lib/browser-module-loader";
 import ArsenalCredentialEdition from "./arsenal-vector-scenes";
 
 const SCENES = [
-  { id: "globe", name: "Engraved world", label: "World", detail: "An engraved globe traces connections from Washington, D.C.", aspect: "1.6" },
-  { id: "vault", name: "Crystal vault", label: "Vault", detail: "A crystal archive holds the documents and ideas behind a project.", aspect: "1" },
-  { id: "certificate", name: "AI literacy certificate", label: "Certificate", detail: "A sample of the ZEN AI Literacy Program credential.", aspect: "1.5" },
-  { id: "network", name: "Agent constellation", label: "Fleet", detail: "Six agents coordinate research, code, content and delivery.", aspect: "1.6" },
-  { id: "usmap", name: "U.S. reach", label: "Reach", detail: "Waves radiate from Washington, D.C., where AI Pioneer began.", aspect: "1.6" },
-  { id: "seal", name: "Sovereign seal", label: "Seal", detail: "The ZEN mark sits inside a ring of fine engraving and light.", aspect: "1.6" },
+  { id: "globe", name: "Engraved world", label: "World", detail: "Illuminated routes cross a globe engraved with fine horizontal lines.", aspect: "1.6" },
+  { id: "vault", name: "Crystal vault", label: "Vault", detail: "A translucent cube turns above a circular plinth, surrounded by document icons.", aspect: "1" },
+  { id: "certificate", name: "AI literacy certificate", label: "Certificate", detail: "Sample ZEN certificate with an engraved border, signature lines and a gold seal.", aspect: "1.5" },
+  { id: "network", name: "Agent constellation", label: "Fleet", detail: "Six agent cards surround the ZEN mark and exchange pulses of light.", aspect: "1.6" },
+  { id: "usmap", name: "U.S. reach", label: "Reach", detail: "Fine lines spread across a map of the United States from Washington, D.C.", aspect: "1.6" },
+  { id: "seal", name: "Sovereign seal", label: "Seal", detail: "A gold ZEN monogram sits within a ring of interlaced lines.", aspect: "1.6" },
 ] as const;
 type Scene = typeof SCENES[number];
 type Controller = { setActive: (active: boolean) => void; destroy: () => void };
@@ -224,7 +224,6 @@ export default function ArsenalMotionTheater() {
     }}>
     {SCENES.map((item, index) => <button type="button" key={item.id} onClick={() => select(index)} aria-pressed={selected === index} aria-label={`${item.label} · ${item.name}`}><SceneIcon scene={item.id} /><span>{item.label}</span></button>)}
   </div>;
-  const sample = scene.id === "certificate" && <a href="/media/zen-ai-co-credential.pdf" target="_blank" rel="noopener noreferrer">View sample PDF <span aria-hidden="true">↗</span></a>;
   return <section ref={root} className={styles.theater} aria-label="Arsenal live animation collection" data-first-scene="globe" data-second-scene="vault"
     onTouchStart={event => {
       const point = event.touches[0];
@@ -247,7 +246,6 @@ export default function ArsenalMotionTheater() {
       <button type="button" onClick={() => setExpanded(true)} aria-label="Expand Arsenal animation"><ControlIcon name="expand" /></button>
     </header>
     <MotionSurface scene={scene} running={motion && visible && !expanded} reduced={reduced} suspended={expanded} enabled={pageVisible} />
-    <div className={styles.caption}><span>{scene.detail}</span>{sample}</div>
     {selector}
     <footer className={styles.footer}>
       <button type="button" onClick={() => select(selected - 1)} aria-label="Previous Arsenal animation"><ControlIcon name="previous" /></button>
@@ -258,7 +256,6 @@ export default function ArsenalMotionTheater() {
     <dialog ref={dialog} className={styles.viewer} aria-labelledby="arsenal-motion-title" onCancel={event => { event.preventDefault(); setExpanded(false); }} onClose={() => setExpanded(false)} onClick={event => { if (event.target === event.currentTarget) setExpanded(false); }}>
       <header className={styles.viewerHeader}><div><small>THE ARSENAL COLLECTION</small><h4 id="arsenal-motion-title">{scene.name}</h4></div><button type="button" onClick={() => setExpanded(false)} aria-label="Close Arsenal animation"><ControlIcon name="close" /></button></header>
       {expanded && <MotionSurface scene={scene} running={motion} reduced={reduced} enabled={pageVisible} />}
-      <p className={styles.detail}>{scene.detail}{sample}</p>
       {selector}
       <footer className={styles.viewerFooter}><button type="button" onClick={() => select(selected - 1)}><ControlIcon name="previous" /> Previous</button><button type="button" disabled={reduced} onClick={() => setPaused(value => !value)}><ControlIcon name={paused || reduced ? "play" : "pause"} />{reduced ? "Still view" : paused ? "Play" : "Pause"}</button><button type="button" onClick={() => select(selected + 1)}>Next <ControlIcon name="next" /></button></footer>
     </dialog>
