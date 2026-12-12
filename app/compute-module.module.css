@@ -31,15 +31,27 @@
   transform: rotate(45deg);
 }
 
+.chip, .silicon { animation: unseat 7.6s cubic-bezier(.45, 0, .22, 1) infinite; }
+.silicon { animation-delay: .36s; }
+.socket { animation: energize 7.6s ease-in-out infinite; }
+@keyframes unseat {
+  0%, 12%, 72%, 100% { transform:translateY(0); }
+  36%, 48% { transform:translateY(-17px); }
+}
+@keyframes energize {
+  0%, 13%, 65%, 100% { opacity:.15; }
+  28%, 48% { opacity:.94; }
+}
+
 .signal {
   stroke-dasharray: 7 103;
   stroke-dashoffset: 9;
-  animation: bus-transit 4.9s linear infinite;
+  animation: bus-transit 3.8s linear infinite; stroke-width:2;
 }
 
 .sweep {
   opacity: .14;
-  animation: die-sweep 7.8s cubic-bezier(.44, 0, .34, 1) infinite;
+  animation: die-sweep 7.6s cubic-bezier(.44, 0, .34, 1) infinite;
 }
 
 .status {
@@ -67,5 +79,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .signal, .sweep, .status { animation: none; }
+  .signal, .sweep, .status, .chip, .silicon, .socket { animation: none; }
 }

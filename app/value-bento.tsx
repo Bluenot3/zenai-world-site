@@ -2,9 +2,11 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { ZenMark } from "./capability-art";
 import BrandMark from "./components/zen/BrandMark";
 import ComputeModule from "./compute-module";
 import { subscribeMediaChange } from "../lib/browser-lifecycle";
+import { mountSolutionsSnow } from "../lib/solutions-snow";
 import styles from "./value-bento.module.css";
 
 export const WORKFLOW_EXAMPLES = [
@@ -22,60 +24,183 @@ function SceneDefs({ id }: {id: string}) {
   </defs>;
 }
 
+function EnamelMark({ id, cx, cy, size }: { id: string; cx: number; cy: number; size: number }) {
+  return <svg x={cx - size/2} y={cy - size/2} width={size} height={size}>
+    <ZenMark id={id} />
+  </svg>;
+}
+
+const ROUTES = [
+  "M139 78H211Q234 78 234 102V145H280",
+  "M140 156H280",
+  "M139 234H211Q234 234 234 208V167H280",
+  "M380 155H419Q438 155 438 136V102H491",
+  "M380 163H416Q438 163 438 188V221H493",
+];
+
 function WorkflowScene({ id, example }: { id: string; example: typeof WORKFLOW_EXAMPLES[number] }) {
   return <svg className={styles.workflowScene} viewBox="0 0 660 300" fill="none" aria-hidden="true" focusable="false">
     <SceneDefs id={id}/><rect width="660" height="300" fill={`url(#${id}-grid)`}/><ellipse cx="337" cy="171" rx="232" ry="126" fill={`url(#${id}-aura)`}/>
-    <g className={styles.traces} stroke={`url(#${id}-edge)`} strokeWidth="1.3"><path d="M139 78H211Q234 78 234 102V145H280"/><path d="M145 156H280"/><path d="M139 234H211Q234 234 234 208V167H280"/><path d="M380 155H419Q438 155 438 136V102H491"/><path d="M380 163H416Q438 163 438 188V221H493"/></g>
-    <g className={styles.flowSignals} stroke="#b3f1db" strokeWidth="2.5" pathLength="100"><path d="M139 78H211Q234 78 234 102V145H280" pathLength="100"/><path d="M145 156H280" pathLength="100"/><path d="M139 234H211Q234 234 234 208V167H280" pathLength="100"/><path d="M380 155H419Q438 155 438 136V102H491" pathLength="100"/><path d="M380 163H416Q438 163 438 188V221H493" pathLength="100"/></g>
-    {[50,128,206].map((y,i)=><g key={y} className={styles.input} style={{animationDelay:`${i*-.8}s`}}><rect x="32" y={y+5} width="112" height="52" rx="8" fill="#041b24" stroke="#91d6c552"/><rect x="28" y={y} width="112" height="52" rx="8" fill={`url(#${id}-glass)`} stroke={`url(#${id}-edge)`} strokeOpacity=".55"/><rect x="41" y={y+14} width="22" height="22" rx="5" fill="#9de7d515" stroke="#9de7d553"/><path d={`M77 ${y+18}h46m-46 9h30m-30 9h39`} stroke="#bedad0" strokeOpacity=".5"/><path d={`m47 ${y+25} 4 4 7-9`} stroke="#d1e7bd"/></g>)}
+    <g className={styles.traces} stroke={`url(#${id}-edge)`} strokeWidth="1.4">
+      {ROUTES.map(d => <path key={d} d={d} />)}
+    </g>
+    <g className={styles.flowSignals} strokeLinecap="round">
+      {ROUTES.map((d,i) => <path key={d} d={d} pathLength="100" stroke={i < 3 ? "#8efbe2" : "#ffe1a2"}
+        style={{animationDelay: `${[.18,.72,1.24,3,4.4][i]}s`}} />)}
+    </g>
+    {[50,128,206].map((y,i)=><g key={y} className={styles.input} style={{animationDelay:`${i*.53}s`}}><rect x="32" y={y+5} width="112" height="52" rx="8" fill="#041b24" stroke="#91d6c552"/><rect x="28" y={y} width="112" height="52" rx="8" fill={`url(#${id}-glass)`} stroke={`url(#${id}-edge)`} strokeOpacity=".55"/><rect x="41" y={y+14} width="22" height="22" rx="5" fill="#9de7d515" stroke="#9de7d553"/><path d={`M77 ${y+18}h46m-46 9h30m-30 9h39`} stroke="#bedad0" strokeOpacity=".5"/><path d={`m47 ${y+25} 4 4 7-9`} stroke="#d1e7bd"/></g>)}
+    <circle className={styles.processPulse} cx="330" cy="155" r="65" stroke="#90f1d9" strokeWidth="1.6" opacity="0" />
     <g className={styles.coreOrbit} stroke={`url(#${id}-edge)`}><ellipse cx="330" cy="158" rx="80" ry="58" strokeOpacity=".16"/><ellipse cx="330" cy="158" rx="96" ry="75" strokeOpacity=".35" strokeDasharray="4 11"/></g>
-    <g className={styles.core}><path d="m330 86 56 33v68l-56 33-56-33v-68Z" fill="#071d28" stroke={`url(#${id}-edge)`}/><path d="m330 93 50 29-50 29-50-29Z" fill={`url(#${id}-glass)`}/><path d="m280 122 50 29v61l-50-29Zm100 0-50 29v61l50-29Z" fill={`url(#${id}-glass)`} stroke="#b6d9d530"/><image href="/media/zen-brand-logo-white-96.webp" x="305" y="127" width="50" height="50"/><path d="m302 195 28 16 28-16" stroke="#b4e6d680"/></g>
+    <g className={styles.core}><path d="m330 86 56 33v68l-56 33-56-33v-68Z" fill="#071d28" stroke={`url(#${id}-edge)`}/><path d="m330 93 50 29-50 29-50-29Z" fill={`url(#${id}-glass)`}/><path d="m280 122 50 29v61l-50-29Zm100 0-50 29v61l50-29Z" fill={`url(#${id}-glass)`} stroke="#b6d9d530"/><EnamelMark id={`${id}-emblem`} cx={330} cy={147} size={56} /><path d="m302 195 28 16 28-16" stroke="#b4e6d680"/></g>
     <image href="/media/holiday/evergreen-garland.webp" x="266" y="169" width="128" height="43"/>
     <g className={styles.output}>
-      <rect x="497" y="52" width="136" height="93" rx="8" fill="#041b24" stroke="#7dc6be50"/><rect x="488" y="45" width="136" height="93" rx="8" fill={`url(#${id}-glass)`} stroke={`url(#${id}-edge)`}/><path d="M505 66h81m-81 13h99m-99 13h64" stroke="#b0d4d0" strokeOpacity=".7"/><path d="M505 119h38" stroke="#e7d09d" strokeWidth="3"/><text x="504" y="32" fill="#b6d8d0" fontSize="10" letterSpacing="1.8">HUMAN REVIEW</text>
-      <rect x="488" y="188" width="136" height="66" rx="8" fill="#09262e" stroke={`url(#${id}-edge)`} strokeOpacity=".7"/><circle cx="514" cy="220" r="11" fill="#ade0c015" stroke="#ade0c060"/><path d="m509 220 4 4 7-8" stroke="#cce7bd"/><text x="536" y="214" fill="#dce9dc" fontSize="11">{example.artifact.split(" ").slice(0,-1).join(" ")}<tspan x="536" dy="15">{example.artifact.split(" ").at(-1)}</tspan></text>
+      <rect x="497" y="52" width="136" height="93" rx="8" fill="#041b24" stroke="#7dc6be50"/><rect x="488" y="45" width="136" height="93" rx="8" fill={`url(#${id}-glass)`} stroke={`url(#${id}-edge)`}/><path className={styles.writing} d="M505 66h81M505 79h99M505 92h64" pathLength="100" stroke="#c9ede4" strokeWidth="2" /><path d="M505 119h38" stroke="#e7d09d" strokeWidth="3"/><text x="504" y="32" fill="#b6d8d0" fontSize="10" letterSpacing="1.8">HUMAN REVIEW</text>
+      <rect x="488" y="188" width="136" height="66" rx="8" fill="#09262e" stroke={`url(#${id}-edge)`} strokeOpacity=".7"/><circle cx="514" cy="220" r="11" fill="#ade0c015" stroke="#ade0c060"/><path className={styles.approval} d="m509 220 4 4 7-8" pathLength="1" stroke="#bcf9d6" strokeWidth="2.5"/><text x="536" y="214" fill="#dce9dc" fontSize="11">{example.artifact.split(" ").slice(0,-1).join(" ")}<tspan x="536" dy="15">{example.artifact.split(" ").at(-1)}</tspan></text>
     </g>
     <path d="M20 18V8h16m588 0h16v10M20 282v10h16m588 0h16v-10" stroke="#d3c291" strokeOpacity=".4"/>
   </svg>;
 }
 
-function ScanScene({ id }: {id:string}) {
-  return <svg className={styles.miniScene} viewBox="0 0 360 190" fill="none" aria-hidden="true"><SceneDefs id={id}/><ellipse cx="180" cy="127" rx="154" ry="59" fill={`url(#${id}-aura)`}/><g transform="translate(180 91) scale(1 .58) rotate(-30)"><path d="M-110-75H80V-22h42V75H-110Z" fill="#061923" stroke={`url(#${id}-edge)`} strokeWidth="1.5"/><path d="M-110-86H80V-33h42V64H-110Z" fill={`url(#${id}-glass)`} stroke={`url(#${id}-edge)`}/><path d="M-20-86v65H-110m90 0H80m-20 0v85M-110-86v11M80-86v11M122 64v11M-110 64v11" stroke="#a3cecc" strokeOpacity=".6"/><rect x="-91" y="-67" width="49" height="29" rx="4" stroke="#bddbcc"/><rect x="-92" y="-3" width="42" height="48" rx="5" fill="#9adac710" stroke="#9adac770"/><circle cx="22" cy="24" r="20" stroke="#cfc29670"/><path className={styles.scanPlane} d="M-116 3H128V14H-116Z" fill="#8af3d5" fillOpacity=".35"/></g><g stroke="#bedaca80"><path d="M36 47V27h25m239 0h24v20M36 150v19h25m239 0h24v-19"/><path d="M84 159h188" strokeDasharray="3 7"/></g><circle cx="180" cy="103" r="50" stroke="#9ce8ce" strokeOpacity=".2" strokeDasharray="2 8"/></svg>;
+function ScanScene({ id }: { id: string }) {
+  const floor = "M-110-86H80V-33h42V64H-110Z";
+  return <svg className={styles.miniScene} viewBox="0 0 360 190" fill="none" aria-hidden="true">
+    <SceneDefs id={id}/>
+    <defs>
+      <clipPath id={`${id}-room`}><path d={floor}/></clipPath>
+      <linearGradient id={`${id}-laser`} x1="0" y1="0" x2="0" y2="1">
+        <stop stopColor="#91ffe6" stopOpacity="0"/><stop offset="1" stopColor="#91ffe6" stopOpacity=".72"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="180" cy="127" rx="154" ry="59" fill={`url(#${id}-aura)`}/>
+    <g transform="translate(178 93) scale(.98 .62) rotate(-30)">
+      <path d="M-110-75H80V-22h42V75H-110Z" fill="#061923" stroke={`url(#${id}-edge)`} strokeWidth="1.5"/>
+      <path d={floor} fill={`url(#${id}-glass)`} stroke={`url(#${id}-edge)`} strokeWidth="1.8"/>
+      <g clipPath={`url(#${id}-room)`}>
+        <rect x="-110" y="-86" width="232" height="150" fill={`url(#${id}-grid)`}/>
+        <path d="M-20-86v65H-110m90 0H80m-20 0v85" stroke="#bfe6de" strokeWidth="2"/>
+        <g stroke="#b2dbcf" fill="#91ffe617">
+          <rect x="-95" y="-72" width="58" height="38" rx="4"/>
+          <path d="M-84-70v34m9-35v36"/>
+          <path d="M-89-6h41v13h-26v29h-15Z"/>
+          <circle cx="9" cy="21" r="22" stroke="#f1d9a3"/>
+          <path d="M-1-66h57v18H-1zm78 64h27v48H77z"/>
+        </g>
+        <g className={styles.scanPlane}>
+          <rect x="-110" y="-31" width="233" height="31" fill={`url(#${id}-laser)`}/>
+          <path d="M-110 0H123" stroke="#defff3" strokeWidth="2.5"/>
+        </g>
+      </g>
+      <path d="M-110-86v11M80-86v11M122 64v11M-110 64v11" stroke="#a3cecc"/>
+      <path className={styles.planLine} d={floor} pathLength="1" stroke="#ffe1a3" strokeWidth="3"/>
+    </g>
+    <path d="M36 47V27h25m239 0h24v20M36 150v19h25m239 0h24v-19" stroke="#b3dbd3"/>
+    <g className={styles.scanDone}>
+      <circle cx="300" cy="142" r="16" fill="#103840" stroke="#d6bf88"/>
+      <path d="m293 142 5 5 9-11" stroke="#e0f9dc" strokeWidth="2.2"/>
+    </g>
+  </svg>;
 }
 
-function FundraisingScene({ id }: {id:string}) {
-  return <svg className={styles.miniScene} viewBox="0 0 360 190" fill="none" aria-hidden="true"><SceneDefs id={id}/><rect width="360" height="190" fill={`url(#${id}-grid)`}/><g className={styles.receiptBack}><rect x="39" y="46" width="90" height="117" rx="7" fill="#0c2730" stroke="#8bc9bd55" transform="rotate(-11 84 104)"/><path d="M59 72h47m-47 13h33m-33 14h41m-41 25h47m-47 10h24" stroke="#b8d4c36b"/></g><path d="M105 98H255" stroke="#c7dbd060" strokeDasharray="3 7"/><g className={styles.receipt}><rect x="125" y="22" width="112" height="143" rx="8" fill="#08272f" stroke={`url(#${id}-edge)`}/><rect x="136" y="32" width="90" height="33" rx="4" fill={`url(#${id}-glass)`}/><path d="M149 48h64m-70 37h76m-76 12h50m-50 11h67m-67 32h39" stroke="#bddbd0" strokeOpacity=".7"/><circle cx="209" cy="140" r="11" stroke="#b6deb8"/><path d="m204 140 4 4 7-8" stroke="#b6deb8"/></g><g className={styles.receiptFront}><rect x="251" y="66" width="77" height="78" rx="6" fill="#0a2530" stroke="#c2b4e46b"/><path d="M264 82h47m-47 14h47m-47 15h47" stroke="#b9cdda60"/><path d="M265 132v-15m12 15v-24m12 24v-19m12 19V99" stroke="#d8c38d" strokeWidth="3"/></g></svg>;
+function FundraisingScene({ id }: { id: string }) {
+  return <svg className={styles.miniScene} viewBox="0 0 360 190" fill="none" aria-hidden="true">
+    <SceneDefs id={id}/><rect width="360" height="190" fill={`url(#${id}-grid)`}/>
+    <ellipse cx="180" cy="100" rx="164" ry="90" fill={`url(#${id}-aura)`}/>
+    <g className={styles.receiptBack}>
+      <g transform="rotate(-11 84 104)">
+        <rect x="39" y="46" width="90" height="117" rx="7" fill="#0c2730" stroke="#8bc9bd88"/>
+        <path d="M54 72h45m-45 13h33m-33 14h41m-41 25h47m-47 10h24" stroke="#b8d4c3a0"/>
+      </g>
+    </g>
+    <path d="M91 98H276" stroke="#c7dbd060" strokeDasharray="3 7"/>
+    <circle className={styles.transfer} cx="94" cy="98" r="4" fill="#ffe1a4"/>
+    <g className={styles.receipt}>
+      <rect x="125" y="22" width="112" height="143" rx="8" fill="#08272f" stroke={`url(#${id}-edge)`}/>
+      <rect x="136" y="32" width="90" height="33" rx="4" fill={`url(#${id}-glass)`}/>
+      <path d="M149 48h64m-70 92h39" stroke="#d1e9e3" strokeWidth="2"/>
+      {[74,52,66].map((length,i) => <path key={length} className={styles.itemLine} pathLength="1"
+        style={{animationDelay: `${i * .36}s`}} d={`M143 ${85+i*12}h${length}`} stroke="#bddbd0" strokeWidth="1.7"/>)}
+      <g className={styles.stamp}>
+        <circle cx="209" cy="140" r="12" fill="#81ebc924" stroke="#b6deb8"/>
+        <path d="m203 140 4 4 8-9" stroke="#c8f5d7" strokeWidth="2"/>
+      </g>
+    </g>
+    <g className={styles.receiptFront}>
+      <rect x="251" y="66" width="77" height="78" rx="6" fill="#0a2530" stroke="#c2b4e4a1"/>
+      <path d="M264 82h47m-47 14h47m-47 15h47" stroke="#b9cdda60"/>
+      {[14,24,19,36].map((height,i) => <rect className={styles.bar} key={height} x={263+i*14} y={132-height} width="6"
+        height={height} rx="1" fill={i === 3 ? "#ffdda0" : "#90deca"} style={{ animationDelay: `${i * .17}s` }}/>)}
+    </g>
+  </svg>;
 }
 
-function LearningScene({ id }: {id:string}) {
-  return <svg className={styles.learningScene} viewBox="0 0 320 200" fill="none" aria-hidden="true"><SceneDefs id={id}/><ellipse cx="160" cy="130" rx="141" ry="65" fill={`url(#${id}-aura)`}/>{[0,1,2].map(i=><g key={i} className={styles.learningPlate} style={{animationDelay:`${i*-.9}s`}}><path d={`m160 ${29+i*39} 97 32-97 33-97-33Z`} fill="#092934" stroke={`url(#${id}-edge)`} strokeOpacity={.45+i*.18}/><path d={`m63 ${61+i*39} 97 33 97-33v8l-97 33-97-33Z`} fill={`url(#${id}-glass)`} stroke="#a2ccca40"/></g>)}<path d="m134 53 25-8 27 8-27 9Z" stroke="#f2db9c"/><path d="m145 59 14 5 15-5v11l-15 5-14-5Z" fill="#d9dab526" stroke="#d9dab5"/><circle cx="254" cy="35" r="13" fill="#a4dbca10" stroke="#a4dbca70"/><path d="m249 35 4 4 7-8" stroke="#b6e4ca"/></svg>;
+function LearningScene({ id }: { id: string }) {
+  return <svg className={styles.learningScene} viewBox="0 0 320 248" fill="none" aria-hidden="true">
+    <SceneDefs id={id}/>
+    <ellipse cx="160" cy="137" rx="146" ry="103" fill={`url(#${id}-aura)`}/>
+    <path d="M38 64v108m244-108v108M160 19v213" stroke="#b6e9d563" strokeDasharray="2 7"/>
+    {[2,1,0].map(i => <g key={i} className={styles.learningPlate} style={{animationDelay:`${i*.25}s`}}>
+      <g transform={`translate(0 ${i * 45})`}>
+        <path d="m160 45 106 36-106 37L54 81Z" fill="#092934" stroke={`url(#${id}-edge)`} strokeWidth="1.8"/>
+        <path d="m54 81 106 37 106-37v11l-106 37L54 92Z" fill={`url(#${id}-glass)`} stroke="#a2ccca80"/>
+        <path d="m160 57 69 24-69 24-69-24Z" stroke="#b3ece157" strokeDasharray="2 4"/>
+        {i === 0 && <g className={styles.cap}>
+          <path d="m118 72 42-14 42 14-42 16Z" fill="#eed8a529" stroke="#f2db9c" strokeWidth="2"/>
+          <path d="m135 79 25 9 25-9v14l-25 9-25-9Z" fill="#d9dab52d" stroke="#ffefc5"/>
+          <path d="M199 73v21" stroke="#f2db9c" strokeWidth="2"/>
+          <circle cx="199" cy="95" r="3" fill="#f2db9c"/>
+        </g>}
+      </g>
+    </g>)}
+    <g className={styles.award}>
+      <circle cx="262" cy="36" r="18" fill="#173e42" stroke="#c4eab5" strokeWidth="2"/>
+      <path d="m254 36 6 6 10-12" stroke="#e7f8cd" strokeWidth="3"/>
+    </g>
+  </svg>;
 }
 
-function EcosystemScene({id}:{id:string}) {
-  return <svg className={styles.miniScene} viewBox="0 0 360 190" fill="none" aria-hidden="true"><SceneDefs id={id}/><ellipse cx="180" cy="97" rx="124" ry="78" fill={`url(#${id}-aura)`}/><g className={styles.ecosystemOrbit} stroke={`url(#${id}-edge)`}><ellipse cx="180" cy="95" rx="132" ry="62" strokeOpacity=".4"/><ellipse cx="180" cy="95" rx="93" ry="37" strokeDasharray="4 9" strokeOpacity=".7"/></g><path d="M73 98h71m72 0h71M180 59V27m0 142v-32" stroke="#a1cdc770"/><rect x="147" y="62" width="66" height="66" rx="19" fill="#08252d" stroke={`url(#${id}-edge)`}/><image href="/media/zen-brand-logo-white-96.webp" x="158" y="73" width="44" height="44"/>{[[60,96],[298,96],[180,24],[180,169]].map(([x,y])=><g key={`${x}-${y}`}><circle cx={x} cy={y} r="12" fill="#092a30" stroke="#b6d9c19c"/><circle className={styles.nodeLight} cx={x} cy={y} r="3" fill="#d9d69b"/></g>)}</svg>;
+function EcosystemScene({ id }: { id: string }) {
+  return <svg className={styles.miniScene} viewBox="0 0 360 190" fill="none" aria-hidden="true">
+    <SceneDefs id={id}/><ellipse cx="180" cy="97" rx="150" ry="89" fill={`url(#${id}-aura)`}/>
+    {[132,92].map((rx,i) => <g key={rx}>
+      <ellipse cx="180" cy="95" rx={rx} ry={i ? 38 : 67} stroke={`url(#${id}-edge)`} strokeOpacity=".55" strokeDasharray={i ? "4 6" : undefined}/>
+      <ellipse className={styles.orbit} cx="180" cy="95" rx={rx} ry={i ? 38 : 67} pathLength="100"
+        stroke={i ? "#ffe0a4" : "#a5f8de"} strokeLinecap="round" strokeWidth="3" style={{animationDirection:i ? "reverse" : "normal",animationDuration:i ? "6s" : "9s"}}/>
+    </g>)}
+    <path d="M48 95h264M180 28v134" stroke="#a1cdc780" strokeDasharray="2 5"/>
+    <EnamelMark id={`${id}-emblem`} cx={180} cy={95} size={68}/>
+    {[[312,95],[180,162],[48,95],[180,28]].map(([x,y],i) => <g key={x+y}>
+      <circle className={styles.ripple} cx={x} cy={y} r="11" fill="none" stroke="#aff2db" opacity="0" style={{animationDelay:`${i * 2.25}s`}}/>
+      <circle cx={x} cy={y} r="12" fill="#092a30" stroke="#b6d9c1"/>
+      <circle className={styles.nodeLight} cx={x} cy={y} r="4" fill="#f1d799" style={{animationDelay:`${i * 2.25}s`}}/>
+    </g>)}
+  </svg>;
 }
 
 export default function ValueBento({buildHref}:{buildHref:string}) {
   const [selected,setSelected]=useState(0);
   const [paused,setPaused]=useState(false);
   const [reduced,setReduced]=useState(false);
-  const root=useRef<HTMLElement>(null);
+  const snow = useRef<HTMLDivElement>(null);
   const prefix=`value-${useId().replace(/[^a-zA-Z0-9]/g,"")}`;
   const example=WORKFLOW_EXAMPLES[selected];
   useEffect(()=>{const query=matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>setReduced(query.matches);sync();return subscribeMediaChange(query,sync);},[]);
-  return <section ref={root} id="what-zen-delivers" className={styles.section} aria-labelledby="zen-value-title" data-bento-paused={paused||reduced}>
-    <div className={styles.register}><span>ZEN AI CO. / SOLUTIONS & SELECTED WORK</span><button type="button" aria-pressed={paused||reduced} disabled={reduced} onClick={()=>setPaused(v=>!v)}>{reduced?"Motion reduced":paused?"Play card animations":"Pause card animations"}<span aria-hidden="true">{paused||reduced?"▷":"Ⅱ"}</span></button></div>
+  useEffect(() => {
+    if (!reduced && snow.current) return mountSolutionsSnow(snow.current);
+  }, [reduced]);
+  return <section id="what-zen-delivers" className={styles.section} aria-labelledby="zen-value-title" data-bento-paused={paused||reduced}>
+    <div ref={snow} className={styles.snow} aria-hidden="true" hidden><span hidden /></div>
+    <div className={styles.register}><span>ZEN AI CO. / SOLUTIONS & SELECTED WORK</span><button type="button" aria-pressed={paused||reduced} disabled={reduced} onClick={()=>setPaused(v=>!v)}>{reduced?"Motion reduced":paused?"Play animations":"Pause animations"}<span aria-hidden="true">{paused||reduced?"▷":"Ⅱ"}</span></button></div>
     <header className={styles.intro}><h2 id="zen-value-title">Put AI to work.<br/><em>Start with one workflow.</em></h2><p>Start with a process your team already knows. See what you can connect, build, or teach—and where people should stay in control.</p></header>
     <div className={styles.grid}>
       <article className={`${styles.card} ${styles.workflow}`} data-motion-scope data-optical>
         <div className={styles.cardTop}><span>01 / CONNECT THE WORK</span><span className={styles.artMark} aria-hidden="true">↗</span></div>
         <h3>Make the handoff.<br/><em>Keep the context.</em></h3><p className={styles.lede}>Connect the tools your team already uses, route the next decision, and keep a record of what happens.</p>
         <div className={styles.choices} role="group" aria-label="Explore an example business workflow">{WORKFLOW_EXAMPLES.map((item,i)=><button key={item.id} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}>{item.label}</button>)}</div>
-        <div className={styles.workflowFigure} data-workflow={example.id}><span className={styles.sceneLabel}>ILLUSTRATIVE WORKFLOW / {example.label.toUpperCase()}</span><WorkflowScene id={`${prefix}-flow`} example={example}/></div>
-        <div className={styles.example} aria-live="polite" aria-atomic="true"><h4>{example.title}</h4><ol>{example.steps.map((step,i)=><li key={step}><span>{String(i+1).padStart(2,"0")}</span>{step}</li>)}</ol><p>{example.note}</p></div>
+        <div className={styles.workflowFigure} data-workflow={example.id}><span className={styles.sceneLabel}>ILLUSTRATIVE WORKFLOW / {example.label.toUpperCase()}</span><WorkflowScene key={example.id} id={`${prefix}-flow`} example={example}/></div>
+        <div className={styles.example} aria-live="polite" aria-atomic="true"><h4>{example.title}</h4><ol key={example.id}>{example.steps.map((step,i)=><li key={step} style={{animationDelay:`${i*1.8}s`}}><span>{String(i+1).padStart(2,"0")}</span>{step}</li>)}</ol><p>{example.note}</p></div>
         <Link className={styles.action} href="/business-solutions">Explore business solutions</Link>
       </article>
-      <article className={`${styles.card} ${styles.custom}`} data-motion-scope>
+      <article className={`${styles.card} ${styles.custom}`} data-motion-scope data-optical>
         <div className={styles.cardTop}>
           <span>02 / BUILD SOMETHING USEFUL</span>
           <svg className={styles.computeMark} viewBox="0 0 24 24" fill="none" aria-hidden="true">

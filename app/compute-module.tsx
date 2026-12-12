@@ -136,33 +136,41 @@ export default function ComputeModule({ id }: { id: string }) {
         </g>
 
         {/* The package exposes an etched array and four separately bonded dies. */}
-        <LayerFace x={-58} y={-57} width={116} depth={116} cut={7} h={14} thickness={8}
-          face={paint("package")} left="#122c35" right={paint("metal")} edge={paint("alloy")} />
-        <g transform={plane(14)}>
-          <path d="M-50-44v-6h14m74 0h11v10m0 80v10H35m-70 0h-15V39" stroke="#b7d5c2" strokeWidth="1.1" opacity=".77" />
-          <path d="M-54-37h16m-16 6h16m-16 77h15M51-41h-10m10 6h-9m11 71H36M30-55v15m6-15v15m6-15v15" stroke="#d0bf99" strokeWidth=".85" opacity=".60" />
+        <g className={styles.socket} transform={plane(7)}>
+          <rect x="-56" y="-55" width="112" height="113" fill="#143537" stroke="#edcb86" strokeWidth="2"/>
+          {lanes.map(x => <path key={x} d={`M${x} -55v112`} stroke="#8df9d8" strokeWidth="2" strokeDasharray="2 6"/>)}
         </g>
-        {dies.map(({ x, y, width, depth, type }) => (
-          <LayerFace key={`${x}:${y}`} x={x} y={y} width={width} depth={depth} cut={type === "core" ? 4 : 2.5}
-            h={type === "core" ? 22 : 19} thickness={type === "core" ? 8 : 5}
-            face={paint("silicon")} left="#17333c" right={paint("metal")} edge={paint("alloy")} />
-        ))}
-        <g transform={plane(22)} clipPath={paint("die-mask")}>
-          <rect x="-40" y="-25" width="51" height="47" fill={paint("mesh")} />
-          <path d="M-40 0h51M-14-25v47M-37-22h15v15h-15zM-7 5H8v14H-7z"
-            stroke="#92c3bd" strokeOpacity=".7" strokeWidth=".85" />
-          <path d="M-39-12h15m17-5H9m-16 4H9m-16 4H9m-16 4H9m-47 12h18m-18 5h18m-18 5h18"
-            stroke="#abc6b5" strokeOpacity=".58" strokeWidth=".54" />
-          <rect className={styles.sweep} x="-69" y="-26" width="29" height="49" fill={paint("sweep")} />
-        </g>
-        <g transform={plane(19)} stroke="#b4d2c9" strokeWidth=".62" opacity=".62">
-          {[29, 33, 37, 41, 45].map(x => <path key={x} d={`M${x}-24v16m0 17v12`}/>)}
-          {[38, 42, 46].map(y => <path key={y} d={`M-39 ${y}h16m15 0H8`}/>)}
-        </g>
-        <g transform={plane(14)}>
-          {[[-53,-43],[52,-37],[52,36],[-52,43]].map(([x,y], i) => (
-            <circle key={i} className={styles.status} cx={x} cy={y} r="1.65" fill={i % 2 ? "#ffe0a3" : "#d3f8df"} style={{ animationDelay: `${i * -.92}s` }} />
-          ))}
+        <g className={styles.chip}>
+          <LayerFace x={-58} y={-57} width={116} depth={116} cut={7} h={14} thickness={8}
+            face={paint("package")} left="#122c35" right={paint("metal")} edge={paint("alloy")} />
+          <g transform={plane(14)}>
+            <path d="M-50-44v-6h14m74 0h11v10m0 80v10H35m-70 0h-15V39" stroke="#b7d5c2" strokeWidth="1.1" opacity=".77" />
+            <path d="M-54-37h16m-16 6h16m-16 77h15M51-41h-10m10 6h-9m11 71H36M30-55v15m6-15v15m6-15v15" stroke="#d0bf99" strokeWidth=".85" opacity=".60" />
+          </g>
+          <g className={styles.silicon}>
+            {dies.map(({ x, y, width, depth, type }) => (
+              <LayerFace key={`${x}:${y}`} x={x} y={y} width={width} depth={depth} cut={type === "core" ? 4 : 2.5}
+                h={type === "core" ? 22 : 19} thickness={type === "core" ? 8 : 5}
+                face={paint("silicon")} left="#17333c" right={paint("metal")} edge={paint("alloy")} />
+            ))}
+            <g transform={plane(22)} clipPath={paint("die-mask")}>
+              <rect x="-40" y="-25" width="51" height="47" fill={paint("mesh")} />
+              <path d="M-40 0h51M-14-25v47M-37-22h15v15h-15zM-7 5H8v14H-7z"
+                stroke="#92c3bd" strokeOpacity=".7" strokeWidth=".85" />
+              <path d="M-39-12h15m17-5H9m-16 4H9m-16 4H9m-16 4H9m-47 12h18m-18 5h18m-18 5h18"
+                stroke="#abc6b5" strokeOpacity=".58" strokeWidth=".54" />
+              <rect className={styles.sweep} x="-69" y="-26" width="29" height="49" fill={paint("sweep")} />
+            </g>
+            <g transform={plane(19)} stroke="#b4d2c9" strokeWidth=".62" opacity=".62">
+              {[29, 33, 37, 41, 45].map(x => <path key={x} d={`M${x}-24v16m0 17v12`}/>)}
+              {[38, 42, 46].map(y => <path key={y} d={`M-39 ${y}h16m15 0H8`}/>)}
+            </g>
+            <g transform={plane(14)}>
+              {[[-53,-43],[52,-37],[52,36],[-52,43]].map(([x,y], i) => (
+                <circle key={i} className={styles.status} cx={x} cy={y} r="1.65" fill={i % 2 ? "#ffe0a3" : "#d3f8df"} style={{ animationDelay: `${i * -.92}s` }} />
+              ))}
+            </g>
+          </g>
         </g>
         <image
           href="/media/holiday/evergreen-garland.webp"
