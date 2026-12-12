@@ -130,6 +130,8 @@ export function mountSolutionsSnow(field: HTMLElement) {
     stop();
     window.clearTimeout(timer);
     document.removeEventListener("visibilitychange", sync);
+    field.hidden = true;
+    bank.hidden = true;
     field.querySelectorAll("i").forEach(layer => layer.remove());
     bank.style.removeProperty("background-image");
   };
