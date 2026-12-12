@@ -680,7 +680,7 @@ function globeScene(view) {
         ctx.fillText("Agents, knowledge and work —", x, y);
         ctx.fillText("connected across every timezone.", x, y + clamp(w * 0.0095, 8, 11) * 1.6);
       } else {
-        eyebrow(ctx, inset + 16, inset + 34, "INTELLIGENCE, WITHOUT BORDERS", 7.5);
+        if (w >= 430) eyebrow(ctx, inset + 16, inset + 34, "INTELLIGENCE, WITHOUT BORDERS", 7.5);
       }
       ctx.strokeStyle = "rgba(231,199,131,.18)";
       ctx.lineWidth = 1;
@@ -909,12 +909,12 @@ function vaultScene(view) {
           tracked(ctx, item, x + 12, yy, 1.8);
         });
       } else {
-        eyebrow(ctx, inset + 16, inset + 34, "YOUR KNOWLEDGE, HELD IN LIGHT", 7.5);
+        if (w >= 430) eyebrow(ctx, inset + 16, inset + 34, "YOUR KNOWLEDGE, HELD IN LIGHT", 7.5);
       }
       ctx.fillStyle = "rgba(236,210,154,.55)";
       ctx.font = `400 ${clamp(w * 0.0085, 6.5, 8.5)}px ${FONT.mono}`;
       ctx.textBaseline = "middle";
-      tracked(ctx, "ARSENAL · CRYSTAL ARCHIVE · YOUR WORK · YOUR WORLD", cx, Math.min(h - inset - 16, fy + s * 0.75), 1.6, "center");
+      tracked(ctx, w < 430 ? "ARSENAL · CRYSTAL ARCHIVE" : "ARSENAL · CRYSTAL ARCHIVE · YOUR WORK · YOUR WORLD", cx, Math.min(h - inset - 16, fy + s * 0.75), 1.6, "center");
     },
   };
 }

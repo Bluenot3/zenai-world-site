@@ -8,10 +8,10 @@ import ArsenalCredentialEdition from "./arsenal-vector-scenes";
 
 const SCENES = [
   { id: "globe", name: "Engraved world", label: "World", detail: "An engraved globe traces connections from Washington, D.C.", aspect: "1.6" },
-  { id: "vault", name: "Crystal knowledge vault", label: "Vault", detail: "A crystal archive holds the documents and ideas behind a project.", aspect: "1" },
+  { id: "vault", name: "Crystal vault", label: "Vault", detail: "A crystal archive holds the documents and ideas behind a project.", aspect: "1" },
   { id: "certificate", name: "AI literacy certificate", label: "Certificate", detail: "A sample of the ZEN AI Literacy Program credential.", aspect: "1.5" },
   { id: "network", name: "Agent constellation", label: "Fleet", detail: "Six agents coordinate research, code, content and delivery.", aspect: "1.6" },
-  { id: "usmap", name: "Intelligence in motion", label: "Reach", detail: "Waves radiate from Washington, D.C., where AI Pioneer began.", aspect: "1.6" },
+  { id: "usmap", name: "U.S. reach", label: "Reach", detail: "Waves radiate from Washington, D.C., where AI Pioneer began.", aspect: "1.6" },
   { id: "seal", name: "Sovereign seal", label: "Seal", detail: "The ZEN mark sits inside a ring of fine engraving and light.", aspect: "1.6" },
 ] as const;
 type Scene = typeof SCENES[number];
