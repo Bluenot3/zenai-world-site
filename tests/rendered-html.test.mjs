@@ -187,6 +187,11 @@ test("server-renders the finished ZEN gateway", async () => {
   assert.match(html, /Working AI\./);
   assert.doesNotMatch(html, /The public record grows when the evidence is ready\./);
   assert.match(html, /The AI Pioneer learning pathway/);
+  assert.match(html, /A school garden guide/);
+  for (const stage of ["Learn", "Build", "Deploy", "Prove"]) {
+    assert.match(html, new RegExp(`aria-describedby="garden-detail-${stage}"`));
+    assert.match(html, new RegExp(`id="garden-detail-${stage}"`));
+  }
   assert.doesNotMatch(html, /Historic distinction/);
   assert.match(html, /Human-led by design\./);
   assert.match(html, /Founding credential/);

@@ -364,8 +364,8 @@ export default function ZenHub({
         <nav className="desktop-nav" aria-label="Primary">
           <a href={homepage.sectionVisibility.programs ? "#national-first" : "/legacy-dossier"}>U.S. First</a>
           <a href={LINKS.businessSolutions} data-zen-destination-key="BUSINESS_TRANSFORM" data-zen-cta="header-business">Business Solutions</a>
-          <a href="/programs">Programs</a>
-          <a href="/pioneer-outcomes/data#why">U.S. Access Atlas</a>
+          <Link prefetch={false} href="/programs">Programs</Link>
+          <Link prefetch={false} href="/pioneer-outcomes/data#why">U.S. Access Atlas</Link>
           <a href={LINKS.weekly}>ZEN Weekly</a>
           {managedHeaderItems.map((item) => (
             <a href={managedZenHref(item.slug)} key={item.id}>
@@ -484,9 +484,9 @@ export default function ZenHub({
               data-zen-campaign={siteControl.campaignSlug ?? undefined}>
               {ZEN_DESTINATIONS[homepage.secondaryDestination].label}
             </a>
-            <a className="secondary-button hero-history-button" href="/pioneer-outcomes">
+            <Link prefetch={false} className="secondary-button hero-history-button" href="/pioneer-outcomes">
               Explore the Pioneer map
-            </a>
+            </Link>
           </div>
           <a className="hero-first-claim" href={homepage.sectionVisibility.programs ? "#national-first" : "/legacy-dossier"}>
             <svg className="founding-medal" aria-hidden="true" viewBox="0 0 60 60" width="54" height="54" fill="none">
@@ -812,6 +812,7 @@ export default function ZenHub({
             <div className="footer-column">
               <span>Explore</span>
               <a href={LINKS.businessSolutions}>Business Solutions</a>
+              <Link prefetch={false} href="/programs">All programs</Link>
               <Link prefetch={false} href="/pioneer-outcomes">AI Pioneer outcomes</Link>
               <a href={LINKS.legacyDossier}>Legacy dossier</a>
               <a href={LINKS.gallery}>Gallery</a>
@@ -835,14 +836,13 @@ export default function ZenHub({
           </div>
           <div className="footer-origin">
             <span>Origin</span>
-            <strong>Washington, D.C. / Everywhere intelligence is built</strong>
+            <strong>Washington, D.C.</strong>
           </div>
           <div className="footer-microtype" aria-hidden="true">
-            ZEN AI CO. · SOVEREIGN CAPABILITY INFRASTRUCTURE · LEARN · BUILD ·
-            DEPLOY · PROVE · ZEN AI CO. · SOVEREIGN CAPABILITY INFRASTRUCTURE
+            Learn · Build · Deploy · Prove
           </div>
           <span className="footer-serial">
-            © MMXXVI ZEN AI CO. · SERIES 03 · ALL CAPABILITY RESERVED
+            © 2026 ZEN AI Co. · All rights reserved.
           </span>
         </div>
       </footer>

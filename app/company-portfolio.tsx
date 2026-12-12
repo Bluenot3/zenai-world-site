@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ARSENAL_GATEWAY_LINKS } from "../lib/program-access-links";
 import styles from "./company-portfolio.module.css";
 import CapabilityArt, { ZenMark } from "./capability-art";
@@ -33,15 +34,19 @@ const BUSINESS_CAPABILITIES = [
 const PROGRAMS = [
   {
     code: "01 / YOUTH",
+    status: "Ages 11–18",
+    action: "Open AI Pioneer",
     art: "pioneer",
     title: "AI Pioneer Program",
     category: "Youth AI literacy",
-    copy: "For ages 11–18: understand AI, build working applications, and carry the proof forward.",
+    copy: "Build an AI app, test it with other students and show how it works.",
     href: LINKS.pioneer,
     tone: "historic",
   },
   {
-    code: "02 / EMERGING SYSTEMS",
+    code: "02 / CAREERS",
+    status: "Adults",
+    action: "Open Vanguard",
     art: "vanguard",
     title: "Vanguard Program",
     category: "Adult AI literacy",
@@ -50,28 +55,34 @@ const PROGRAMS = [
     tone: "vanguard",
   },
   {
-    code: "03 / HOME LEARNING",
+    code: "03 / FAMILIES",
+    status: "In development",
+    action: "Explore the homeschool kit",
     art: "home",
     title: "ZEN Homeschool Kit",
-    category: "Family capability",
+    category: "Learning at home",
     copy: "A future learning pathway for homeschool families and learning communities.",
     href: LINKS.homeschool,
     tone: "home",
   },
   {
-    code: "04 / MULTIPLIER PATH",
+    code: "04 / EDUCATORS",
+    status: "In development",
+    action: "Explore educator training",
     art: "trainer",
     title: "Train-the-Trainer",
-    category: "Educator advancement",
+    category: "Facilitator training",
     copy: "A future facilitator pathway for educators and community leaders.",
     href: LINKS.trainer,
     tone: "trainer",
   },
   {
-    code: "05 / INSTITUTIONAL",
+    code: "05 / GROUPS",
+    status: "By arrangement",
+    action: "Plan a group program",
     art: "institution",
     title: "Institutional Programs",
-    category: "Cohort capability",
+    category: "Schools and organizations",
     copy: "Shape a cohort program around your audience, objectives, and delivery needs.",
     href: LINKS.institutional,
     tone: "historic",
@@ -105,15 +116,21 @@ export default function CompanyPortfolio() {
           <p>Agents, workflows, knowledge, and Business Spaces in one operating environment.</p>
           <div className={styles.arsenalCapabilities}><span>Knowledge</span><span>Agents</span><span>Workflows</span><span>Business Spaces</span></div>
           <a href={LINKS.arsenal} {...externalLinkProps(LINKS.arsenal)}>Enter Arsenal <span aria-hidden="true">↗</span></a>
-          <a className={styles.spaceLink} href="/business-solutions#business-spaces">Explore Business Spaces</a>
+          <Link prefetch={false} className={styles.spaceLink} href="/business-solutions#business-spaces">Explore Business Spaces</Link>
         </aside>
       </article>
-      <a className={styles.constitutionBand} href="/compute-intelligence"><span>Infrastructure advisory</span><strong>Compute Intelligence</strong><span>Explore the program <i aria-hidden="true">↗</i></span></a>
+      <Link prefetch={false} className={styles.constitutionBand} href="/compute-intelligence"><span>Infrastructure advisory</span><strong>Compute Intelligence</strong><span>Explore the program <i aria-hidden="true">↗</i></span></Link>
       <div id="programs" className={styles.programRegistry}>
-        <header className={styles.programHeader}><div><span className={styles.eyebrow}>02 / Human capability</span><h3>Literacy &amp; Advancement Programs</h3></div><a href="/programs">Compare all programs ↗</a></header>
+        <header className={styles.programHeader}><div><span className={styles.eyebrow}>02 / Human capability</span><h3>Literacy &amp; Advancement Programs</h3></div><Link prefetch={false} href="/programs">Compare all programs ↗</Link></header>
         <div className={styles.programGrid}>{PROGRAMS.map((program,index)=><a className={styles.programCard} data-tone={program.tone} href={program.href} key={program.code} {...externalLinkProps(program.href)} data-motion-scope>
           <div className={styles.programVisual}><CapabilityArt kind={program.art} id={`program-${index}`} fill /></div>
-          <div className={styles.programCopy}><div className={styles.programCardHead}><span>{program.code}</span><small>{index===2||index===3?"In development":index===4?"By arrangement":"Explore program"}</small></div><span className={styles.programCategory}>{program.category}</span><h4>{program.title}</h4><p>{program.copy}</p><strong className={styles.programAction}>{index===2||index===3?"Ask about the pathway":"Explore the pathway"} <span aria-hidden="true">→</span></strong></div>
+          <div className={styles.programCopy}>
+            <div className={styles.programCardHead}><span>{program.code}</span><small>{program.status}</small></div>
+            <span className={styles.programCategory}>{program.category}</span>
+            <h4>{program.title}</h4>
+            <p>{program.copy}</p>
+            <strong className={styles.programAction}>{program.action} <span aria-hidden="true">{program.href.startsWith("https:") ? "↗" : "→"}</span></strong>
+          </div>
         </a>)}</div>
       </div>
       <a className={styles.constitutionBand} href={LINKS.constitution}><span>THE PUBLIC FOUNDATION</span><strong>AI Literacy Constitution</strong><span>Read the principles <i aria-hidden="true">↗</i></span></a>

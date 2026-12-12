@@ -105,5 +105,5 @@
   .plate { transform: none; }
 }
 .posterDisclosure { margin-top: 1.5rem; border-top: 1px solid #b9ad7745; }
-.posterDisclosure > summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 60px; padding-inline: 1rem; cursor: pointer; list-style: none; font: 500 .875rem/1.5 var(--font-sans),sans-serif; color: #315950; }
+.posterDisclosure > summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 60px; padding-inline: 1rem; cursor: pointer; list-style: none; font: 500 .875rem/1.5 var(--font-sans),sans-serif; color: #e8d5ac; }
 .posterDisclosure > summary::-webkit-details-marker { display: none; }.posterDisclosure[open] > summary > span { transform: rotate(45deg); }

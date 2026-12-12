@@ -7,12 +7,12 @@ import { createBrowserModuleLoader } from "../lib/browser-module-loader";
 import ArsenalCredentialEdition from "./arsenal-vector-scenes";
 
 const SCENES = [
-  { id: "globe", name: "Engraved world", label: "World", detail: "Connected intelligence. A world in motion.", aspect: "1.6" },
-  { id: "vault", name: "Crystal knowledge vault", label: "Vault", detail: "Your knowledge, suspended in light and glass.", aspect: "1" },
-  { id: "certificate", name: "The official credential", label: "Certificate", detail: "The ZEN AI Literacy Program certificate every graduate receives — animated.", aspect: "1.5" },
-  { id: "network", name: "Agent constellation", label: "Fleet", detail: "A single direction. A coordinated fleet.", aspect: "1.6" },
-  { id: "usmap", name: "Intelligence in motion", label: "Reach", detail: "Engraved cartography and coherent waves of connection.", aspect: "1.6" },
-  { id: "seal", name: "Sovereign seal", label: "Seal", detail: "Intricate engraving. Holographic light. The ZEN signature.", aspect: "1.6" },
+  { id: "globe", name: "Engraved world", label: "World", detail: "An engraved globe traces connections from Washington, D.C.", aspect: "1.6" },
+  { id: "vault", name: "Crystal knowledge vault", label: "Vault", detail: "A crystal archive holds the documents and ideas behind a project.", aspect: "1" },
+  { id: "certificate", name: "AI literacy certificate", label: "Certificate", detail: "A sample of the ZEN AI Literacy Program credential.", aspect: "1.5" },
+  { id: "network", name: "Agent constellation", label: "Fleet", detail: "Six agents coordinate research, code, content and delivery.", aspect: "1.6" },
+  { id: "usmap", name: "Intelligence in motion", label: "Reach", detail: "Waves radiate from Washington, D.C., where AI Pioneer began.", aspect: "1.6" },
+  { id: "seal", name: "Sovereign seal", label: "Seal", detail: "The ZEN mark sits inside a ring of fine engraving and light.", aspect: "1.6" },
 ] as const;
 type Scene = typeof SCENES[number];
 type Controller = { setActive: (active: boolean) => void; destroy: () => void };
@@ -26,8 +26,8 @@ const loadFoil = createBrowserModuleLoader<MotionModule>("/foil/arsenal-motion-v
 // only where no GPU context can be created, so no visitor sees a frozen card.
 const loadLiving = createBrowserModuleLoader<MotionModule>("/foil/arsenal-living-v5.js",
   () => (window as Window & { ZenArsenalLiving?: MotionModule }).ZenArsenalLiving);
-// A browser that cannot run the foil renderer once will not run it for the next scene.
-let foilUnavailable = false;
+// Limit first paint per mount. One slow scene must not disable foil for other views.
+const FIRST_FRAME_MS = { foil: 3500, living: 6000 };
 
 function ControlIcon({ name }: { name: "expand" | "close" | "pause" | "play" | "previous" | "next" }) {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={name === "expand" ? "M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" : name === "close" ? "m5 5 14 14M5 19 19 5" : name === "pause" ? "M9 5v14M15 5v14" : name === "play" ? "m8 5 11 7-11 7V5Z" : name === "previous" ? "m14 5-7 7 7 7" : "m10 5 7 7-7 7"} /></svg>;
@@ -63,16 +63,10 @@ function MotionSurface({ scene, running, reduced, suspended = false, enabled = t
   const host = useRef<HTMLDivElement>(null);
   const surface = useRef<HTMLDivElement>(null);
   const controller = useRef<Controller | null>(null);
-  const active = useRef(false);
+  const playback = useRef({ visible: false, running: false });
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [live, setLive] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [foilFailed, setFoilFailed] = useState(foilUnavailable);
-  // The official credential is layered HTML over the certificate artwork.
   const vector = scene.id === "certificate";
-  const engine = vector ? "credential" : FOIL_SCENES.has(scene.id) && !foilFailed ? "foil" : "living";
-  active.current = visible && enabled && !suspended && (running || reduced);
 
   useEffect(() => {
     const node = host.current;
@@ -84,40 +78,73 @@ function MotionSurface({ scene, running, reduced, suspended = false, enabled = t
   }, []);
 
   useEffect(() => {
-    setLive(false); setFailed(false);
-    // Reduced motion still mounts: both engines paint one composed still frame.
-    if (!near || engine === "credential" || suspended || !enabled) return;
-    let disposed = false;
-    const fail = () => {
-      if (disposed) return;
-      setLive(false);
-      if (engine === "foil") { foilUnavailable = true; setFoilFailed(true); } else setFailed(true);
-    };
-    (engine === "foil" ? loadFoil() : loadLiving()).then(module => {
-      if (disposed || !host.current || !surface.current) return;
-      controller.current = module.mountScene(host.current, surface.current, {
-        scene: scene.id,
-        onLive: () => { if (!disposed) setLive(true); },
-        onFail: fail,
-      });
-      controller.current.setActive(active.current);
-    }).catch(fail);
-    return () => { disposed = true; controller.current?.destroy(); controller.current = null; };
-  }, [near, scene.id, reduced, engine, suspended, enabled]);
+    const inView = visible && enabled && !suspended;
+    const play = inView && running && !reduced;
+    playback.current = { visible: inView, running: play };
+    // A scene selected while paused needs its first frame before it can freeze.
+    controller.current?.setActive(play || (inView && !host.current?.dataset.live));
+  }, [visible, running, reduced, enabled, suspended]);
 
-  useEffect(() => { controller.current?.setActive(active.current); }, [running, reduced, visible, live, suspended, enabled]);
+  useEffect(() => {
+    const node = host.current;
+    const layer = surface.current;
+    if (!node || !layer || !near || vector || suspended || !enabled) return;
+    let generation = 0;
+    let deadline: ReturnType<typeof setTimeout>;
 
-  return <div ref={host} className={styles.surface} data-motion-stage data-scene={scene.id} data-engine={engine} data-live={vector || live} data-running={running && visible && enabled && !suspended} role="img" aria-label={`${scene.name}. ${scene.detail}`}>
+    function release() {
+      generation++;
+      clearTimeout(deadline);
+      controller.current?.destroy();
+      controller.current = null;
+      if (node) {
+        delete node.dataset.live;
+        delete node.dataset.engine;
+      }
+    }
+
+    function start(engine: "foil" | "living") {
+      if (!node || !layer) return;
+      const attempt = ++generation;
+      node.dataset.engine = engine;
+      const fail = () => {
+        if (generation !== attempt) return;
+        release();
+        if (engine === "foil") start("living");
+        // The original still stays visible if neither engine can draw.
+      };
+      deadline = setTimeout(fail, FIRST_FRAME_MS[engine]);
+      (engine === "foil" ? loadFoil() : loadLiving()).then(module => {
+        if (generation !== attempt) return;
+        const view = module.mountScene(node, layer, {
+          scene: scene.id,
+          onLive() {
+            if (generation !== attempt) return;
+            clearTimeout(deadline);
+            node.dataset.live = "true";
+            controller.current?.setActive(playback.current.running);
+          },
+          onFail: fail,
+        });
+        if (generation !== attempt) { view.destroy(); return; }
+        controller.current = view;
+        view.setActive(playback.current.running || (playback.current.visible && !node.dataset.live));
+      }).catch(fail);
+    }
+
+    start(FOIL_SCENES.has(scene.id) ? "foil" : "living");
+    return release;
+  }, [near, scene.id, reduced, vector, suspended, enabled]);
+
+  return <div ref={host} className={styles.surface} data-motion-stage data-scene={scene.id} data-running={running && visible && enabled && !suspended} role="img" aria-label={`${scene.name}. ${scene.detail}`}>
+    {!vector && <div className={styles.fallback}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/foil/stills/${scene.id}.webp`} width={1440} height={900} alt="" loading="lazy" decoding="async" draggable={false} />
+    </div>}
     <div className={styles.sceneFrame} style={{ "--scene-aspect": scene.aspect } as CSSProperties}>
-      {vector ? <ArsenalCredentialEdition running={running && visible && enabled && !suspended && !reduced} /> : <>
-      <div className={styles.fallback}>
-        {/* Approved brand artwork holds the frame until the first painted frame. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand-artwork/zen-treasury-seal-v2-480.webp" width={480} height={480} alt="" loading="lazy" decoding="async" />
-        <span>{scene.name}</span>{failed ? <small>Still artwork · animation unavailable</small> : <small className={styles.loading}>Rendering</small>}
-      </div>
+      {vector ? <ArsenalCredentialEdition running={running && visible && enabled && !suspended && !reduced} /> :
       <div ref={surface} className={styles.gpu} aria-hidden="true" />
-      </>}
+      }
     </div>
   </div>;
 }
@@ -127,7 +154,7 @@ export function ArsenalCrystalVault() {
   const [paused, setPaused] = useState(false);
   return <div className={styles.standalone} aria-label="Arsenal crystal vault sculpture">
     <MotionSurface scene={SCENES[1]} running={pageVisible && !paused && !reduced} reduced={reduced} enabled={pageVisible} />
-    <button type="button" className={styles.sculpturePause} disabled={reduced} onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume crystal vault animation" : "Pause crystal vault animation"}><ControlIcon name={paused || reduced ? "play" : "pause"} /></button>
+    <button type="button" className={styles.sculpturePause} disabled={reduced} onClick={() => setPaused(value => !value)} aria-label={reduced ? "Still view" : paused ? "Resume crystal vault animation" : "Pause crystal vault animation"}><ControlIcon name={paused || reduced ? "play" : "pause"} /></button>
   </div>;
 }
 
@@ -135,6 +162,7 @@ export default function ArsenalMotionTheater() {
   const root = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const elapsed = useRef(0);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const { pageVisible, reduced } = useMotionPreference();
   const [selected, setSelected] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -181,24 +209,56 @@ export default function ArsenalMotionTheater() {
     root.current?.style.setProperty("--motion-progress", "0");
   }
 
-  const selector = <div className={styles.scenes} aria-label="Choose an Arsenal animation">{SCENES.map((item, index) => <button type="button" key={item.id} onClick={() => select(index)} aria-pressed={selected === index} aria-label={item.name}><SceneIcon scene={item.id} /><span>{item.label}</span></button>)}</div>;
+  const selector = <div className={styles.scenes} role="group" aria-label="Choose an Arsenal animation"
+    onKeyDown={event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const buttons = Array.from(event.currentTarget.querySelectorAll("button"));
+      const current = buttons.indexOf(event.target as HTMLButtonElement);
+      const index = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1
+        : event.key === "ArrowLeft" ? (current + buttons.length - 1) % buttons.length
+        : event.key === "ArrowRight" ? (current + 1) % buttons.length : null;
+      if (index === null) return;
+      event.preventDefault();
+      select(index);
+      buttons[index].focus({ preventScroll: true });
+    }}>
+    {SCENES.map((item, index) => <button type="button" key={item.id} onClick={() => select(index)} aria-pressed={selected === index} aria-label={`${item.label} · ${item.name}`}><SceneIcon scene={item.id} /><span>{item.label}</span></button>)}
+  </div>;
+  const sample = scene.id === "certificate" && <a href="/media/zen-ai-co-credential.pdf" target="_blank" rel="noopener noreferrer">View sample PDF <span aria-hidden="true">↗</span></a>;
   return <section ref={root} className={styles.theater} aria-label="Arsenal live animation collection" data-first-scene="globe" data-second-scene="vault"
+    onTouchStart={event => {
+      const point = event.touches[0];
+      touch.current = event.touches.length === 1 && (event.target as Element).closest("[data-motion-stage]")
+        ? { x: point.clientX, y: point.clientY } : null;
+    }}
+    onTouchCancel={() => { touch.current = null; }}
+    onTouchEnd={event => {
+      const start = touch.current;
+      touch.current = null;
+      if (!start || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - start.x;
+      const dy = event.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) >= 44 && Math.abs(dx) > 1.5 * Math.abs(dy)) select(selected + (dx < 0 ? 1 : -1));
+    }}
     onFocusCapture={event => setFocused((event.target as HTMLElement).matches(":focus-visible"))}
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
-    <header className={styles.header}><span><i aria-hidden="true" /> THE LIVING COLLECTION</span><button type="button" onClick={() => setExpanded(true)} aria-label="Expand Arsenal animation"><ControlIcon name="expand" /></button></header>
+    <header className={styles.header}>
+      <div aria-live={cycling ? "off" : "polite"} aria-atomic="true"><small>0{selected + 1} / 06</small><h4>{scene.name}</h4></div>
+      <button type="button" onClick={() => setExpanded(true)} aria-label="Expand Arsenal animation"><ControlIcon name="expand" /></button>
+    </header>
     <MotionSurface scene={scene} running={motion && visible && !expanded} reduced={reduced} suspended={expanded} enabled={pageVisible} />
-    <div className={styles.caption}><div><small>0{selected + 1} / 06</small><h4>{scene.name}</h4></div><span>{scene.id === "certificate" ? "Official credential · animated edition" : "Conceptual visualization"}</span></div>
+    <div className={styles.caption}><span>{scene.detail}</span>{sample}</div>
     {selector}
     <footer className={styles.footer}>
       <button type="button" onClick={() => select(selected - 1)} aria-label="Previous Arsenal animation"><ControlIcon name="previous" /></button>
-      <button type="button" className={styles.pause} disabled={reduced} onClick={() => { setPaused(value => !value); setFocused(false); }} aria-label={paused ? "Resume Arsenal animations" : "Pause Arsenal animations"}><ControlIcon name={paused || reduced ? "play" : "pause"} /><span>{reduced ? "Still view" : paused ? "Play" : "Pause"}</span></button>
+      <button type="button" className={styles.pause} disabled={reduced} onClick={() => { setPaused(value => !value); setFocused(false); }} aria-label={reduced ? "Still view" : paused ? "Resume Arsenal animations" : "Pause Arsenal animations"}><ControlIcon name={paused || reduced ? "play" : "pause"} /><span>{reduced ? "Still view" : paused ? "Play" : "Pause"}</span></button>
       <button type="button" onClick={() => select(selected + 1)} aria-label="Next Arsenal animation"><ControlIcon name="next" /></button>
-      <div className={styles.progress} aria-hidden="true"><i /></div><span className={styles.loop}>10 SECOND LOOP</span>
+      <div className={styles.progress} aria-hidden="true"><i /></div><span className={styles.loop}>{reduced ? "Still collection" : cycling ? "10s per scene" : "Auto-advance off"}</span>
     </footer>
     <dialog ref={dialog} className={styles.viewer} aria-labelledby="arsenal-motion-title" onCancel={event => { event.preventDefault(); setExpanded(false); }} onClose={() => setExpanded(false)} onClick={event => { if (event.target === event.currentTarget) setExpanded(false); }}>
       <header className={styles.viewerHeader}><div><small>THE ARSENAL COLLECTION</small><h4 id="arsenal-motion-title">{scene.name}</h4></div><button type="button" onClick={() => setExpanded(false)} aria-label="Close Arsenal animation"><ControlIcon name="close" /></button></header>
       {expanded && <MotionSurface scene={scene} running={motion} reduced={reduced} enabled={pageVisible} />}
-      <p className={styles.detail}>{scene.detail}<span>{scene.id === "certificate" ? "Official credential · animated edition" : "Conceptual visualization"}</span></p>
+      <p className={styles.detail}>{scene.detail}{sample}</p>
       {selector}
       <footer className={styles.viewerFooter}><button type="button" onClick={() => select(selected - 1)}><ControlIcon name="previous" /> Previous</button><button type="button" disabled={reduced} onClick={() => setPaused(value => !value)}><ControlIcon name={paused || reduced ? "play" : "pause"} />{reduced ? "Still view" : paused ? "Play" : "Pause"}</button><button type="button" onClick={() => select(selected + 1)}>Next <ControlIcon name="next" /></button></footer>
     </dialog>

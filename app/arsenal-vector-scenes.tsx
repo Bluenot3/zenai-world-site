@@ -27,16 +27,16 @@ const SOURCES = "/media/zen-ai-co-credential-640.webp 640w, /media/zen-ai-co-cre
 export default function ArsenalCredentialEdition({ running }: { running: boolean }) {
   return <div className={styles.scene} data-running={running}>
     <div className={styles.plate} aria-hidden="true">
-      <span className={styles.plateTitle}>THE ARSENAL COLLECTION · OFFICIAL CREDENTIAL</span>
+      <span className={styles.plateTitle}>THE ARSENAL COLLECTION</span>
       <span className={styles.plateNumber}>No. 03</span>
-      <span className={styles.plateFoot}><i />ZEN AI LITERACY PROGRAM · AWARDED ON COMPLETION</span>
-      <span className={styles.plateVerify}>VERIFY · ZENAI.WORLD</span>
+      <span className={styles.plateFoot}><i />ZEN AI LITERACY PROGRAM</span>
+      <span className={styles.plateVerify}>SAMPLE</span>
     </div>
     <div className={styles.floor} aria-hidden="true" />
     <div className={styles.float}>
       <div className={styles.credential}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/zen-ai-co-credential-1600.webp" srcSet={SOURCES} sizes="(max-width: 820px) 92vw, 760px" width={2400} height={1600} alt="" decoding="async" loading="lazy" draggable={false} />
+        <img src="/media/zen-ai-co-credential-1600.webp" srcSet={SOURCES} sizes="(max-width: 820px) 92vw, min(75vw, 1024px)" width={2400} height={1600} alt="" decoding="async" loading="lazy" draggable={false} />
         <span className={styles.sheen} aria-hidden="true" />
         <span className={styles.foil} aria-hidden="true" />
         {ROSETTES.map(([x, y], i) => <i key={`r${i}`} className={styles.rosette} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * -1.7}s` } as CSSProperties} aria-hidden="true" />)}
@@ -45,9 +45,6 @@ export default function ArsenalCredentialEdition({ running }: { running: boolean
         <span className={styles.medallionGlint} aria-hidden="true" />
         <span className={styles.nameLine} aria-hidden="true"><span className={styles.name}>Future AI Pioneer</span><i className={styles.nib} /></span>
         <span className={styles.nameRule} aria-hidden="true" />
-        <span className={styles.scan} aria-hidden="true" />
-        <span className={styles.qr} aria-hidden="true" />
-        <span className={styles.verify} aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.7 6.2-6.4" /></svg>SCAN TO VERIFY</span>
       </div>
     </div>
   </div>;

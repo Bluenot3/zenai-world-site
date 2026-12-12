@@ -5,6 +5,14 @@
  * measured contrast (body ≥ 10:1, labels ≥ 6:1 on #061a22).
  */
 
+.home-refined .hero-first-claim__copy .gold-first {
+  background: none;
+  color: #805615;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+.home-refined .hero-first-claim__copy .gold-first::after { display: none; }
+
 .home-refined .footer {
   position: relative;
   padding: clamp(2.5rem, 5vw, 4.5rem) clamp(.75rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.5rem);
@@ -92,7 +100,7 @@
   display: block;
   margin-top: .38rem;
   color: #a9c4bc;
-  font-size: .62rem;
+  font-size: .73rem;
   letter-spacing: .18em;
 }
 
@@ -179,7 +187,7 @@
   margin-bottom: .3rem;
   color: #e3bd78;
   font-family: var(--font-mono), monospace;
-  font-size: .64rem;
+  font-size: .73rem;
   letter-spacing: .2em;
   text-transform: uppercase;
 }
@@ -209,7 +217,7 @@
   border-bottom: 1px solid rgba(227, 189, 120, .24);
   color: #e3c58a;
   font-family: var(--font-mono), monospace;
-  font-size: .66rem;
+  font-size: .73rem;
   letter-spacing: .2em;
   text-transform: uppercase;
 }
@@ -263,7 +271,7 @@
 
 .home-refined .footer-origin span {
   color: #9fbbb2;
-  font-size: .64rem;
+  font-size: .73rem;
   letter-spacing: .2em;
 }
 
@@ -279,8 +287,8 @@
   align-self: end;
   max-width: 30rem;
   justify-self: end;
-  color: rgba(134, 225, 208, .55);
-  font-size: .58rem;
+  color: #9fd4c9;
+  font-size: .75rem;
   letter-spacing: .2em;
   line-height: 2;
   text-align: right;
@@ -305,7 +313,7 @@
   border-top: 1px solid rgba(227, 189, 120, .16);
   color: #c7b385;
   font-family: var(--font-mono), monospace;
-  font-size: .64rem;
+  font-size: .73rem;
   letter-spacing: .24em;
   text-align: center;
 }
@@ -325,7 +333,7 @@
 }
 
 @media (max-width: 640px) {
-  .home-refined .footer { padding: 1.5rem .5rem 1rem; }
+  .home-refined .footer { padding: 1.5rem .5rem calc(5rem + env(safe-area-inset-bottom)); }
   .home-refined .footer-plate {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
@@ -338,10 +346,12 @@
   .home-refined .footer-actions a,
   .home-refined .footer-actions a:nth-of-type(odd) { min-height: 44px; font-size: 1rem; }
   .home-refined .footer-plate { grid-template-areas: "brand" "nav" "seal" "micro" "origin" "serial"; }
+  .home-refined .footer-column:last-child { grid-column: 1/-1; flex-flow: row wrap; gap: 0 1.25rem; }
+  .home-refined .footer-column:last-child > span { width: 100%; }
   .home-refined .footer-seal { justify-self: center; width: 156px; }
   .home-refined .footer-origin { display: block; padding-top: 1rem; }
   .home-refined .footer-origin strong { margin-top: .5rem; }
-  .home-refined .footer .footer-serial { font-size: .58rem; letter-spacing: .16em; line-height: 1.8; }
+  .home-refined .footer .footer-serial { font-size: .72rem; letter-spacing: .07em; line-height: 1.8; }
 }
 
 @media (prefers-reduced-motion: reduce) {

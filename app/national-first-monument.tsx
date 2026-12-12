@@ -1,7 +1,15 @@
+import { Fragment } from "react";
 import CapabilityArt from "./capability-art";
 import Link from "next/link";
 import styles from "./national-first-monument.module.css";
 import CertificateShowcase from "./certificate-showcase";
+
+const GARDEN_PROJECT = [
+  ["Learn", "Can the garden club plant tomatoes this week? Compare an AI answer with the school’s planting calendar. Which details did it miss?"],
+  ["Build", "Make an app that takes a vegetable and a date. Ask it to explain the planting advice and show the calendar entry it used."],
+  ["Deploy", "Publish a test version for your club. Ask a classmate to try a vegetable the calendar doesn’t cover. Can the app admit it doesn’t know?"],
+  ["Prove", "Keep the original answer, the fix and the new result. Show how you tested the change and explain why the club can trust the advice."],
+] as const;
 
 export default function NationalFirstMonument() {
   return (
@@ -28,28 +36,37 @@ export default function NationalFirstMonument() {
 
       <div className={styles.grid}>
         <div className={styles.claim} data-reveal data-motion-scope>
-          <span className={styles.kicker}>Inside AI Pioneer / Ages 11–18</span>
+          <span className={styles.kicker}>AI Pioneer · Ages 11–18</span>
           <h2>Working AI.<span>Made by students.</span></h2>
-          <p className={styles.historyLine}>From a first concept to a cloud-hosted creation.</p>
-          <p className={styles.statement}>AI Pioneer teaches through building. Learners understand AI concepts, design working applications, launch their creations, and preserve the evidence of what they made. Explore the founding record, the curriculum, and the public program story below.</p>
+          <p className={styles.historyLine}>What would you build for your school?</p>
+          <p className={styles.statement}>Students pick a problem, build an AI app and put it online for others to try. They check its answers against sources they trust and show how they improved it.</p>
           <div className={styles.actions}>
             <a
               href="https://arsenal.world/programs/pioneer"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Enter the historic program <span aria-hidden="true">↗</span>
+              Open AI Pioneer <span aria-hidden="true">↗</span>
             </a>
             <Link href="/work?category=accomplishments">
-              Open the public record <span aria-hidden="true">→</span>
+              See the founding record <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
 
         <aside className={styles.learningRecord} data-motion-scope aria-label="The AI Pioneer learning pathway">
-          <div className={styles.learningRegister}><span>AI PIONEER / THE METHOD</span><span>01—04</span></div>
-          <CapabilityArt kind="method" id="pioneer-method" />
-          <dl>{[["01","Learn","Understand the concepts"],["02","Build","Create a working application"],["03","Deploy","Launch cloud-hosted work"],["04","Prove","Preserve what you created"]].map(([n,title,detail])=><div key={n}><span>{n}</span><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
+          <div className={styles.learningRegister}>Sample project <span>AI Pioneer</span></div>
+          <h3>A school garden guide</h3>
+          <div className={styles.project} role="radiogroup" aria-label="Explore the four stages of the sample project">
+            <CapabilityArt kind="method" id="pioneer-method" />
+            {GARDEN_PROJECT.map(([stage, detail], index) => (
+              <Fragment key={stage}>
+                <input type="radio" name="garden-stage" id={`garden-${stage}`} aria-describedby={`garden-detail-${stage}`} defaultChecked={index === 0} />
+                <label htmlFor={`garden-${stage}`}>{stage}</label>
+                <p id={`garden-detail-${stage}`}>{detail}</p>
+              </Fragment>
+            ))}
+          </div>
           <Link href="/pioneer-outcomes">Explore the Pioneer story <span aria-hidden="true">→</span></Link>
         </aside>
       </div>
