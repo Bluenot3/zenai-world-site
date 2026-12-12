@@ -121,23 +121,22 @@ function Operations({ p }: { p: string }) {
 
 function Method({ p }: { p: string }) {
   const stations = [[ICON.book, "01"], [ICON.cube, "02"], [ICON.cloud, "03"], [ICON.medal, "04"]] as const;
-  return <Frame p={p} w={440} h={200}>
-    <Stars points={[[40, 40], [92, 26, 1.3], [180, 34], [262, 22, 1.2], [338, 36], [404, 28, 1.4], [420, 70]]} />
-    {[0, 1, 2].map(i => <Flow key={i} p={p} d={`M${76 + i * 96} 76Q${124 + i * 96} 40 ${172 + i * 96} 76`} delay={i * .9} dur={3} length={9} base={.22} />)}
-    <path d="M76 100H364" stroke={`url(#${p}-ink)`} strokeOpacity=".3" strokeWidth="1.2" />
-    <path d="M76 100H364" pathLength={100} stroke={`url(#${p}-rail)`} strokeWidth="2.4" className="la-progress" />
+  return <Frame p={p} w={440} h={134}>
+    <Stars points={[[40, 22], [100, 18, 1.3], [180, 30], [246, 19, 1.2], [323, 21], [404, 24, 1.4], [415, 99]]} />
+    {[0, 1, 2].map(i => <Flow key={i} p={p} d={`M${55 + i * 110} 68Q${110 + i * 110} 2 ${165 + i * 110} 68`} delay={i * .9} dur={3} length={9} base={.25} />)}
+    <path d="M55 68H385" stroke={`url(#${p}-ink)`} strokeOpacity=".5" strokeDasharray="2 4" strokeWidth="2" />
     {stations.map(([icon, number], i) => {
-      const x = 76 + i * 96;
+      const x = 55 + i * 110;
       return <g key={number}>
-        <circle cx={x} cy="100" r="34" fill={`url(#${p}-glow)`} className={`la-s${i}`} />
-        <circle cx={x} cy="100" r="24" fill="#08202a" stroke={`url(#${p}-ink)`} strokeOpacity=".6" />
-        <circle cx={x} cy="100" r="24" stroke={`url(#${p}-gold)`} strokeWidth="2" fill="none" className={`la-s${i}`} />
-        <g className={`la-s${i}`}><Icon d={icon} x={x} y={100} size={20} /></g>
-        <text x={x} y="146" textAnchor="middle" className="la-label la-label--gold">{number}</text>
+        <circle cx={x} cy="68" r="29" fill={`url(#${p}-enamel)`} stroke={`url(#${p}-ink)`} strokeOpacity=".6" />
+        <Icon d={icon} x={x} y={68} size={28} />
       </g>;
     })}
-    <circle cx="364" cy="100" r="24" stroke="#ecd29a" strokeWidth="1.2" fill="none" className="la-burst" />
-    <path d="M60 172H380" stroke={`url(#${p}-ink)`} strokeOpacity=".18" strokeDasharray="1 4" />
+    <g data-station="">
+      <circle cx="55" cy="68" r="47" fill={`url(#${p}-warm)`} />
+      <circle cx="55" cy="68" r="34" stroke={`url(#${p}-gold)`} strokeWidth="2" fill="none" />
+      <path d="M51 113h8l-4 5z" fill="#ecd29a" />
+    </g>
   </Frame>;
 }
 
@@ -376,7 +375,7 @@ function Partner({ p }: { p: string }) {
 
 const SCENES: Record<CapabilityKind, { w: number; h: number; Scene: (props: { p: string }) => ReactNode }> = {
   operations: { w: 400, h: 250, Scene: Operations },
-  method: { w: 440, h: 200, Scene: Method },
+  method: { w: 440, h: 134, Scene: Method },
   pioneer: { w: 440, h: 200, Scene: Pioneer },
   vanguard: { w: 440, h: 200, Scene: Vanguard },
   home: { w: 440, h: 200, Scene: Home },

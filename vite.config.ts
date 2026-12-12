@@ -110,6 +110,8 @@ export default defineConfig(async ({ mode }) => {
       vinext(),
       sites(),
       cloudflare({
+        // Managed previews run without a local debugger or interface discovery.
+        ...(process.env.SITES_MANAGED_LINUX_CONTAINER === "1" ? { inspectorPort: false as const } : {}),
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         config: localBindingConfig,
       }),

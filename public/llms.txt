@@ -9,7 +9,7 @@
 
 ## Core entities
 
-- [Smart Business Solutions](https://www.zenai.world/#solutions): custom AI agents, intelligent automation, AI strategy, systems integration, and human-led operating systems.
+- [Smart Business Solutions](https://www.zenai.world/business-solutions): custom AI agents, intelligent automation, AI strategy, systems integration, and human-led operating systems.
 - [Arsenal](https://arsenal.world/): ZEN AI Co.'s agentic operating platform for agents, workflows, files, Business Spaces, deployment, proof, and monetization.
 - [AI Pioneer Program](https://www.zenai.world/programs#pioneer): project-based youth AI literacy for ages 11–18, centered on understanding, building, launching, and proving real work.
 - [ZEN Vanguard](https://www.zenai.world/programs#vanguard): adult AI literacy and professional operator skills.

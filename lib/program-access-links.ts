@@ -4,6 +4,7 @@ export type ArsenalEntryPath =
   | "/agents/new"
   | "/business-spaces/new"
   | "/dashboard"
+  | "/files"
   | "/command"
   | "/ecosystem"
   | "/marketplace"
@@ -35,7 +36,7 @@ export interface ZenDestinationDefinition {
 
 export const ZEN_DESTINATIONS: Record<ZenDestinationKey, ZenDestinationDefinition> = {
   ARSENAL_BUILD: { key: "ARSENAL_BUILD", label: "Build with Arsenal", path: "/agents/new", requiresAuth: true, host: "arsenal" },
-  BUSINESS_TRANSFORM: { key: "BUSINESS_TRANSFORM", label: "Transform a Business", path: "/business-spaces/new", requiresAuth: true, host: "arsenal" },
+  BUSINESS_TRANSFORM: { key: "BUSINESS_TRANSFORM", label: "Business Solutions", path: "/business-solutions", requiresAuth: false, host: "zen" },
   PROGRAMS: { key: "PROGRAMS", label: "Explore Programs", path: "/programs", requiresAuth: false, host: "zen" },
   PARTNER: { key: "PARTNER", label: "Partner with ZEN", path: "/partners", requiresAuth: false, host: "zen" },
   PRICING: { key: "PRICING", label: "View Arsenal Pricing", path: "/pricing", requiresAuth: true, host: "arsenal" },
@@ -122,7 +123,7 @@ export function buildArsenalProgramLoginUrl(
 
 export const ARSENAL_GATEWAY_LINKS = {
   build: buildZenDestinationUrl("ARSENAL_BUILD", { campaign: "build_with_arsenal" }),
-  business: buildZenDestinationUrl("BUSINESS_TRANSFORM", { campaign: "business_space_intake" }),
+  business: buildZenDestinationUrl("BUSINESS_TRANSFORM"),
   partner: buildZenDestinationUrl("PARTNER", { campaign: "partner_with_zen" }),
 } as const;
 

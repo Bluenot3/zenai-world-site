@@ -116,9 +116,9 @@ export default function ArsenalShowcase({ buildHref, campaign }: { buildHref: st
   return <section ref={root} className={styles.collection} data-running={running} data-motion={motion} aria-roledescription="carousel" aria-label="Arsenal gold and holographic poster collection"
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     onFocusCapture={event => setFocused((event.target as HTMLElement).matches(":focus-visible"))} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
-    <header className={styles.register}><span><i aria-hidden="true">✦</i> THE ARSENAL COLLECTION</span><span>ZEN AI CO. <i aria-hidden="true">/</i> 0{active + 1} — 02</span></header>
+    <header className={styles.register}><span><i aria-hidden="true">✦</i> THE ARSENAL COLLECTION</span><span>ZEN AI CO.</span></header>
     <ArsenalMotionTheater />
-    <details className={styles.posterDisclosure}><summary>Explore the Arsenal poster editions <span aria-hidden="true">+</span></summary>
+    <details className={styles.posterDisclosure}><summary>Explore both Arsenal poster editions <span aria-hidden="true">+</span></summary>
     <div className={styles.layout}>
       <div className={styles.artwork}>
         <div className={styles.plate} data-poster-stage onPointerMove={tilt}

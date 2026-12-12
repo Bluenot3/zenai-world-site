@@ -1393,13 +1393,14 @@
 .proclamation figcaption > div span { font-size: .625rem; }
 .proclamation figcaption > div strong { font-size: 1rem; line-height: 1.4; }
 .proclamation figcaption > a { font-size: .875rem; }
-.grid { min-height: 0; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: 3rem; padding: 3rem 1rem; }
+.grid { min-height: 0; grid-template-columns: minmax(0,1.1fr) minmax(340px,.9fr); gap: 3rem; padding: 3rem 1rem; }
 .firstLine { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.1; }
 .claim h2 { font-size: clamp(3.5rem,5.8vw,6.25rem); line-height: .97; }
 .historyLine { font-size: clamp(1.75rem,3vw,3rem); line-height: 1.1; }
-.statement { font-size: 1rem; line-height: 1.75; max-width: 60ch; }
+.statement { font-size: clamp(1rem,1.25vw,1.15rem); line-height: 1.65; max-width: 48ch; color: #cbe1dc; margin-top: 1.25rem; }
 .instrument { width: min(30vw,360px); justify-self: center; }
-.actions a { font-size: .875rem; min-height: 44px; }
+.actions a { font-size: .94rem; min-height: 48px; border-radius: .5rem; color: #e7f4ec; }
+.claim .actions a:first-child { color: #092f2f; background: linear-gradient(120deg,#f9e6b7,#e5bd77); }
 .horizon { padding: 1.75rem; gap: 2rem; margin-top: 2rem; }
 .horizonIntro h3 { font-size: 2rem; line-height: 1.1; }
 .horizonIntro p { font-size: 1rem; line-height: 1.65; }
@@ -1453,14 +1454,25 @@
 /* The founding chapter now explains the work instead of repeating the hero claim. */
 .grid { align-items: center; gap: 2.5rem; }
 .claim h2 { font-size: clamp(3rem,5vw,5.5rem); line-height: 1.02; }
-.historyLine { font-size: 1.2rem; line-height: 1.5; }
-.learningRecord { min-width: 0; padding: clamp(1.25rem,2.5vw,2rem); border: 1px solid #9ab8a06b; border-radius: 12px; color: #d6e4d5; background: linear-gradient(140deg,#163b41,#0a222e); }
-.learningRegister { display: flex; justify-content: space-between; color: #c8b586; font: 500 .6rem/1.5 var(--font-mono),monospace; letter-spacing: .12em; border-bottom: 1px solid #b1c5ab33; padding-bottom: 1rem; }
-.learningRecord > svg { width: 100%; height: auto; display: block; margin: 1rem 0; }
-.learningRecord dl { margin: 0; }
-.learningRecord dl > div { display: grid; grid-template-columns: 25px 1fr 1.5fr; align-items: baseline; gap: .6rem; padding: .85rem 0; border-bottom: 1px solid #a2c2ae25; }
-.learningRecord dl span { font: 500 .6rem/1.5 var(--font-mono),monospace; color: #c7b281; }
-.learningRecord dt { font-size: .9rem; font-weight: 600; }
-.learningRecord dd { font-size: .8rem; line-height: 1.6; margin: 0; color: #b0cbc1; }
-.learningRecord > a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; margin-top: .7rem; font-size: .85rem; color: #e5cf95; }
-@media(max-width:700px) { .grid { gap: 1.5rem; } .claim h2 { font-size: clamp(3rem,12vw,4.2rem); } .historyLine { font-size: 1.1rem; } }
+.claim .kicker { color: #9edfd2; font-size: .75rem; letter-spacing: .13em; }
+.historyLine { color: #f1d091; font-size: clamp(1.35rem,2vw,1.85rem); line-height: 1.35; }
+.learningRecord { min-width: 0; padding: clamp(1rem,2.5vw,2rem); border: 1px solid #cfb9807a; border-radius: 12px; color: #d6e4d5; background: radial-gradient(ellipse at 50% 0,#21494a,transparent 65%),#0a222e; box-shadow: inset 0 0 0 4px #071a2133,0 24px 60px -35px #000; }
+.learningRegister { display: flex; justify-content: space-between; color: #e3cb96; font: 500 .7rem/1.5 var(--font-mono),monospace; letter-spacing: .09em; text-transform: uppercase; }
+.learningRecord h3 { margin: .65rem 0 1rem; font: 500 clamp(1.75rem,2.5vw,2.5rem)/1.12 var(--font-display),serif; color: #fff8e7; }
+.project { display: grid; position: relative; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.project svg { grid-column: 1/-1; display: block; width: 100%; height: auto; }
+.project [data-station] { transform: translateX(var(--station,0px)); }
+.project:has(input:nth-of-type(2):checked) { --station: 110px; }
+.project:has(input:nth-of-type(3):checked) { --station: 220px; }
+.project:has(input:nth-of-type(4):checked) { --station: 330px; }
+@media (prefers-reduced-motion:no-preference) { .project [data-station] { transition: transform .35s ease; } }
+.project input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.project label { position: relative; display: grid; place-items: center; min-height: 46px; cursor: pointer; color: #b9ded6; font-size: clamp(.8rem,1.15vw,1rem); font-weight: 600; border-bottom: 2px solid #abc5b530; }
+.project label::before { content: ""; position: absolute; bottom: 100%; width: 100%; aspect-ratio: 110 / 134; }
+.project label:hover { background: #91dbc512; }
+.project input:focus-visible + label { outline: 2px solid #9eeadd; outline-offset: -3px; }
+.project input:checked + label { color: #ffdfa2; background: linear-gradient(transparent,#fadc861c); border-color: currentColor; }
+.project p { grid-area: 3/1/4/-1; visibility: hidden; margin: 1.1rem 0; font-size: 1rem; line-height: 1.55; color: #e0efe8; }
+.project input:checked + label + p { visibility: visible; }
+.learningRecord > a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; border-top: 1px solid #a2c2ae40; padding-top: .75rem; font-size: .95rem; color: #f5d595; }
+@media(max-width:700px) { .grid { gap: 1.5rem; } .claim h2 { font-size: clamp(3rem,12vw,4.2rem); } .historyLine { font-size: 1.35rem; } }

@@ -21,7 +21,7 @@ const scripts = html => [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>
   .filter(m => !/type=["'](?:application|text\/plain|importmap)/.test(m[1]) && !/\bsrc=/.test(m[1]));
 
 test("every public page delivers its used module styles, a skip target, and bounded CSS", async () => {
-  for (const path of ["/about-zen", "/zen-ecosystem", "/compute-intelligence/recovery", "/compute-intelligence/infrastructure", "/compute-intelligence/method", "/", "/programs", "/contact", "/partners", "/zen-weekly", "/pioneer-outcomes", "/gallery", "/work", "/legacy-dossier", "/ai-literacy-constitution", "/start", "/privacy-policy", "/terms-and-conditions", "/refund-policy", "/accessibility-statement"]) {
+  for (const path of ["/business-solutions", "/about-zen", "/zen-ecosystem", "/compute-intelligence/recovery", "/compute-intelligence/infrastructure", "/compute-intelligence/method", "/", "/programs", "/contact", "/partners", "/zen-weekly", "/pioneer-outcomes", "/gallery", "/work", "/legacy-dossier", "/ai-literacy-constitution", "/start", "/privacy-policy", "/terms-and-conditions", "/refund-policy", "/accessibility-statement"]) {
     const response = await render(path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
@@ -37,6 +37,7 @@ test("every public page delivers its used module styles, a skip target, and boun
     const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
     const moduleClasses = [...new Set([...body.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).filter(c => c.startsWith("_")))];
     assert.deepEqual(moduleClasses.filter(c => !css.includes(`.${c}`)), [], `Missing styles on ${path}`);
+    assert.equal(hrefs.some(href => /\/business-[^/]+\.css$/.test(href)), path === "/business-solutions", "Directory styles should load only on the business route");
     // Freeze the approved homepage baseline including the recognition feature
     // and gold chain. Runtime-only stability changes must not add CSS bytes.
     assert.ok(bytes <= (path === "/" ? 352_594 : path === "/zen-weekly" ? 175_000 : 150_000), `${path} delivered ${bytes} CSS bytes`);

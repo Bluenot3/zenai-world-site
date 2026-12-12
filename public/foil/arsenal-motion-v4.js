@@ -21,7 +21,7 @@ export const globeEdition = { ...globe, id: "arsenal-world-edition", code: globe
 export const PARAMETERS = {
   globe: {
     headline: "INTELLIGENCE", subline: "WITHOUT BOUNDARIES", mark: "zen", layout: "center",
-    origin: "-75.17,39.95", label: "PHILADELPHIA", spin: "0.8", stat: "", hubs: "5",
+    origin: "-77.04,38.91", label: "WASHINGTON, D.C.", spin: "0.8", stat: "", hubs: "5",
     micro: "ZEN AI CO / CONNECTED INTELLIGENCE / ARSENAL.WORLD / ",
   },
   vault: {
@@ -44,7 +44,7 @@ export const PARAMETERS = {
     micro: "ZEN AI CO / ARSENAL.WORLD / INTELLIGENCE INTO CAPABILITY / ",
   },
   usmap: {
-    mark: "zen", origin: "-75.17,39.95", label: "PHILADELPHIA", counter: "false", cycle: "10",
+    mark: "zen", origin: "-77.04,38.91", label: "WASHINGTON, D.C.", counter: "false", cycle: "10",
     headline: "INTELLIGENCE IN MOTION", serial: "ZEN / CONNECTED",
     caption: "CONCEPTUAL REACH", micro: "ZEN AI CO / ONE CONNECTED ENVIRONMENT / ",
   },

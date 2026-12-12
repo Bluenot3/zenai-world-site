@@ -44,19 +44,19 @@
 .programCard[data-tone="home"] .programVisual { background: linear-gradient(135deg,#344438,#122e2b); }
 .programCard[data-tone="trainer"] .programVisual { background: linear-gradient(135deg,#4b3c36,#202a30); }
 .programCopy { display: flex; flex-direction: column; flex: 1; padding: 1.25rem; }
-.programCardHead { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font: 500 .55rem/1.5 var(--font-mono),monospace; color: #5b7d6e; letter-spacing: .06em; }
-.programCardHead small { font: 600 .6rem/1.4 var(--font-sans),sans-serif; color: #73603a; padding: .2rem .4rem; background: #ecebdc; border-radius: 3px; }
-.programCategory { color: #507e70; font-size: .7rem; margin-top: 1.25rem; }
+.programCardHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; font: 500 .7rem/1.5 var(--font-mono),monospace; color: #365c51; letter-spacing: .06em; }
+.programCardHead small { font: 600 .75rem/1.4 var(--font-sans),sans-serif; color: #73603a; padding: .2rem .4rem; background: #ecebdc; border-radius: 3px; }
+.programCategory { color: #365c51; font-size: .84rem; margin-top: 1.25rem; }
 .programCopy h4 { font: 500 2rem/1.05 var(--font-display),serif; letter-spacing: -.025em; margin: .4rem 0 .7rem; }
-.programCopy p { font-size: .875rem; line-height: 1.7; color: #4b6d65; margin: 0 0 1.25rem; }
-.programAction { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: auto; min-height: 36px; color: #236c5c; font-size: .8rem; }
+.programCopy p { font-size: .96rem; line-height: 1.55; color: #3b5c52; margin: 0 0 1.25rem; }
+.programAction { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: auto; min-height: 36px; color: #18594c; font-size: .92rem; }
 .constitutionBand { display: flex; align-items: center; gap: 1.5rem; justify-content: space-between; border-block: 1px solid #b8ccb9; padding: 1.25rem 0; margin-top: 2rem; }
 .constitutionBand > span:first-child { font: 500 .6rem/1.5 var(--font-mono); letter-spacing: .1em; color: #80713e; }
 .constitutionBand strong { font: 500 1.9rem/1.1 var(--font-display); margin-right: auto; }
 .constitutionBand > span:last-child { font-size: .8rem; color: #387664; }
 @media(max-width:1000px) { .programGrid { grid-template-columns: repeat(4,minmax(0,1fr)); } .businessInstrument { gap: 1.5rem; } }
 @media(min-width:701px) and (max-width:1000px) { .programCard:last-child:nth-child(odd) { grid-column: 2 / span 2; } }
-@media(max-width:700px) { .introduction,.businessInstrument { grid-template-columns: 1fr; gap: 1.5rem; } .programHeader { display: block; } .programGrid { grid-template-columns: 1fr; } .programGrid > * { grid-column: auto; } .programVisual { flex: none; overflow: hidden; height: clamp(128px,40vw,180px); } .programVisual svg { height: 100%; } .programCopy { padding: 1rem; min-width: 0; } .programCategory { margin-top: .7rem; font-size: .65rem; } .programCopy h4 { font-size: 1.85rem; } .programCopy p { font-size: .85rem; margin-bottom: .7rem; } .programCardHead { flex-wrap: wrap; gap: .3rem; } .constitutionBand { flex-wrap: wrap; gap: .7rem; } .constitutionBand strong { width: 100%; font-size: 2rem; } }
+@media(max-width:700px) { .introduction,.businessInstrument { grid-template-columns: 1fr; gap: 1.5rem; } .programHeader { display: block; } .programGrid { grid-template-columns: 1fr; } .programGrid > * { grid-column: auto; } .programVisual { flex: none; overflow: hidden; height: clamp(128px,40vw,180px); } .programVisual svg { height: 100%; } .programCopy { padding: 1rem; min-width: 0; } .programCategory { margin-top: .7rem; } .programCopy h4 { font-size: 1.85rem; } .programCopy p { margin-bottom: .7rem; } .programCardHead { flex-wrap: wrap; gap: .3rem; } .constitutionBand { flex-wrap: wrap; gap: .7rem; } .constitutionBand strong { width: 100%; font-size: 2rem; } }
 @media(max-width:380px) { .programCopy h4 { font-size: 1.65rem; } }
 @media(prefers-reduced-motion:reduce) { .programCard { transition: none; } .programCard:hover .programVisual { filter: none; } }
 .arsenalInstrument > svg { margin: 1.1rem 0 .4rem; border-radius: 8px; border: 1px solid #c7b37d2e; background: radial-gradient(ellipse at 50% 40%,#0f2f36,#061821 75%); }

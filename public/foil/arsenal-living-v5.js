@@ -680,7 +680,7 @@ function globeScene(view) {
         ctx.fillText("Agents, knowledge and work —", x, y);
         ctx.fillText("connected across every timezone.", x, y + clamp(w * 0.0095, 8, 11) * 1.6);
       } else {
-        eyebrow(ctx, inset + 16, inset + 34, "INTELLIGENCE, WITHOUT BORDERS", 7.5);
+        if (w >= 430) eyebrow(ctx, inset + 16, inset + 34, "INTELLIGENCE, WITHOUT BORDERS", 7.5);
       }
       ctx.strokeStyle = "rgba(231,199,131,.18)";
       ctx.lineWidth = 1;
@@ -909,12 +909,12 @@ function vaultScene(view) {
           tracked(ctx, item, x + 12, yy, 1.8);
         });
       } else {
-        eyebrow(ctx, inset + 16, inset + 34, "YOUR KNOWLEDGE, HELD IN LIGHT", 7.5);
+        if (w >= 430) eyebrow(ctx, inset + 16, inset + 34, "YOUR KNOWLEDGE, HELD IN LIGHT", 7.5);
       }
       ctx.fillStyle = "rgba(236,210,154,.55)";
       ctx.font = `400 ${clamp(w * 0.0085, 6.5, 8.5)}px ${FONT.mono}`;
       ctx.textBaseline = "middle";
-      tracked(ctx, "ARSENAL · CRYSTAL ARCHIVE · YOUR WORK · YOUR WORLD", cx, Math.min(h - inset - 16, fy + s * 0.75), 1.6, "center");
+      tracked(ctx, w < 430 ? "ARSENAL · CRYSTAL ARCHIVE" : "ARSENAL · CRYSTAL ARCHIVE · YOUR WORK · YOUR WORLD", cx, Math.min(h - inset - 16, fy + s * 0.75), 1.6, "center");
     },
   };
 }
@@ -987,8 +987,11 @@ function fleetScene(view) {
       ctx.save(); ctx.translate(cx, horizon); ctx.scale(1, 0.16); ctx.beginPath(); ctx.arc(0, 0, w * 0.5, 0, TAU); ctx.restore(); ctx.fill();
       ctx.restore();
 
-      const rx = wide ? Math.min(w * 0.36, h * 0.78) : w * 0.36;
-      const ry = wide ? h * 0.27 : h * 0.3;
+      // Reserve room for legible names and the engraved border on narrow stages.
+      const small = w < 720;
+      const tagWidth = Math.min(118, w * 0.28);
+      const rx = small ? Math.min(w * 0.34, cx - tagWidth / 2 - 14) : Math.min(w * 0.36, h * 0.78);
+      const ry = small ? h * 0.29 : h * 0.27;
       const coreSize = Math.min(w, h) * (wide ? 0.34 : 0.3);
       const key = `${Math.round(coreSize)}|${ratio}`;
       if (roseKey !== key) { rose = rosette(coreSize, ratio, "rgba(135,214,198,.9)", "rgba(169,163,209,.9)", 28); roseKey = key; }
@@ -1003,7 +1006,7 @@ function fleetScene(view) {
       ctx.restore();
 
       const nodes = AGENTS.map(([name, , states], i) => {
-        const a = t * 0.075 + (i / AGENTS.length) * TAU + 0.35;
+        const a = (i / AGENTS.length) * TAU + (small ? Math.sin(t * 0.65) * 0.055 : t * 0.075 + 0.35);
         const z = Math.sin(a);
         return { i, name, states, a, z, x: cx + Math.cos(a) * rx, y: cy + z * ry, scale: 0.78 + 0.22 * (z + 1) / 2 };
       });
@@ -1031,8 +1034,8 @@ function fleetScene(view) {
       };
       const card = node => {
         const s = node.scale * (compact ? 0.82 : 1) * clamp(w / 900, 0.72, 1.18);
-        const cw = 132 * s, ch = 70 * s;
-        const alpha = 0.45 + 0.55 * (node.z + 1) / 2;
+        const cw = small ? tagWidth : 132 * s, ch = small ? clamp(w * 0.1, 29, 42) : 70 * s;
+        const alpha = small ? 0.95 : 0.62 + 0.38 * (node.z + 1) / 2;
         const x = node.x - cw / 2, y = node.y - ch / 2;
         ctx.save();
         ctx.globalAlpha = alpha;
@@ -1047,6 +1050,17 @@ function fleetScene(view) {
         const phase = fract(t / 9 + node.i * 0.17);
         const stage = phase < 0.4 ? 0 : phase < 0.8 ? 1 : 2;
         const progress = stage === 2 ? 1 : (phase % 0.4) / 0.4;
+        if (small) {
+          ctx.font = `600 ${clamp(w * 0.037, 11, 15)}px ${FONT.sans}`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#f5efdc";
+          ctx.fillText(node.name, node.x, node.y - 1, cw - 8);
+          ctx.fillStyle = stage === 2 ? "#eaca86" : "#78d7c6";
+          ctx.fillRect(x + 6, y + ch - 4, (cw - 12) * (stage + progress) / 3, 1.5);
+          ctx.restore();
+          return;
+        }
         const ix = x + 22 * s, iy = node.y;
         ctx.strokeStyle = "rgba(127,231,214,.18)";
         ctx.lineWidth = 2 * s;
@@ -1101,7 +1115,7 @@ function fleetScene(view) {
       ctx.font = `400 ${clamp(w * 0.008, 6.5, 8.5)}px ${FONT.mono}`;
       ctx.fillStyle = "rgba(236,210,154,.8)";
       ctx.textBaseline = "middle";
-      tracked(ctx, "ONE DIRECTION", cx, cy + coreSize * 0.56, 2, "center");
+      if (!small) tracked(ctx, "ONE DIRECTION", cx, cy + coreSize * 0.56, 2, "center");
 
       front.forEach(n => link(n, 1));
       front.forEach(card);
@@ -1110,12 +1124,13 @@ function fleetScene(view) {
       ctx.textBaseline = "middle";
       ctx.font = `500 ${clamp(w * 0.022, 15, 24)}px ${FONT.display}`;
       ctx.fillStyle = goldFill(ctx, inset + 16, 0, inset + 200, 0);
-      tracked(ctx, "ARSENAL", inset + 16, inset + 26, clamp(w * 0.006, 3, 7));
+      tracked(ctx, "ARSENAL", inset + 16, inset + (small ? 17 : 26), clamp(w * 0.006, 3, 7));
       ctx.font = `400 ${clamp(w * 0.0085, 7, 9)}px ${FONT.mono}`;
       ctx.fillStyle = "rgba(160,200,200,.75)";
-      tracked(ctx, wide ? "YOUR AGENTS. COORDINATED." : "AGENTS, COORDINATED", w - inset - 16, inset + 42, 1.6, "right");
+      if (!small) tracked(ctx, "YOUR AGENTS. COORDINATED.", w - inset - 16, inset + 42, 1.6, "right");
       ctx.strokeStyle = "rgba(185,198,167,.2)";
-      ctx.beginPath(); ctx.moveTo(inset + 12, inset + 52); ctx.lineTo(w - inset - 12, inset + 52); ctx.stroke();
+      const rule = inset + (small ? 29 : 52);
+      ctx.beginPath(); ctx.moveTo(inset + 12, rule); ctx.lineTo(w - inset - 12, rule); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(inset + 12, h - inset - 26); ctx.lineTo(w - inset - 12, h - inset - 26); ctx.stroke();
       ctx.fillStyle = "#c7c38d";
       ctx.beginPath(); ctx.arc(inset + 18, h - inset - 14, 2, 0, TAU); ctx.fill();

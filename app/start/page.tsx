@@ -84,7 +84,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
             Available features depend on your account, plan, and setup.
           </small>
           <div className={styles.actions}>
-            <Link href="/contact?topic=business">Discuss a business solution →</Link>
+            <Link href="/business-solutions">Explore business solutions</Link>
             <Link href="/contact?topic=support">Need help accessing Arsenal? →</Link>
           </div>
         </div>

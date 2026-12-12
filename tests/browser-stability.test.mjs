@@ -168,7 +168,9 @@ test("certificate progress avoids repeated React state updates and pointer work 
   assert.equal(intervals.size, 0); assert.equal(listeners.size, 0);
 });
 
-async function motionSurfaceFixture(desktop = true) {
+async function motionSurfaceFixture(desktop = true, slow = false) {
+  const timers = new Map();
+  let timerId = 0;
   const slots = [], observations = [], mounts = [], pending = [];
   let cursor = 0, scheduled = false, effects = [];
   const hooks = {
@@ -189,11 +191,13 @@ async function motionSurfaceFixture(desktop = true) {
     },
   };
   const module = { mountScene(_host, _surface, options) {
-    const view = { destroyed: false, active: false, scene: options.scene }; mounts.push(view);
-    options.onLive();
+    const view = { destroyed: false, active: false, ...options }; mounts.push(view);
+    if (!slow || mounts.length > 1) options.onLive();
     return { setActive(value) { view.active = value; }, destroy() { view.destroyed = true; } };
   } };
   const api = await evaluate("app/arsenal-motion-theater.tsx", {
+    setTimeout(fn) { timers.set(++timerId, fn); return timerId; },
+    clearTimeout(id) { timers.delete(id); },
     matchMedia: () => ({ matches: desktop, addEventListener() {}, removeEventListener() {} }),
     require: name => name === "react" ? hooks : name.includes("jsx-runtime") ? {
       jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }),
@@ -223,7 +227,8 @@ async function motionSurfaceFixture(desktop = true) {
   }
   render();
   return {
-    render, mounts, pending,
+    render, mounts, pending, timers,
+    expire() { [...timers.values()].forEach(fn => fn()); render(); },
     near(value) { observations[0].callback(value); render(); },
     visible(value) { observations[1].callback(value); render(); },
     async loaded() { pending.splice(0).forEach(resolve => resolve()); await Promise.resolve(); render(); },
@@ -249,6 +254,43 @@ test("animation surfaces release resources when scrolling away, expanding, or hi
     f.near(true); await f.loaded(); assert.equal(f.mounts.filter(view => !view.destroyed).length, 1);
   }
   f.cleanup(); assert.ok(f.mounts.every(view => view.destroyed));
+});
+
+test("a stalled first frame falls back once and ignores late callbacks, even while paused", async () => {
+  const f = await motionSurfaceFixture(true, true);
+  f.render({ running: false });
+  f.near(true); f.visible(true); await f.loaded();
+  const foil = f.mounts[0];
+  assert.equal(foil.active, true, "a paused selection may paint its first frame");
+  f.expire();
+  assert.equal(foil.destroyed, true);
+  assert.equal(f.pending.length, 1);
+  foil.onLive(); foil.onFail();
+  await f.loaded();
+  assert.equal(f.mounts.length, 2);
+  assert.equal(f.mounts[1].active, false);
+  assert.equal(f.timers.size, 0);
+  f.render({ running: true });
+  assert.equal(f.mounts[1].active, true);
+  f.cleanup();
+  assert.ok(f.mounts.every(view => view.destroyed));
+});
+
+test("renderer download deadlines release both attempts and leave the scene still intact", async () => {
+  const f = await motionSurfaceFixture();
+  f.near(true); f.visible(true);
+  f.expire(); f.expire();
+  assert.equal(f.pending.length, 2);
+  await f.loaded();
+  assert.equal(f.mounts.length, 0);
+  assert.equal(f.timers.size, 0);
+  f.near(false); f.near(true); await f.loaded();
+  assert.equal(f.mounts.length, 1, "a later visit can render again");
+  f.cleanup();
+  for (const name of ["globe", "vault", "network", "usmap", "seal"]) {
+    const art = await readFile(new URL(`../public/foil/stills/${name}.webp`, import.meta.url));
+    assert.equal(art.toString("ascii", 8, 12), "WEBP");
+  }
 });
 
 test("the certificate is HTML artwork and never mounts a canvas view, including late downloads", async () => {

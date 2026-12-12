@@ -35,7 +35,7 @@ import {
 
 const LINKS = {
   arsenal: "https://arsenal.world",
-  businessSpace: ARSENAL_GATEWAY_LINKS.business,
+  businessSolutions: ARSENAL_GATEWAY_LINKS.business,
   build: ARSENAL_GATEWAY_LINKS.build,
   programs: "/programs",
   weekly: "/zen-weekly",
@@ -77,7 +77,7 @@ const ROUTES = [
     title: "Transform a Business",
     detail:
       "Explore custom AI applications and automation built around the way your team works.",
-    href: LINKS.businessSpace,
+    href: LINKS.businessSolutions,
     destinationKey: "BUSINESS_TRANSFORM" as ZenDestinationKey,
     signal: "Smart Business Solutions",
     tone: "emerald",
@@ -121,6 +121,7 @@ const LEDGER = [
     heading: "Build",
     copy: "Agentic systems for organizations",
     links: [
+      ["Business Solutions", LINKS.businessSolutions],
       ["Arsenal", LINKS.arsenal],
       ["ZEN GitHub", LINKS.github],
       ["Compute Intelligence", "/compute-intelligence"],
@@ -243,7 +244,7 @@ function Brand() {
     <a className="brand" href="#top" aria-label="ZEN AI Co. home">
       <span className="brand-mark">
         <Image
-          src="/zen-brand-logo-white.png"
+          src="/zen-brand-logo-stencil.png"
           alt=""
           width={42}
           height={42}
@@ -362,9 +363,9 @@ export default function ZenHub({
         <Brand />
         <nav className="desktop-nav" aria-label="Primary">
           <a href={homepage.sectionVisibility.programs ? "#national-first" : "/legacy-dossier"}>U.S. First</a>
-          <a href={homepage.sectionVisibility.business_solutions ? "#what-zen-delivers" : homepage.sectionVisibility.arsenal_story ? "#solutions" : "/contact?topic=business"}>Business solutions</a>
-          <a href="/programs">Programs</a>
-          <a href="/pioneer-outcomes/data#why">U.S. Access Atlas</a>
+          <a href={LINKS.businessSolutions} data-zen-destination-key="BUSINESS_TRANSFORM" data-zen-cta="header-business">Business Solutions</a>
+          <Link prefetch={false} href="/programs">Programs</Link>
+          <Link prefetch={false} href="/pioneer-outcomes/data#why">U.S. Access Atlas</Link>
           <a href={LINKS.weekly}>ZEN Weekly</a>
           {managedHeaderItems.map((item) => (
             <a href={managedZenHref(item.slug)} key={item.id}>
@@ -382,7 +383,7 @@ export default function ZenHub({
             className="primary-button primary-button--small"
             href={LINKS.start}
           >
-            Start with ZEN <span aria-hidden="true">→</span>
+            Start with ZEN
           </a>
         </div>
         <div className="reading-progress" aria-hidden="true"><span /></div>
@@ -392,8 +393,6 @@ export default function ZenHub({
         <div className="note-frame" aria-hidden="true">
           <ZenCornerLogo position="tl" />
           <ZenCornerLogo position="tr" />
-          <span className="corner corner--bl">03</span>
-          <span className="corner corner--br">26</span>
         </div>
         <SpectralTreasuryThread />
 
@@ -454,7 +453,7 @@ export default function ZenHub({
                 unoptimized
                 priority
               />
-              <span>Enter the ecosystem</span>
+              <span>Enter Arsenal</span>
             </a>
             <span className="seal-star seal-star--one" aria-hidden="true">
               ✦
@@ -467,20 +466,9 @@ export default function ZenHub({
 
         <div className="hero-copy">
           <span className="eyebrow hero-eyebrow">
+            <span className="deco-star" aria-hidden="true">★</span>
             {homepage.eyebrow}
           </span>
-          <a className="hero-first-claim" href={homepage.sectionVisibility.programs ? "#national-first" : "/legacy-dossier"}>
-            <span className="hero-first-claim__medallion" aria-hidden="true">I</span>
-            <span className="hero-first-claim__copy">
-              <small>A United States First</small>
-              <strong>
-                The <span className="gold-first">first</span> youth AI literacy program in United States history
-              </strong>
-            </span>
-            <span className="hero-first-claim__route">
-              Founding record <i aria-hidden="true">↓</i>
-            </span>
-          </a>
           <h1>{headlineLead}{" "}<span>{headlineRemainder}</span></h1>
           <p>{homepage.subheadline}</p>
           <div className="hero-actions">
@@ -488,7 +476,7 @@ export default function ZenHub({
               data-zen-destination-key={homepage.primaryDestination}
               data-zen-cta="homepage-hero-primary"
               data-zen-campaign={siteControl.campaignSlug ?? undefined}>
-              {ZEN_DESTINATIONS[homepage.primaryDestination].label} <span aria-hidden="true">→</span>
+              {ZEN_DESTINATIONS[homepage.primaryDestination].label}
             </a>
             <a className="secondary-button" href={secondaryHref}
               data-zen-destination-key={homepage.secondaryDestination}
@@ -496,21 +484,29 @@ export default function ZenHub({
               data-zen-campaign={siteControl.campaignSlug ?? undefined}>
               {ZEN_DESTINATIONS[homepage.secondaryDestination].label}
             </a>
-            <a className="secondary-button hero-history-button" href="/pioneer-outcomes">
+            <Link prefetch={false} className="secondary-button hero-history-button" href="/pioneer-outcomes">
               Explore the Pioneer map
-            </a>
+            </Link>
           </div>
+          <a className="hero-first-claim" href={homepage.sectionVisibility.programs ? "#national-first" : "/legacy-dossier"}>
+            <svg className="founding-medal" aria-hidden="true" viewBox="0 0 60 60" width="54" height="54" fill="none">
+              <circle cx="30" cy="30" r="28" stroke="currentColor" strokeWidth=".8" />
+              <circle cx="30" cy="30" r="25.5" stroke="currentColor" strokeWidth="2" strokeDasharray="1 2"/>
+              <path d="m30 13 3.9 10.8 11.6.5-9.1 7.2 3 11.2-9.4-6.4-9.4 6.4 3-11.2-9.1-7.2 11.6-.5Z" fill="currentColor"/>
+              <path d="M30 13v16l3.9-5.2M30 29 14.5 24.3l9.1 7.2M30 29l-9.4 13.7L30 36.3M30 29l9.4 13.7-3-11.2M30 29l15.5-4.7-11.6-.5" fill="#e3c98c"/>
+            </svg>
+            <span className="hero-first-claim__copy">
+              <small>A United States First</small>
+              <strong>
+                The <span className="gold-first">first</span> youth AI literacy program in United States history
+              </strong>
+            </span>
+          </a>
         </div>
-
-
-        <div className="hero-serial" aria-hidden="true">
-          <span>A 00000001 Z</span>
-          <span>Issued against work completed</span>
-          <span>Est. MMXXIII</span>
-        </div>
+        <div className="capital-engraving" aria-hidden="true" />
       </section>
 
-      <BrandFilm showBusiness={homepage.sectionVisibility.business_solutions} showArsenal={homepage.sectionVisibility.arsenal_story} buildHref={arsenalBuildHref} />
+      <BrandFilm showArsenal={homepage.sectionVisibility.arsenal_story} buildHref={arsenalBuildHref} />
       <div hidden={!homepage.sectionVisibility.business_solutions}><ValueBento buildHref={arsenalBuildHref}/></div>
 
       <PresidentialRecognition />
@@ -716,14 +712,12 @@ export default function ZenHub({
             </a>
             <a
               className="secondary-button"
-              href={LINKS.businessSpace}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={LINKS.businessSolutions}
               data-zen-destination-key="BUSINESS_TRANSFORM"
               data-zen-cta="final-router-business"
               data-zen-campaign={siteControl.campaignSlug ?? undefined}
             >
-              Transform a Business <span aria-hidden="true">↗</span>
+              Business Solutions
             </a>
             <a className="secondary-button" href={LINKS.programs}
               data-zen-destination-key="PROGRAMS" data-zen-cta="final-router-program"
@@ -763,6 +757,7 @@ export default function ZenHub({
             What ZEN builds, how our programs work, and where to find the public record.
           </p>
           <div className="answer-layer__links">
+            <a href={LINKS.businessSolutions}>Business Solutions</a>
             <Link prefetch={false} href="/programs">Explore programs →</Link>
             <Link prefetch={false} href="/work">Inspect public work →</Link>
             <Link prefetch={false} href="/legacy-dossier">Verify the founding record →</Link>
@@ -816,6 +811,8 @@ export default function ZenHub({
             </div>
             <div className="footer-column">
               <span>Explore</span>
+              <a href={LINKS.businessSolutions}>Business Solutions</a>
+              <Link prefetch={false} href="/programs">All programs</Link>
               <Link prefetch={false} href="/pioneer-outcomes">AI Pioneer outcomes</Link>
               <a href={LINKS.legacyDossier}>Legacy dossier</a>
               <a href={LINKS.gallery}>Gallery</a>
@@ -839,23 +836,20 @@ export default function ZenHub({
           </div>
           <div className="footer-origin">
             <span>Origin</span>
-            <strong>Washington, D.C. / Everywhere intelligence is built</strong>
+            <strong>Washington, D.C.</strong>
           </div>
           <div className="footer-microtype" aria-hidden="true">
-            ZEN AI CO. · SOVEREIGN CAPABILITY INFRASTRUCTURE · LEARN · BUILD ·
-            DEPLOY · PROVE · ZEN AI CO. · SOVEREIGN CAPABILITY INFRASTRUCTURE
+            Learn · Build · Deploy · Prove
           </div>
           <span className="footer-serial">
-            © MMXXVI ZEN AI CO. · SERIES 03 · ALL CAPABILITY RESERVED
+            © 2026 ZEN AI Co. · All rights reserved.
           </span>
         </div>
       </footer>
 
       <div className="mobile-dock">
-        <a href={LINKS.start}>Start with ZEN <span aria-hidden="true">→</span></a>
-        <MapButton>
-          ZEN Map
-        </MapButton>
+        <a href={LINKS.businessSolutions} data-zen-destination-key="BUSINESS_TRANSFORM" data-zen-cta="mobile-business">Business Solutions</a>
+        <a href={LINKS.start}>Start with ZEN</a>
       </div>
     </main>
     </HomeNavigation>

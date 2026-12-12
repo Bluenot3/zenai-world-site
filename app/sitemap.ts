@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/work",
     "/partners",
     "/programs",
+    "/business-solutions",
     "/start",
     "/contact",
     "/ai-literacy-constitution",
@@ -44,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ? 1
         : path === "/zen-weekly"
           ? 0.85
-          : path === "/work" || path === "/partners" || path === "/start" || path === "/programs" || path === "/legacy-dossier"
+          : path === "/business-solutions" || path === "/work" || path === "/partners" || path === "/start" || path === "/programs" || path === "/legacy-dossier"
             ? 0.8
             : path === "/ai-literacy-constitution" || path === "/gallery"
               ? 0.7
