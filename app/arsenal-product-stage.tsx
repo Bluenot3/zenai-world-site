@@ -66,11 +66,11 @@ function ArsenalSystemLens() {
         <div className={styles.lensCore}>
           <img
             className={styles.lensWreath}
-            src="/media/holiday/pixel-wreath-224.webp"
-            srcSet="/media/holiday/pixel-wreath-224.webp 224w, /media/holiday/pixel-wreath-448.webp 448w"
-            sizes="(max-width: 620px) 205px, (max-width: 980px) min(41vw, 322px), min(19vw, 292px)"
-            width={224}
-            height={224}
+            src="/media/holiday/crystal-wreath-384.webp"
+            srcSet="/media/holiday/crystal-wreath-384.webp 384w, /media/holiday/crystal-wreath-768.webp 768w"
+            sizes="(max-width: 620px) 192px, (max-width: 980px) min(38vw, 300px), min(18vw, 275px)"
+            width={384}
+            height={384}
             alt=""
             loading="lazy"
             decoding="async"

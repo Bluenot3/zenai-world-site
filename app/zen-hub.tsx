@@ -423,11 +423,11 @@ export default function ZenHub({
             <SealLightwork />
             <div className="holiday-wreath" aria-hidden="true">
               <img
-                src="/media/holiday/pixel-wreath-448.webp"
-                srcSet="/media/holiday/pixel-wreath-448.webp 448w, /media/holiday/pixel-wreath-672.webp 672w"
+                src="/media/holiday/crystal-wreath-768.webp"
+                srcSet="/media/holiday/crystal-wreath-384.webp 384w, /media/holiday/crystal-wreath-768.webp 768w, /media/holiday/crystal-wreath-1152.webp 1152w"
                 sizes="(max-width: 760px) min(94vw, 410px), min(42vw, 582px)"
-                width={448}
-                height={448}
+                width={768}
+                height={768}
                 alt=""
                 decoding="async"
               />

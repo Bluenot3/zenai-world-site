@@ -1,6 +1,6 @@
 .holiday-wreath {
   position: absolute;
-  z-index: 2;
+  z-index: 5;
   top: 50%;
   left: 50%;
   width: 114%;
@@ -14,15 +14,14 @@
   display: block;
   width: 100%;
   height: auto;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 12px 12px #23433242);
+  filter: drop-shadow(0 8px 10px #23433236);
 }
 
 .holiday-wreath::before,
 .holiday-wreath::after {
   position: absolute;
   z-index: 1;
-  width: 2.4%;
+  width: 1.6%;
   aspect-ratio: 1;
   translate: -50% -50%;
   background: #fff8d3;
@@ -35,13 +34,13 @@
 }
 
 .holiday-wreath::before {
-  left: 34.1%;
-  top: 21.7%;
+  left: 24.7%;
+  top: 16.7%;
 }
 
 .holiday-wreath::after {
-  left: 84.9%;
-  top: 69.4%;
+  left: 68.4%;
+  top: 80.7%;
   animation-delay: -3.8s;
 }
 
