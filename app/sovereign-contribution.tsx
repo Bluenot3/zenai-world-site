@@ -253,7 +253,7 @@ export default function SovereignContribution() {
                   fgColor="#073f43"
                   marginSize={2}
                   imageSettings={{
-                    src: "/zen-mark.png",
+                    src: "/brand-artwork/zen-mark-256.webp",
                     width: 40,
                     height: 40,
                     excavate: true,

@@ -21,72 +21,14 @@ function startTime(now: number) {
   return now;
 }
 
-// Small, seamless, transparent textures. Draw once on first view, then the browser
-// moves each depth plane independently. No JS animation loop or full-page canvas.
+// Lossless 2x tiles of the original snow and crest. Let the browser decode
+// and cache them instead of painting and encoding five canvases during scroll.
 const planes = [
-  { width: 941, height: 432, count: 63, radius: .78, speed: 13, wind: 19 },
-  { width: 773, height: 518, count: 37, radius: 1.03, speed: 19, wind: -27 },
-  { width: 1079, height: 486, count: 32, radius: 1.32, speed: 24, wind: 32 },
-  { width: 877, height: 552, count: 14, radius: 1.7, speed: 30, wind: -20 },
+  { width: 941, height: 432, speed: 13, wind: 19 },
+  { width: 773, height: 518, speed: 19, wind: -27 },
+  { width: 1079, height: 486, speed: 24, wind: 32 },
+  { width: 877, height: 552, speed: 30, wind: -20 },
 ];
-
-function paintTexture(width: number, height: number, draw: (ctx: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement("canvas");
-  canvas.width = width * 2;
-  canvas.height = height * 2;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return "";
-  ctx.scale(2, 2);
-  draw(ctx);
-  const image = canvas.toDataURL();
-  canvas.width = canvas.height = 0;
-  return `url("${image}")`;
-}
-
-function flakes(plane: typeof planes[number]) {
-  const { width, height, count, radius } = plane;
-  return paintTexture(width, height, ctx => {
-    const dot = (x: number, y: number, r: number, alpha: number) => {
-      ctx.globalAlpha = alpha;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    };
-    ctx.fillStyle = "#f4ffff";
-    for (let i = 0; i < count; i++) {
-      const x = 6 + Math.random() * (width - 12), y = 7 + Math.random() * (height - 12);
-      const r = radius * (.66 + Math.random() * .54);
-      const alpha = .35 + .55 * Math.random();
-      dot(x, y, r * 2.1, alpha * .09);
-      dot(x, y, r, alpha);
-      // Tiny scattered flecks behind occasional crystals, never a drawn streak.
-      if (i % 3 === 0) {
-        const side = Math.random() > .5 ? 1 : -1;
-        dot(x + side * 1.1, y - 2, r * .6, alpha * .55);
-        dot(x + side * 2.6, y - 3.6, r * .4, alpha * .33);
-      }
-    }
-  });
-}
-
-function snowbank() {
-  return paintTexture(1440, 42, ctx => {
-    // Integer harmonics meet at the tile edges. Fine grain breaks up the crest.
-    for (let x = 0; x < 1440; x += .5) {
-      const a = x * Math.PI / 720;
-      const depth = 21 + 5 * Math.sin(3*a) + 4 * Math.cos(5*a) + 2 * Math.cos(13*a) + Math.sin(27*a);
-      const y = 42 - depth - Math.random() * 1.4;
-      ctx.fillStyle = "#d7eff6";
-      ctx.globalAlpha = .8;
-      ctx.fillRect(x, y, .5, depth + 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.globalAlpha = .9;
-      ctx.fillRect(x, y, .5, 2 + Math.random() * 2);
-      for (let i = 0; i < 7; i++) {
-        ctx.globalAlpha = Math.random() * .85;
-        ctx.fillRect(x, y + Math.random() * depth - Math.random() ** 4 * 9, .75, .8);
-      }
-    }
-  });
-}
 
 export function mountSolutionsSnow(field: HTMLElement) {
   const bank = field.lastElementChild as HTMLElement;
@@ -104,10 +46,12 @@ export function mountSolutionsSnow(field: HTMLElement) {
     start ??= startTime(now);
     const phase = snowPhase(now, start);
     if (phase.settled && !decorated) {
-      bank.style.backgroundImage = snowbank();
+      bank.style.backgroundImage = "url(/media/solutions-snow/bank.webp)";
       planes.forEach((plane, i) => {
         const layer = document.createElement("i");
-        layer.style.backgroundImage = flakes(plane);
+        layer.style.backgroundImage = `url(/media/solutions-snow/drift-${i + 1}.webp)`;
+        // Independent phase offsets keep the flurry different on every visit.
+        layer.style.backgroundPosition = `${Math.floor(Math.random() * plane.width)}px ${Math.floor(Math.random() * plane.height)}px`;
         layer.style.backgroundSize = `${plane.width}px ${plane.height}px`;
         layer.style.setProperty("--drop", `${plane.height}px`);
         layer.style.setProperty("--wind", `${plane.wind}px`);

@@ -6,6 +6,57 @@ import ts from 'typescript';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 async function evaluate(path,globals={}){const code=ts.transpileModule(await read(path),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;const context=vm.createContext({exports:{},...globals});vm.runInContext(code,context);return context.exports;}
 
+test('scroll progress updates only the meter and keeps the live Solutions anchor', async () => {
+  const listeners = new Map(), frames = [], values = [], effects = [];
+  const meter = {style: {setProperty: (key, value) => values.push([key, value])}};
+  const root = {
+    querySelector: selector => selector === '.reading-progress span' ? meter : null,
+    querySelectorAll: () => [],
+    style: {setProperty: () => assert.fail('A scroll must not invalidate the homepage subtree')},
+  };
+  const window = {
+    innerHeight: 800, scrollY: 0,
+    addEventListener: (name, listener) => listeners.set(name, listener),
+    removeEventListener: name => listeners.delete(name),
+  };
+  const document = {
+    ...window, documentElement: {scrollHeight: 2800},
+    querySelector: () => root, getElementById: id => id === 'what-zen-delivers' ? {} : null,
+  };
+  const api = await evaluate('app/home-effects.tsx', {
+    require: () => ({useEffect: effect => effects.push(effect)}),
+    window, document, location: {hash: '#what-zen-delivers', replace: () => assert.fail('Unexpected redirect')},
+    requestAnimationFrame: cb => frames.push(cb), cancelAnimationFrame() {},
+  });
+  api.default();
+  const cleanup = effects[0]();
+  window.scrollY = 1000;
+  listeners.get('scroll')();
+  listeners.get('scroll')();
+  assert.equal(frames.length, 1);
+  frames[0]();
+  assert.deepEqual(values, [['--reading-progress','0'], ['--reading-progress','0.5']]);
+  cleanup();
+  assert.equal(listeners.size, 0);
+});
+
+test('motion stays bounded and uses the small local artwork at runtime', async () => {
+  const css = await read('app/performance.css');
+  const snow = await read('lib/solutions-snow.ts');
+  const paper = await read('app/sovereign-contribution.module.css');
+  const contribution = await read('app/sovereign-contribution.tsx');
+  assert.match(css, /\[data-motion-visible="false"\] \*\s*,[^{}]+\{\s*animation-play-state:\s*paused\s*!important/);
+  assert.doesNotMatch(snow, /toDataURL|requestAnimationFrame|createElement\(["']canvas/);
+  assert.doesNotMatch(paper, /treasury-guilloche-paper\.png/);
+  assert.match(contribution, /imageSettings=\{\{\s*src: "\/brand-artwork\/zen-mark-256\.webp"/);
+  const sizes = await Promise.all(['bank','drift-1','drift-2','drift-3','drift-4'].map(async name => {
+    const file = await readFile(new URL('../public/media/solutions-snow/' + name + '.webp',import.meta.url));
+    assert.equal(file.toString('ascii', 8, 16), 'WEBPVP8L');
+    return file.length;
+  }));
+  assert.ok(sizes.reduce((total,n)=>total+n,0) < 150_000);
+});
+
 test('solutions snow alternates between flurries, settling, and clear periods', async () => {
   const {snowPhase, SNOW_CYCLE} = await evaluate('lib/solutions-snow.ts', { require: () => ({}) });
   const start = 123456789;
