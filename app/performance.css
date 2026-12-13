@@ -46,6 +46,8 @@
 .site-shell [data-motion-visible="true"]::after,
 .site-shell [data-motion-visible="true"] *::before,
 .site-shell [data-motion-visible="true"] *::after { animation-play-state: running; }
+/* Later illustration styles use the animation shorthand, which also resets
+   play state. An explicit offscreen pause must win over those declarations. */
 .site-shell [data-motion-visible="false"],
 .site-shell [data-motion-visible="false"] *,
 .site-shell [data-motion-visible="false"]::before,
@@ -54,7 +56,7 @@
 .site-shell [data-motion-visible="false"] *::after,
 .site-shell[data-page-hidden="true"] *,
 .site-shell[data-page-hidden="true"] *::before,
-.site-shell[data-page-hidden="true"] *::after { animation-play-state: paused; }
+.site-shell[data-page-hidden="true"] *::after { animation-play-state: paused !important; }
 
 .site-shell [id] { scroll-margin-top: calc(90px + var(--zen-announcement-offset, 0px)); }
 .drawer-panel { overscroll-behavior: contain; max-height: 100dvh; padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
